@@ -432,7 +432,7 @@ def render_home(p):
     hero = f"""<section class="hero hero-home on-dark" style="--hero-img:url('{HERO}')"><div class="wrap">
   <div>
     <span class="eyebrow">Southern Home Loans · Ocala, Florida</span>
-    <h1>Ocala mortgage lender for home loans nationwide</h1>
+    <h1>Nationwide mortgage lender for home loans</h1>
     <p class="lead">Local guidance from Ocala, lending across Florida. See why Southern Home Loans lends in 50 states and still feels like your neighbor.</p>
     <ul class="checks">
       <li>FHA, VA, USDA, conventional, jumbo, construction and land loans</li>
