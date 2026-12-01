@@ -113,7 +113,9 @@ def apply_seo(p):
                 n["sameAs"] = [u for _, u in SOCIAL] + ["https://twitter.com/SouthernHL", GOOGLE_MAPS]
                 n["openingHours"] = ["Mo-Fr 08:30-17:30"]
                 n.setdefault("telephone", "+1-" + PHONE)
-                n["areaServed"] = {"@type": "State", "name": "Florida"}
+                n["areaServed"] = [{"@type": "State", "name": "Florida"}, {"@type": "Country", "name": "United States"}]
+                if isinstance(n.get("description"), str):
+                    n["description"] = n["description"].replace("serving homebuyers and homeowners across Florida", "serving homebuyers and homeowners across Florida and nationwide")
             if n.get("@type") == "AboutPage" and p["url"] == "/about/":
                 # Brandon's profile page, so Google can show it as a Profile page rich result
                 n["@type"] = ["AboutPage", "ProfilePage"]
@@ -433,7 +435,7 @@ def render_home(p):
   <div>
     <span class="eyebrow">Southern Home Loans · Ocala, Florida</span>
     <h1>Nationwide mortgage lender for home loans</h1>
-    <p class="lead">Local guidance from Ocala, lending across Florida. See why Southern Home Loans lends in 50 states and still feels like your neighbor.</p>
+    <p class="lead">Rooted in Florida, lending nationwide. See why homebuyers from Florida to all 50 states choose Southern Home Loans, a lender that still feels like your neighbor.</p>
     <ul class="checks">
       <li>FHA, VA, USDA, conventional, jumbo, construction and land loans</li>
       <li>Down payment assistance, including Florida Hometown Heroes and SHIP</li>
