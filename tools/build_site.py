@@ -67,6 +67,24 @@ def _meta_set(meta, key, value):
             meta[i] = new; return
     meta.append(new)
 
+PERSON_ID = DOMAIN + "/about/#brandon"
+def person_ld():
+    # Brandon as the named loan officer, with his NMLS ID, for local and mortgage search
+    return {"@type": "Person", "@id": PERSON_ID, "name": "Brandon Crysler", "jobTitle": "Branch Manager",
+            "worksFor": {"@id": DOMAIN + "/#organization"}, "image": DOMAIN + BRANDON,
+            "telephone": "+1-" + PHONE, "email": "bc@southernhl.co", "url": DOMAIN + "/about/",
+            "identifier": {"@type": "PropertyValue", "propertyID": "NMLS", "value": "162096"},
+            "sameAs": ["https://www.linkedin.com/in/bcrysler/"]}
+
+def breadcrumb_ld(crumbs, url):
+    items = []
+    for i, (name, u) in enumerate(crumbs, 1):
+        if not u and i < len(crumbs):
+            continue   # crumbs with no page of their own are left out
+        items.append({"@type": "ListItem", "position": len(items) + 1, "name": name, "item": DOMAIN + (u or url)})
+    return json.dumps({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": items},
+                      ensure_ascii=False, separators=(",", ":"))
+
 def apply_seo(p):
     """Layer content/seo.json (titles, descriptions, FAQs) and schema fixes onto a page."""
     o = SEO["pages"].get(p["url"], {})
@@ -89,6 +107,8 @@ def apply_seo(p):
         try: d = json.loads(j)
         except ValueError: lds.append(j); continue
         for n in d.get("@graph", [d]):
+            if n.get("@type") == "WebSite":
+                n.pop("potentialAction", None)   # the site has no search page, so no sitelinks search box
             if n.get("@id", "").endswith("#organization"):
                 n["sameAs"] = [u for _, u in SOCIAL] + ["https://twitter.com/SouthernHL", GOOGLE_MAPS]
                 n["openingHours"] = ["Mo-Fr 08:30-17:30"]
@@ -97,6 +117,11 @@ def apply_seo(p):
             if n.get("@type") == "WebPage" and o.get("title"):
                 n["name"] = p["title"]
                 if p.get("description"): n["description"] = p["description"]
+        g = d.get("@graph")
+        if (p["kind"] not in ("post", "category", "blog") and isinstance(g, list)
+                and any(n.get("@id", "").endswith("#organization") for n in g)
+                and not any(n.get("@id") == PERSON_ID for n in g)):
+            g.append(person_ld())
         lds.append(json.dumps(d, ensure_ascii=False, separators=(",", ":")))
     faqs = SEO["faqs"].get(p["url"])
     if faqs:
@@ -403,7 +428,7 @@ def render_home(p):
     hero = f"""<section class="hero hero-home on-dark" style="--hero-img:url('{HERO}')"><div class="wrap">
   <div>
     <span class="eyebrow">Southern Home Loans · Ocala, Florida</span>
-    <h1>Florida home loans, made simple.</h1>
+    <h1>Ocala mortgage lender for home loans across Florida</h1>
     <p class="lead">Local guidance from Ocala, lending across Florida. See why Southern Home Loans lends in 50 states and still feels like your neighbor.</p>
     <ul class="checks">
       <li>FHA, VA, USDA, conventional, jumbo, construction and land loans</li>
@@ -540,8 +565,10 @@ def build():
         elif k == "contact":
             d = render_contact(p)
         elif k == "loan":
+            p["jsonld"] = p["jsonld"] + [breadcrumb_ld([("Home", "/"), ("Loan options", "/loans/"), (titlecase(p["hero"].get("eyebrow") or p["h1"]), "")], p["url"])]
             d = render_content(p, crumbs=[("Home", "/"), ("Loan options", "/loans/"), (titlecase(p["hero"].get("eyebrow") or p["h1"]), "")], side_current=p["url"])
         elif k == "area":
+            p["jsonld"] = p["jsonld"] + [breadcrumb_ld([("Home", "/"), ("Service areas", ""), (titlecase(p["hero"].get("eyebrow") or p["h1"]), "")], p["url"])]
             d = render_content(p, crumbs=[("Home", "/"), ("Service areas", ""), (titlecase(p["hero"].get("eyebrow") or p["h1"]), "")])
         else:
             d = render_content(p, crumbs=[("Home", "/"), (titlecase(p["h1"]), "")])
@@ -613,3 +640,4 @@ def optimize_images(used, max_w=1600, max_bytes=300_000):
 
 if __name__ == "__main__":
     build()
+

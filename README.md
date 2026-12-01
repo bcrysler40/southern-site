@@ -13,3 +13,10 @@ Build: `pip install pillow && python3 tools/build_site.py`, then commit `site/`.
 
 Forms use HubSpot (portal 242109586, form f7c9da26). Reviews use the Elfsight widget. Tracking: Google Ads AW-957845406 and Meta Pixel 1267196966680196.
 Homes for Heroes content was removed. `tools/wordpress-copy/` holds the old WordPress copy scripts for reference.
+
+## Note (Dec 1, 2026)
+
+The live site was last deployed from a local copy, not from `main`. These live pages are not in this repo yet:
+`/marion-county-down-payment-assistance/`, `/blog/marion-county-ship-paused-down-payment-help-ocala/`, `/downloads/realtor-dpa-guide-marion-county.pdf`, and the blog posts' updated "recent posts" lists.
+Building and deploying `main` as it stands would remove them, so bring them into `content/` before the next deploy from git.
+Branch `seo-fixes-dec-1` holds the Dec 1 SEO changes (schema, Ocala FAQ, homepage headline, DPA video, author/tag redirects).

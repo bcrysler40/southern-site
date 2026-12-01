@@ -84,6 +84,22 @@
       "source": "/loans/hobby-farm-loans-marion-county/",
       "destination": "/loans/hobby-farm-loans/",
       "permanent": true
+    },
+    {
+      "source": "/author/:slug/",
+      "destination": "/about/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/:slug/",
+      "destination": "/blog/",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/wp-content/:path*",
+      "destination": "https://southernhl-1phw4k3z0-cryslermortgage-2029.vercel.app/wp-content/:path*"
     }
   ]
 }
