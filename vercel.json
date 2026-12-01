@@ -94,6 +94,36 @@
       "source": "/tag/:slug/",
       "destination": "/blog/",
       "permanent": true
+    },
+    {
+      "source": "/secure-application/",
+      "destination": "https://southernhl.co/",
+      "permanent": false
+    },
+    {
+      "source": "/loans/harp-loans/",
+      "destination": "/what-are-the-benefits-of-refinancing-making-your-home-work-for-you/",
+      "permanent": true
+    },
+    {
+      "source": "/loans/hometownheroes/",
+      "destination": "/loans/down-payment-assistance/",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-calculator/",
+      "destination": "/contact/",
+      "permanent": true
+    },
+    {
+      "source": "/contact-us/",
+      "destination": "/contact/",
+      "permanent": true
+    },
+    {
+      "source": "/adjustable-rate-mortgage/",
+      "destination": "/loans/adjustable-rate-mortgage/",
+      "permanent": true
     }
   ],
   "rewrites": [
