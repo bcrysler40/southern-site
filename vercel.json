@@ -124,6 +124,11 @@
       "source": "/adjustable-rate-mortgage/",
       "destination": "/loans/adjustable-rate-mortgage/",
       "permanent": true
+    },
+    {
+      "source": "/loans/construction-/",
+      "destination": "/loans/construction-loans/",
+      "permanent": true
     }
   ],
   "rewrites": [

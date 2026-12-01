@@ -114,6 +114,10 @@ def apply_seo(p):
                 n["openingHours"] = ["Mo-Fr 08:30-17:30"]
                 n.setdefault("telephone", "+1-" + PHONE)
                 n["areaServed"] = {"@type": "State", "name": "Florida"}
+            if n.get("@type") == "AboutPage" and p["url"] == "/about/":
+                # Brandon's profile page, so Google can show it as a Profile page rich result
+                n["@type"] = ["AboutPage", "ProfilePage"]
+                n["mainEntity"] = {"@id": PERSON_ID}
             if n.get("@type") == "WebPage" and o.get("title"):
                 n["name"] = p["title"]
                 if p.get("description"): n["description"] = p["description"]
