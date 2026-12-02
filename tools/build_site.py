@@ -444,7 +444,6 @@ def render_home(p):
     <div class="btns"><a class="btn btn-teal" href="{APPLY}" target="_blank" rel="noopener">Get Pre-Approved</a><a class="btn btn-ghost" href="tel:{PHONE_TEL}">{ICON['phone']} Call {PHONE}</a></div>
     <div class="trust" style="margin-top:26px"><span><b>Since 2000</b> serving Florida families</span><span><b>NMLS# {NMLS}</b></span><span><b>Equal Housing</b> Opportunity</span></div>
   </div>
-  {quote_form()}
 </div></section>"""
     strip_ = f"""<section class="strip"><div class="wrap">
   <div class="stat"><div class="badge">{ICON['clock']}</div><div><div class="n">Minutes</div><div class="t">to apply online and get pre-approved</div></div></div>
@@ -457,14 +456,18 @@ def render_home(p):
   {loan_cards(limit=9)}
   <div class="center btns" style="margin-top:34px;justify-content:center"><a class="btn btn-navy" href="/loans/">See all loan options</a><a class="btn btn-teal" href="{MAP_URL}" target="_blank" rel="noopener">See 4.99% homes on the map</a></div>
 </div></section>"""
-    steps = f"""<section class="s alt"><div class="wrap">
-  <div class="s-head"><span class="eyebrow">How it works</span><h2>From pre-approval to keys in hand</h2><p>We've streamlined the process so you always know what's next.</p></div>
-  <div class="steps">
-    <div class="step"><h3>Get pre-approved</h3><p>Apply online in minutes or call us. We'll review your options and give you a clear pre-approval to shop with.</p></div>
-    <div class="step"><h3>Choose your loan</h3><p>We walk you through the programs you qualify for, side by side, so you can pick the payment and terms that fit.</p></div>
-    <div class="step"><h3>Close with confidence</h3><p>We stay in touch from contract to closing and coordinate with your agent, builder and title company.</p></div>
+    steps = f"""<section class="s alt home-quote"><div class="wrap">
+  <div>
+    <span class="eyebrow">How it works</span><h2>From pre-approval to keys in hand</h2>
+    <p class="lead-mute">We've streamlined the process so you always know what's next.</p>
+    <div class="steps steps-stack">
+      <div class="step"><h3>Get pre-approved</h3><p>Apply online in minutes or call us. We'll review your options and give you a clear pre-approval to shop with.</p></div>
+      <div class="step"><h3>Choose your loan</h3><p>We walk you through the programs you qualify for, side by side, so you can pick the payment and terms that fit.</p></div>
+      <div class="step"><h3>Close with confidence</h3><p>We stay in touch from contract to closing and coordinate with your agent, builder and title company.</p></div>
+    </div>
+    <div style="margin-top:28px"><a class="btn btn-line" href="/mortgage-process/">See the full mortgage process</a></div>
   </div>
-  <div class="center" style="margin-top:34px"><a class="btn btn-line" href="/mortgage-process/">See the full mortgage process</a></div>
+  {quote_form()}
 </div></section>"""
     investors = f"""<section class="s dark on-dark"><div class="wrap split">
   <div><span class="eyebrow">Self-employed &amp; investors</span><h2>Options for entrepreneurs and investors</h2>
@@ -478,7 +481,7 @@ def render_home(p):
   {post_cards(POSTS[:3])}
   <div class="center" style="margin-top:34px"><a class="btn btn-line" href="/blog/">Read more articles</a></div>
 </div></section>"""
-    return doc(p, hero + strip_ + loans + steps + investors + reviews() + blog + cta_band())
+    return doc(p, hero + steps + strip_ + loans + investors + reviews() + blog + cta_band())
 
 def render_content(p, crumbs=None, side_current="", show_grid_title="Explore loan options"):
     body, grid = render_sections(p.get("sections", []))
