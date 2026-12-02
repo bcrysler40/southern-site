@@ -82,9 +82,9 @@ nav.main>div:hover .mega,nav.main>div:focus-within .mega{display:grid}
 .hero-home .wrap{display:grid;grid-template-columns:minmax(0,780px);gap:56px;align-items:center;padding-top:80px;padding-bottom:88px}
 .home-quote .wrap{display:grid;grid-template-columns:1fr minmax(0,460px);gap:56px;align-items:start}
 .home-quote .lead-mute{color:var(--mute);font-size:1.08rem;margin-bottom:26px}
-.steps-stack{grid-template-columns:1fr;gap:16px}
-.steps-stack .step{display:grid;grid-template-columns:44px 1fr;column-gap:18px;padding:22px 24px}
-.steps-stack .step:before{grid-row:span 2;margin:0}
+.steps.steps-stack{grid-template-columns:1fr;gap:16px}
+.steps-stack .step.step{display:grid;grid-template-columns:44px 1fr;column-gap:18px;padding:22px 24px}
+.steps-stack .step.step:before{grid-row:span 2;margin:0}
 .steps-stack .step h3{margin:0 0 4px}
 .home-quote .quote-card{position:sticky;top:calc(var(--hdr, 80px) + 20px)}
 .checks{list-style:none;padding:0;margin:26px 0 30px;display:grid;gap:10px}
