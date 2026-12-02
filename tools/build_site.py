@@ -481,7 +481,7 @@ def render_home(p):
   {post_cards(POSTS[:3])}
   <div class="center" style="margin-top:34px"><a class="btn btn-line" href="/blog/">Read more articles</a></div>
 </div></section>"""
-    return doc(p, hero + steps + strip_ + loans + investors + reviews() + blog + cta_band())
+    return doc(p, hero + strip_ + loans + steps + investors + reviews() + blog + cta_band())
 
 def render_content(p, crumbs=None, side_current="", show_grid_title="Explore loan options"):
     body, grid = render_sections(p.get("sections", []))
