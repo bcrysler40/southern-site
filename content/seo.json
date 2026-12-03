@@ -131,6 +131,10 @@
   "/loans/hobby-farm-loans/": {
    "title": "Hobby Farm Loans in Florida | Southern Home Loans",
    "description": "Financing for hobby farms, horse properties and homes on acreage across Florida. Conventional, FHA, VA, USDA, land and construction loans."
+  },
+  "/loans/attorney-and-pilot-mortgage-loans/": {
+   "title": "Attorney & Pilot Mortgage Loans | Southern Home Loans",
+   "description": "Home loans for attorneys and airline pilots: no mortgage insurance up to $2 million, gift funds allowed, and qualify on a new job or pilot contract."
   }
  },
  "faqs": {
@@ -504,6 +508,40 @@
    [
     "Does a forward commitment affect the appraisal?",
     "The home is sold at its full list price, so the recorded sale price is not reduced the way a price cut would be. Builder-paid financing costs are disclosed in the transaction as required."
+   ]
+  ],
+  "/loans/attorney-and-pilot-mortgage-loans/": [
+   [
+    "What is the Sequoia loan?",
+    "Sequoia is a mortgage program for attorneys and airline pilots. It offers loans up to $2 million with no mortgage insurance, fixed and adjustable-rate options, gift funds for closing, and manual underwriting that qualifies you on how you actually earn."
+   ],
+   [
+    "Who qualifies for the attorney and pilot mortgage?",
+    "At least one borrower who will live in the home, and whose income is used to qualify, must have been admitted to the bar (attorneys) or issued an Airline Transport Pilot (ATP) certificate (pilots) within the last 10 years."
+   ],
+   [
+    "Does the Sequoia loan have mortgage insurance?",
+    "No. There is no mortgage insurance on Sequoia loans up to $2,000,000."
+   ],
+   [
+    "What credit score do I need?",
+    "Loans up to $1.5 million need a credit score of 680 or higher. Loans up to $2 million need a score of 720 or higher."
+   ],
+   [
+    "Can I qualify before I start a new job?",
+    "Yes. Projected income can be used when your start date is up to 150 days after your loan closes. That works for attorneys joining a new firm and pilots starting at a new airline."
+   ],
+   [
+    "How do pilots qualify for this mortgage?",
+    "Pilots can qualify using their guaranteed minimum hours multiplied by their current contractual pay rate, instead of waiting for a long history of pay at the new rate."
+   ],
+   [
+    "I just made partner. Can I use my new income?",
+    "Yes. A promotion, firm change or admission to the partnership can qualify on your current compensation through manual underwriting."
+   ],
+   [
+    "Can family members help with the down payment?",
+    "Yes. Gift funds can be used for the entire down payment, closing costs and reserves."
    ]
   ]
  }
