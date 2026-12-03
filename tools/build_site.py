@@ -444,7 +444,6 @@ def render_home(p):
     <div class="btns"><a class="btn btn-teal" href="{APPLY}" target="_blank" rel="noopener">Get Pre-Approved</a><a class="btn btn-ghost" href="tel:{PHONE_TEL}">{ICON['phone']} Call {PHONE}</a></div>
     <div class="trust" style="margin-top:26px"><span><b>Since 2000</b> serving Florida families</span><span><b>NMLS# {NMLS}</b></span><span><b>Equal Housing</b> Opportunity</span></div>
   </div>
-  {quote_form()}
 </div></section>"""
     strip_ = f"""<section class="strip"><div class="wrap">
   <div class="stat"><div class="badge">{ICON['clock']}</div><div><div class="n">Minutes</div><div class="t">to apply online and get pre-approved</div></div></div>
