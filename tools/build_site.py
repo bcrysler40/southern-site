@@ -516,7 +516,7 @@ COMPARE_TYPES = [   # (loan type, link, who it fits, what stands out) – Reg Z-
     ("FHA loans", "/loans/fha-loans/", "First-time buyers and buyers rebuilding credit", "Flexible credit guidelines and low down payment options, insured by the Federal Housing Administration"),
     ("VA loans", "/loans/va-loans/", "Eligible veterans, service members and surviving spouses", "Backed by the Department of Veterans Affairs, with no monthly mortgage insurance"),
     ("USDA loans", "/loans/usda-loans/", "Buyers in eligible rural and suburban areas who meet income limits", "Backed by USDA Rural Development for homes in eligible areas"),
-    ("Conventional fixed-rate loans", "/loans/30-year-fixed-mortgage/", "Buyers with steady credit who want a rate that never changes", "Choose a 30-year or <a href=\"/loans/15-year-fixed-mortgage/\">15-year</a> term; mortgage insurance can be removed later"),
+    ("Conventional fixed-rate loans", "/loans/30-year-fixed-mortgage/", "Buyers with steady credit who want a rate that never changes", "The rate stays the same for the life of the loan, and mortgage insurance can be removed later"),
     ("Adjustable-rate mortgages (ARMs)", "/loans/adjustable-rate-mortgage/", "Buyers who expect to move or refinance in a few years", "Lower starting rate that can change after the fixed period ends"),
     ("Jumbo loans", "/loans/jumbo-loans/", "Higher-priced homes", "Loan amounts above the conforming loan limit"),
     ("Construction loans", "/loans/construction-loans/", "Buyers building a new home", "Construction-to-permanent financing with one closing"),
