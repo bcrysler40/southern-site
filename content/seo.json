@@ -6,8 +6,8 @@
    "description": "Ocala-based mortgage lender serving all of Florida. FHA, VA, USDA, conventional, construction, land and down payment assistance loans. Get pre-approved today."
   },
   "/loans/": {
-   "title": "Florida Home Loan Options | Southern Home Loans",
-   "description": "Compare FHA, VA, USDA, conventional, jumbo, construction, land, 203(k), reverse and manufactured home loans from Southern Home Loans in Ocala, FL."
+   "title": "Types of Home Loans in Florida: FHA, VA, USDA & More | Southern Home Loans",
+   "description": "Compare the types of mortgages available in Florida: FHA, VA, USDA, conventional, jumbo, construction, land, 203(k), reverse and manufactured home loans."
   },
   "/loans/builder-advantage-program/": {
    "title": "Builder Forward Commitments in Florida | Southern Home Loans",
@@ -63,7 +63,7 @@
   },
   "/loans/reverse-mortgage/": {
    "title": "Reverse Mortgage (HECM) in Florida | Southern Home Loans",
-   "description": "Florida homeowners 62 and older (55 and older with certain programs) can turn home equity into cash with a reverse mortgage. Learn how it works."
+   "description": "Florida homeowners 62 and older can use an FHA reverse mortgage (HECM), and our non-FHA reverse mortgage starts at 55. Learn how reverse mortgages work."
   },
   "/loans/manufactured-home-financing/": {
    "title": "Manufactured Home Loans in Florida | Southern Home Loans",
@@ -135,6 +135,24 @@
   "/loans/attorney-and-pilot-mortgage-loans/": {
    "title": "Attorney & Pilot Mortgage Loans | Southern Home Loans",
    "description": "Home loans for attorneys and airline pilots: no mortgage insurance up to $2 million, gift funds allowed, and qualify on a new job or pilot contract."
+  },
+  "/home-loans-for-firefighters/": {
+   "title": "Florida Home Loans for Firefighters (2026 Guide) | Southern Home Loans",
+   "description": "Florida firefighter mortgage guide: Hometown Heroes assistance up to $35,000, HUD Good Neighbor Next Door, FHA, VA and USDA loans, and how overtime counts.",
+   "modified": "2026-12-07",
+   "keywords": "home loans for firefighters, firefighter mortgage, Florida Hometown Heroes"
+  },
+  "/home-loans-for-law-enforcement/": {
+   "title": "Florida Home Loans for Police Officers (2026 Guide) | Southern Home Loans",
+   "description": "Florida police mortgage guide: Hometown Heroes assistance up to $35,000, HUD Good Neighbor Next Door, FHA, VA and USDA loans, and how overtime counts.",
+   "modified": "2026-12-07",
+   "keywords": "home loans for law enforcement, police mortgage, Florida Hometown Heroes"
+  },
+  "/home-loans-for-first-responders/": {
+   "title": "Florida Home Loans for First Responders (2026) | Southern Home Loans",
+   "description": "Home loans for Florida first responders: Hometown Heroes down payment and closing cost help, Good Neighbor Next Door, and FHA, VA and USDA loans.",
+   "modified": "2026-12-07",
+   "keywords": "home loans for first responders, first responder mortgage, Florida Hometown Heroes"
   }
  },
  "faqs": {
@@ -351,7 +369,7 @@
   "/loans/reverse-mortgage/": [
    [
     "Who qualifies for a reverse mortgage?",
-    "Homeowners 62 and older qualify for the FHA-insured reverse mortgage (HECM), and certain other reverse mortgage programs are available starting at age 55. You need significant equity and must live in the home as your primary residence. Counseling with a HUD-approved counselor is required for an FHA reverse mortgage."
+    "Homeowners 62 and older qualify for the FHA-insured reverse mortgage (HECM). Our non-FHA reverse mortgage is available starting at age 55. You need significant equity and must live in the home as your primary residence. Counseling with a HUD-approved counselor is required for an FHA reverse mortgage."
    ],
    [
     "Do I still own my home with a reverse mortgage?",
@@ -542,6 +560,82 @@
    [
     "Can family members help with the down payment?",
     "Yes. Gift funds can be used for the entire down payment, closing costs and reserves."
+   ]
+  ],
+  "/home-loans-for-firefighters/": [
+   [
+    "Is there a special mortgage for firefighters?",
+    "There is no separate firefighter mortgage product. Firefighters use standard FHA, VA, USDA or conventional loans, and the savings come from programs such as Florida Hometown Heroes and HUD's Good Neighbor Next Door."
+   ],
+   [
+    "Do Florida firefighters qualify for Hometown Heroes?",
+    "Yes. Firefighters who work full time for a Florida-based employer are among the eligible occupations, as long as they are first-time buyers, meet the county income limit and buy a primary residence in Florida."
+   ],
+   [
+    "How much is Florida Hometown Heroes assistance?",
+    "Hometown Heroes provides 5% of the first mortgage amount, with a $10,000 minimum and a $35,000 maximum, toward the down payment and closing costs. It is a 0% interest, 30-year deferred second mortgage with no monthly payment, due when you sell, refinance, transfer the home or stop living in it. Funding is set each year by the Legislature, so availability changes."
+   ],
+   [
+    "Does firefighter overtime count toward a mortgage?",
+    "Usually, yes. Overtime and shift pay generally count when you have about a two-year history and your employer expects it to continue. Lenders average it over that period."
+   ],
+   [
+    "Can firefighters get 50% off a home?",
+    "Through HUD's Good Neighbor Next Door program, full-time firefighters and EMTs can buy certain HUD-owned homes in revitalization areas at 50% off the list price, if they live in the home for 36 months. Homes are limited and change weekly."
+   ]
+  ],
+  "/home-loans-for-law-enforcement/": [
+   [
+    "What is a police mortgage?",
+    "A police mortgage is a marketing name for a standard FHA, VA, USDA or conventional loan paired with a program for public servants. In Florida, the main programs are Florida Hometown Heroes and HUD's Good Neighbor Next Door."
+   ],
+   [
+    "Do Florida police officers qualify for Hometown Heroes?",
+    "Yes. Sworn law enforcement and corrections officers who work full time for a Florida-based employer are among the eligible occupations, as long as they are first-time buyers, meet the county income limit and buy a primary residence in Florida."
+   ],
+   [
+    "How much is Florida Hometown Heroes assistance?",
+    "Hometown Heroes provides 5% of the first mortgage amount, with a $10,000 minimum and a $35,000 maximum, toward the down payment and closing costs. It is a 0% interest, 30-year deferred second mortgage with no monthly payment, due when you sell, refinance, transfer the home or stop living in it. Funding is set each year by the Legislature, so availability changes."
+   ],
+   [
+    "Does overtime and off-duty detail pay count toward a mortgage?",
+    "Usually, yes. Overtime, shift differential and off-duty detail income generally count when you have about a two-year history and the income is expected to continue. Lenders average it over that period."
+   ],
+   [
+    "Can police officers get 50% off a home?",
+    "Through HUD's Good Neighbor Next Door program, full-time sworn law enforcement officers can buy certain HUD-owned homes in revitalization areas at 50% off the list price, if they live in the home for 36 months and serve the area where the home is located."
+   ]
+  ],
+  "/home-loans-for-first-responders/": [
+   [
+    "What home loan programs are there for first responders in Florida?",
+    "Florida first responders can use Florida Hometown Heroes for down payment and closing cost assistance, HUD's Good Neighbor Next Door for discounted HUD homes, Luminate Path down payment assistance, and county SHIP programs, paired with FHA, VA, USDA or conventional loans."
+   ],
+   [
+    "How much is Florida Hometown Heroes assistance?",
+    "Hometown Heroes provides 5% of the first mortgage amount, with a $10,000 minimum and a $35,000 maximum, toward the down payment and closing costs. It is a 0% interest, 30-year deferred second mortgage with no monthly payment, due when you sell, refinance, transfer the home or stop living in it. Funding is set each year by the Legislature, so availability changes."
+   ],
+   [
+    "Do I have to be a first-time buyer?",
+    "Hometown Heroes is for first-time buyers. Luminate Path, Luminate Bank's own down payment assistance program, has no first-time buyer requirement."
+   ]
+  ],
+  "/loans/": [
+   [
+    "What are the main types of mortgage loans?",
+    "The main types are conventional loans, which are not government-backed, and government-backed FHA, VA and USDA loans. Within those, you can choose a fixed rate or an adjustable rate. Specialty loans cover construction, land, renovation (203k), jumbo, manufactured homes and reverse mortgages."
+   ],
+   [
+    "Which type of home loan is best for a first-time buyer in Florida?",
+    "Many first-time buyers start with an FHA loan for its flexible credit guidelines, or a VA or USDA loan if they qualify. Pairing the loan with Florida down payment assistance, such as Hometown Heroes or Luminate Path, can lower the cash needed to close."
+   ],
+   [
+    "What is the difference between FHA and conventional loans?",
+    "FHA loans are insured by the Federal Housing Administration and have more flexible credit guidelines. Conventional loans are not government-backed, often cost less for borrowers with strong credit, and let you remove mortgage insurance once you build enough equity."
+   ],
+   [
+    "Can I use down payment assistance with any type of loan?",
+    "Florida Hometown Heroes and most Florida Housing programs pair with FHA, VA, USDA and conventional loans. Each program has its own income, purchase price and first-time buyer rules, so we check them together when you get pre-approved."
    ]
   ]
  }

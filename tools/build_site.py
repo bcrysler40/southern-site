@@ -72,12 +72,16 @@ def apply_seo(p):
     o = SEO["pages"].get(p["url"], {})
     if o.get("title"): p["title"] = o["title"]
     if o.get("description"): p["description"] = o["description"]
+    if o.get("modified"): p["modified"] = o["modified"]   # date a page was last refreshed (YYYY-MM-DD)
     meta = [m for m in p.get("meta", []) if not re.search(r'name="twitter:(label|data)\d"', m)]   # "Written by cody" leftovers
     meta = [re.sub(r'content="@https://twitter.com/SouthernHL"', 'content="@SouthernHL"', m) for m in meta]
     url = p.get("canonical") or DOMAIN + p["url"]
     for k, v in (("og:title", p.get("title")), ("twitter:title", p.get("title")), ("og:description", p.get("description")),
                  ("twitter:description", p.get("description")), ("og:url", url)):
         if v: _meta_set(meta, k, v)
+    if o.get("modified"):
+        for k in ("og:updated_time", "article:modified_time"):
+            _meta_set(meta, k, o["modified"])
     if not any('og:image"' in m for m in meta):
         _meta_set(meta, "og:image", DOMAIN + (p.get("image") or HERO)); _meta_set(meta, "twitter:card", "summary_large_image")
     p["meta"] = meta
@@ -97,6 +101,12 @@ def apply_seo(p):
             if n.get("@type") == "WebPage" and o.get("title"):
                 n["name"] = p["title"]
                 if p.get("description"): n["description"] = p["description"]
+            if n.get("@type") == "BlogPosting" and o.get("title"):
+                n["headline"] = n["name"] = p.get("h1") or p["title"]
+                if p.get("description"): n["description"] = p["description"]
+                if o.get("keywords"): n["keywords"] = o["keywords"]
+            if n.get("@type") in ("WebPage", "BlogPosting") and o.get("modified"):
+                n["dateModified"] = o["modified"]
         lds.append(json.dumps(d, ensure_ascii=False, separators=(",", ":")))
     faqs = SEO["faqs"].get(p["url"])
     if faqs:
@@ -467,16 +477,25 @@ def render_content(p, crumbs=None, side_current="", show_grid_title="Explore loa
 </div></section>""" + grid_html + reviews() + band
     return doc(p, main)
 
+def post_faq(p):
+    if not p.get("faqs"):
+        return ""
+    return '<div class="block faq"><h2>Frequently asked questions</h2>' + "".join(
+        f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in p["faqs"]) + "</div>"
+
 def render_post(p):
     cat_url = next((u for u, n in CATS.items() if n == p.get("category")), "/blog/")
-    meta = f'<div class="post-meta"><span>{esc(p.get("category",""))}</span><span>{fmt_date(p.get("date"))}</span><span>By Brandon Crysler</span></div>'
+    shown = fmt_date(p.get("date"))
+    if SEO["pages"].get(p["url"], {}).get("modified"):
+        shown = "Updated " + fmt_date(p["modified"][:10])
+    meta = f'<div class="post-meta"><span>{esc(p.get("category",""))}</span><span>{shown}</span><span>By Brandon Crysler</span></div>'
     hero = f"""<section class="hero page-hero noimg on-dark" style="--hero-img:url('{p.get('image') or HERO}')"><div class="wrap" style="padding-bottom:90px">
   <div><div class="crumbs"><a href="/">Home</a> / <a href="/blog/">Blog</a> / <a href="{cat_url}">{esc(p.get('category',''))}</a></div>
   <h1>{esc(p['h1'])}</h1>{meta}</div></div></section>"""
     feat = f'<div class="post-feature"><img src="{p["image"]}" alt="{esc(p["h1"])}" fetchpriority="high"></div>' if p.get("image") else ""
     related = [x for x in POSTS if x["url"] != p["url"] and x.get("category") == p.get("category")][:3] or [x for x in POSTS if x["url"] != p["url"]][:3]
     main = hero + feat + f"""<section class="s" style="padding-top:56px"><div class="wrap content-grid">
-  <article class="prose content">{p['body']}
+  <article class="prose content">{p['body']}{post_faq(p)}
     <div class="author"><img src="{BRANDON}" alt="Brandon Crysler" width="76" height="76"><div><b>Brandon Crysler</b><br>Branch Manager at Southern Home Loans · NMLS# {NMLS}. Questions about this article? <a href="tel:{PHONE_TEL}">Call {PHONE}</a>.</div></div>
     <div style="margin-top:44px">{quote_form("Talk to a loan officer")}</div>
   </article>
@@ -493,9 +512,38 @@ def blog_index(p, posts, active_url="/blog/", heading="The Southern Home Loans B
     main = hero + f'<section class="s"><div class="wrap"><div class="chips">{chips}</div>{post_cards(posts)}</div></section>' + cta_band()
     return doc(p, main)
 
+COMPARE_TYPES = [   # (loan type, link, who it fits, what stands out) – Reg Z-safe: no down payment, payment or term figures
+    ("FHA loans", "/loans/fha-loans/", "First-time buyers and buyers rebuilding credit", "Flexible credit guidelines and low down payment options, insured by the Federal Housing Administration"),
+    ("VA loans", "/loans/va-loans/", "Eligible veterans, service members and surviving spouses", "Backed by the Department of Veterans Affairs, with no monthly mortgage insurance"),
+    ("USDA loans", "/loans/usda-loans/", "Buyers in eligible rural and suburban areas who meet income limits", "Backed by USDA Rural Development for homes in eligible areas"),
+    ("Conventional fixed-rate loans", "/loans/30-year-fixed-mortgage/", "Buyers with steady credit who want a rate that never changes", "Choose a 30-year or <a href=\"/loans/15-year-fixed-mortgage/\">15-year</a> term; mortgage insurance can be removed later"),
+    ("Adjustable-rate mortgages (ARMs)", "/loans/adjustable-rate-mortgage/", "Buyers who expect to move or refinance in a few years", "Lower starting rate that can change after the fixed period ends"),
+    ("Jumbo loans", "/loans/jumbo-loans/", "Higher-priced homes", "Loan amounts above the conforming loan limit"),
+    ("Construction loans", "/loans/construction-loans/", "Buyers building a new home", "Construction-to-permanent financing with one closing"),
+    ("Lot and land loans", "/loans/lot-and-land-loans/", "Buyers buying land now to build later", "Financing for vacant lots and acreage"),
+    ("203(k) renovation loans", "/loans/203k-loans/", "Buyers taking on a home that needs work", "Buy or refinance and finance the repairs in one FHA loan"),
+    ("Manufactured home loans", "/loans/manufactured-home-financing/", "Manufactured and mobile home buyers", "Financing for manufactured and mobile homes that meet program guidelines"),
+    ("Down payment assistance", "/loans/down-payment-assistance/", "Buyers who need help with upfront costs", "Florida Hometown Heroes, Luminate Path and county programs, paired with FHA, VA, USDA or conventional loans"),
+    ("Reverse mortgages", "/loans/reverse-mortgage/", "Homeowners 62 and older for an FHA HECM; 55 and older for our non-FHA reverse mortgage", "Turn home equity into cash with no required monthly mortgage payment; you still pay taxes, insurance and upkeep"),
+    ("Portfolio and non-QM loans", "/portfolio-products/", "Self-employed borrowers and real estate investors", "Bank-statement, DSCR and other alternative-income programs"),
+]
+
+def compare_types():
+    rows = "".join(f'<tr><td><a href="{u}"><b>{esc(t)}</b></a></td><td>{esc(w)}</td><td>{d}</td></tr>' for t, u, w, d in COMPARE_TYPES)
+    return f"""<section class="s alt" id="compare"><div class="wrap prose" style="max-width:1000px">
+<h2>Types of mortgages compared</h2>
+<p>The right type of home loan depends on your credit, how much you have saved, where you're buying and how long you plan to stay. Here's how the main mortgage types we offer in Florida compare. Brandon and the Southern Home Loans team will price more than one for you side by side.</p>
+<table><thead><tr><th>Loan type</th><th>Who it fits</th><th>What stands out</th></tr></thead><tbody>{rows}</tbody></table>
+<p>Not sure which one fits? <a href="#quote" onclick="return goQuote()">Get a free quote</a> or call <a href="tel:{PHONE_TEL}">{PHONE}</a>, and we'll compare your options for you.</p>
+</div></section>"""
+
 def render_loans(p):
-    main = page_hero(p, eyebrow="Loan options", lead="Compare the programs we offer for buyers, builders and investors, then get a free quote on the one that fits.", image="") + \
-        f'<section class="s"><div class="wrap">{loan_cards()}</div></section>' + \
+    faq = ""
+    if p.get("faqs"):
+        faq = '<section class="s"><div class="wrap prose" style="max-width:1000px"><div class="block faq"><h2>Frequently asked questions</h2>' + "".join(
+            f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in p["faqs"]) + "</div></div></section>"
+    main = page_hero(p, eyebrow="Loan options", lead="Compare FHA, VA, USDA, conventional, construction and the other types of home loans we offer across Florida, then get a free quote on the one that fits.", image="") + \
+        f'<section class="s"><div class="wrap">{loan_cards()}</div></section>' + compare_types() + faq + \
         f"""<section class="s alt"><div class="wrap split"><div><span class="eyebrow">Investors &amp; self-employed</span><h2>Portfolio products</h2>
 <p>Bank-statement, investor cash-flow and ATR-in-full programs with simplified qualifications.</p><a class="btn btn-navy" href="/portfolio-products/">Explore portfolio products</a></div>
 <div>{quote_form()}</div></div></section>""" + reviews() + cta_band()
