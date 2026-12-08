@@ -153,6 +153,10 @@
    "description": "Home loans for Florida first responders: Hometown Heroes down payment and closing cost help, Good Neighbor Next Door, and FHA, VA and USDA loans.",
    "modified": "2026-12-07",
    "keywords": "home loans for first responders, first responder mortgage, Florida Hometown Heroes"
+  },
+  "/dscr-loan-florida/": {
+   "title": "DSCR Loan Florida: 2027 Requirements & Investor Guide",
+   "description": "How DSCR loans work in Florida, what lenders require in 2027, and how Amendment 3's new 5% cap on rental assessments helps your ratio."
   }
  },
  "faqs": {
@@ -636,6 +640,32 @@
    [
     "Can I use down payment assistance with any type of loan?",
     "Florida Hometown Heroes and most Florida Housing programs pair with FHA, VA, USDA and conventional loans. Each program has its own income, purchase price and first-time buyer rules, so we check them together when you get pre-approved."
+   ]
+  ],
+  "/dscr-loan-florida/": [
+   [
+    "What is a DSCR loan and how does it work?",
+    "A DSCR (debt service coverage ratio) loan is a mortgage for an investment property that is approved mainly on the property's rental income. The lender divides monthly rent by the monthly principal, interest, taxes, insurance and HOA dues (PITIA). If the rent covers that cost, the loan can work without your tax returns or W-2s."
+   ],
+   [
+    "What are the requirements for a DSCR loan in Florida?",
+    "Most lenders want a non-owner-occupied investment property, a DSCR of about 1.0 or higher, acceptable credit, cash reserves after closing and a full appraisal that includes a market-rent estimate. Equity and reserve requirements vary by lender and scenario, so ask for a quote on your specific deal."
+   ],
+   [
+    "How do I qualify for a DSCR loan?",
+    "Start by estimating rent, insurance and taxes on the full purchase price so you know your ratio. Then check your credit and reserves, decide whether to buy in your name or an LLC, and get pre-qualified so the lender can confirm the ratio, equity and reserves your scenario needs."
+   ],
+   [
+    "Can I get a DSCR loan for a short-term rental or Airbnb in Florida?",
+    "Many DSCR programs allow short-term rentals, but lenders may want booking history or a third-party rent estimate. Before you count on nightly-rental income in Florida, check state licensing, local rules and the transient rental taxes that apply."
+   ],
+   [
+    "Is a DSCR loan better than a conventional investment property loan?",
+    "Not always. A conventional loan is often cheaper if your income is easy to document. A DSCR loan usually fits better if your tax returns understate your income, you own several rentals, or you want to close in an LLC."
+   ],
+   [
+    "How does Florida's Amendment 3 affect rental property owners?",
+    "Starting January 1, 2027, Amendment 3 lowers the yearly cap on assessment increases for non-homestead property, including rentals, from 10% to 5% for county, city and special-district taxes. The cap resets after a sale, and rentals do not receive the larger homestead exemption."
    ]
   ]
  }

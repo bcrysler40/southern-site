@@ -492,7 +492,7 @@ def render_post(p):
     hero = f"""<section class="hero page-hero noimg on-dark" style="--hero-img:url('{p.get('image') or HERO}')"><div class="wrap" style="padding-bottom:90px">
   <div><div class="crumbs"><a href="/">Home</a> / <a href="/blog/">Blog</a> / <a href="{cat_url}">{esc(p.get('category',''))}</a></div>
   <h1>{esc(p['h1'])}</h1>{meta}</div></div></section>"""
-    feat = f'<div class="post-feature"><img src="{p["image"]}" alt="{esc(p["h1"])}" fetchpriority="high"></div>' if p.get("image") else ""
+    feat = f'<div class="post-feature"><img src="{p["image"]}" alt="{esc(p.get("image_alt") or p["h1"])}" fetchpriority="high"></div>' if p.get("image") else ""
     related = [x for x in POSTS if x["url"] != p["url"] and x.get("category") == p.get("category")][:3] or [x for x in POSTS if x["url"] != p["url"]][:3]
     main = hero + feat + f"""<section class="s" style="padding-top:56px"><div class="wrap content-grid">
   <article class="prose content">{p['body']}{post_faq(p)}
