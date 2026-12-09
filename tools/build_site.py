@@ -300,10 +300,13 @@ function goQuote(){{var q=document.getElementById('quote');if(q){{q.scrollIntoVi
 </script>
 </body></html>"""
 
-def quote_form(title="Get your free quote", sub="Tell us a little about your plans and a loan officer will reach out with options and rates. No obligation.", anchor=True, apply=True):
+QUOTE_NO_HEADING = {"/marion-county-down-payment-assistance/", "/blog/marion-county-ship-paused-down-payment-help-ocala/"}
+
+def quote_form(title="Get your free quote", sub="Tell us a little about your plans and a loan officer will reach out with options and rates. No obligation.", anchor=True, apply=True, heading=True):
     aid = ' id="quote"' if anchor else ""
+    head = f'<h2>{esc(title)}</h2><p class="sub">{esc(sub)}</p>' if heading else ""
     return f"""<div class="quote-card"{aid}>
-  <h2>{esc(title)}</h2><p class="sub">{esc(sub)}</p>
+  {head}
   <div class="hs-form-frame" data-region="{HS_REGION}" data-form-id="{HS_FORM}" data-portal-id="{HS_PORTAL}"></div>
   <p class="form-fallback">Prefer to talk? Call <a href="tel:{PHONE_TEL}">{PHONE}</a>{f' or <a href="{APPLY}" target="_blank" rel="noopener">apply online</a>' if apply else ''}.</p>
 </div>"""
@@ -472,7 +475,7 @@ def render_content(p, crumbs=None, side_current="", show_grid_title="Explore loa
     if p.get("url") in DOWNLOADS:
         guide = f'<div class="block guide-dl"><h3>Free guide: How do construction loans work?</h3><p>From the first draw to your finished home — see how draws, interest-only payments and construction-to-permanent financing work.</p>{download_btn(p["url"], "btn btn-navy")}</div>'
     main = page_hero(p, crumbs=crumbs, apply=ap) + f"""<section class="s"><div class="wrap content-grid">
-  <div class="prose content">{guide}{map_callout() if p.get("url") in MAP_PAGES else ""}{body}{faq}<div style="margin-top:44px">{quote_form(apply=ap)}</div></div>
+  <div class="prose content">{guide}{map_callout() if p.get("url") in MAP_PAGES else ""}{body}{faq}<div style="margin-top:44px">{quote_form(apply=ap, heading=p.get("url") not in QUOTE_NO_HEADING)}</div></div>
   {sidebar(side_current, apply=ap)}
 </div></section>""" + grid_html + reviews() + band
     return doc(p, main)
@@ -497,7 +500,7 @@ def render_post(p):
     main = hero + feat + f"""<section class="s" style="padding-top:56px"><div class="wrap content-grid">
   <article class="prose content">{p['body']}{post_faq(p)}
     <div class="author"><img src="{BRANDON}" alt="Brandon Crysler" width="76" height="76"><div><b>Brandon Crysler</b><br>Branch Manager at Southern Home Loans · NMLS# {NMLS}. Questions about this article? <a href="tel:{PHONE_TEL}">Call {PHONE}</a>.</div></div>
-    <div style="margin-top:44px">{quote_form("Talk to a loan officer")}</div>
+    <div style="margin-top:44px">{quote_form("Talk to a loan officer", heading=p.get("url") not in QUOTE_NO_HEADING)}</div>
   </article>
   {sidebar()}
 </div></section>
@@ -622,6 +625,17 @@ def build():
     open(os.path.join(OUT, "b7589c92ab5559310f68eff9e7b66b65.txt"), "w").write("b7589c92ab5559310f68eff9e7b66b65")   # IndexNow key (Bing, Yandex, etc.)
     open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\n\nSitemap: {DOMAIN}/sitemap.xml\n")
     shutil.copy(os.path.join(UPLOADS_SRC, "2023/09/cropped-Favicon-Compass-32x32.png"), os.path.join(OUT, "favicon.ico"))
+    # Extra static files (guides and other downloads not stored under wp-content/uploads)
+    extra_dir = os.path.join(ROOT, "static")
+    if os.path.isdir(extra_dir):
+        for dirpath, _, files in os.walk(extra_dir):
+            for fn in files:
+                src = os.path.join(dirpath, fn)
+                rel = os.path.relpath(src, extra_dir)
+                dst = os.path.join(OUT, rel)
+                os.makedirs(os.path.dirname(dst), exist_ok=True)
+                shutil.copy(src, dst)
+                print("  copied static", rel)
     print(f"built {len(PAGES)} pages, {len(used)} images ({missing} missing)")
 
 def optimize_images(used, max_w=1600, max_bytes=300_000):
