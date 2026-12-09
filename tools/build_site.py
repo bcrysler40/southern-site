@@ -97,7 +97,8 @@ def apply_seo(p):
                 n["sameAs"] = [u for _, u in SOCIAL] + ["https://twitter.com/SouthernHL", GOOGLE_MAPS]
                 n["openingHours"] = ["Mo-Fr 08:30-17:30"]
                 n.setdefault("telephone", "+1-" + PHONE)
-                n["areaServed"] = {"@type": "State", "name": "Florida"}
+                n["areaServed"] = [{"@type": "State", "name": "Florida"}, {"@type": "Country", "name": "United States"}]
+                n["parentOrganization"] = {"@type": "Organization", "name": "Luminate Bank"}
             if n.get("@type") == "WebPage" and o.get("title"):
                 n["name"] = p["title"]
                 if p.get("description"): n["description"] = p["description"]
@@ -248,7 +249,7 @@ def header(apply=True):
 </div>"""
 
 def footer(apply=True):
-    loans = "".join(f'<li><a href="{l["href"]}">{esc(l["title"])}</a></li>' for l in LOANS[:9])
+    loans = "".join(f'<li><a href="{l["href"]}">{esc(l["title"])}</a></li>' for l in LOANS) + '<li><a href="/portfolio-products/">Portfolio Products (Investors)</a></li>'
     social = "".join(f'<a href="{u}" target="_blank" rel="noopener" aria-label="{n}">{ICON[{"Facebook":"fb","Instagram":"ig","LinkedIn":"li"}[n]]}</a>' for n, u in SOCIAL)
     year = datetime.date.today().year
     return f"""
@@ -313,9 +314,11 @@ def loan_cards(items=None, limit=None):
     if limit: items = items[:limit]
     out = []
     for l in items:
-        tag = f'<span class="tag">{BUILDER_RATE} ({BUILDER_APR} APR)*</span>' if "builder-advantage" in l["href"] else ""
+        builder = "builder-advantage" in l["href"]
+        tag = f'<span class="tag">{BUILDER_RATE} ({BUILDER_APR} APR)*</span>' if builder else ""
+        qual = '<p class="qual">Fixed-rate FHA on select new homes through a builder forward commitment. Qualified buyers only.*</p>' if builder else ""
         out.append(f"""<a class="card" href="{l['href']}"><div class="ph">{tag}<img src="{l['img']}" alt="{esc(l['title'])}" loading="lazy"></div>
-<div class="bd"><h3>{esc(l['title'])}</h3><p>{esc(l['desc'])}</p><span class="more">Learn more →</span></div></a>""")
+<div class="bd"><h3>{esc(l['title'])}</h3>{qual}<p>{esc(l['desc'])}</p><span class="more">Explore {esc(l['title'])} →</span></div></a>""")
     note = f'<p class="rate-note">{BUILDER_NOTE}</p>' if any("builder-advantage" in l["href"] for l in items) else ""
     return '<div class="cards">' + "".join(out) + "</div>" + note
 
@@ -412,13 +415,13 @@ def doc(p, main, **kw):
 def render_home(p):
     hero = f"""<section class="hero hero-home on-dark" style="--hero-img:url('{HERO}')"><div class="wrap">
   <div>
-    <span class="eyebrow">Southern Home Loans · Ocala, Florida</span>
+    <span class="eyebrow">Ocala, Florida · Lending nationwide</span>
     <h1>Florida home loans, made simple.</h1>
-    <p class="lead">Local guidance from Ocala, lending across Florida. See why Southern Home Loans lends in 50 states and still feels like your neighbor.</p>
+    <p class="lead">Southern Home Loans is a nationwide mortgage lender rooted in Ocala. We help families across Florida, and buyers in other states, find the right loan with local, personal guidance.</p>
     <ul class="checks">
-      <li>FHA, VA, USDA, conventional, jumbo, construction and land loans</li>
-      <li>Down payment assistance, including Florida Hometown Heroes and SHIP</li>
-      <li>Bank-statement and investor cash-flow loans for the self-employed</li>
+      <li><span><a href="/loans/fha-loans/">FHA</a>, <a href="/loans/va-loans/">VA</a>, <a href="/loans/usda-loans/">USDA</a>, conventional, jumbo, <a href="/loans/construction-loans/">construction</a> and <a href="/loans/lot-and-land-loans/">land loans</a></span></li>
+      <li><span>Down payment assistance, including <a href="/loans/down-payment-assistance/#hometown-heroes">Florida Hometown Heroes</a> and <a href="/loans/ship/">SHIP</a></span></li>
+      <li><span><a href="/portfolio-products/">Bank-statement and investor cash-flow loans</a> for the self-employed</span></li>
     </ul>
     <div class="btns"><a class="btn btn-teal" href="{APPLY}" target="_blank" rel="noopener">Get Pre-Approved</a><a class="btn btn-ghost" href="tel:{PHONE_TEL}">{ICON['phone']} Call {PHONE}</a></div>
     <div class="trust" style="margin-top:26px"><span><b>Since 2000</b> serving Florida families</span><span><b>NMLS# {NMLS}</b></span><span><b>Equal Housing</b> Opportunity</span></div>
@@ -447,7 +450,7 @@ def render_home(p):
 </div></section>"""
     investors = f"""<section class="s dark on-dark"><div class="wrap split">
   <div><span class="eyebrow">Self-employed &amp; investors</span><h2>Options for entrepreneurs and investors</h2>
-    <p>Tired of endless hurdles and strict income verification? Our programs for self-employed borrowers and investors offer flexible bank statement requirements, generous loan amounts and attractive terms.</p>
+    <p>Self-employed borrowers and real estate investors can qualify using bank statements or a property's rental income instead of tax returns, with loan options for primary homes, second homes and investment properties.</p>
     <ul class="checks"><li>3-month bank statement</li><li>12-month bank statement</li><li>Investor cash flow (DSCR)</li><li>ATR-in-full</li></ul>
     <a class="btn btn-teal" href="/portfolio-products/">Explore portfolio products</a></div>
   <div><img src="/wp-content/uploads/2023/06/Portfolio-Products1-636x1024.jpg" alt="Self-employed home buyer reviewing bank statement loan options" loading="lazy" style="max-height:520px;width:auto;margin:0 auto"></div>

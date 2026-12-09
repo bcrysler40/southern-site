@@ -2,8 +2,8 @@
  "_note": "Search titles, descriptions and FAQs layered on top of pages.json by tools/build_site.py. Keep titles under ~60 characters and descriptions under ~155. Avoid Reg Z trigger terms (down payment amounts/percentages, payment amounts, number of payments, finance charges) unless the full disclosure is next to them.",
  "pages": {
   "/": {
-   "title": "Southern Home Loans | Ocala, FL Mortgage Lender for All of Florida",
-   "description": "Ocala-based mortgage lender serving all of Florida. FHA, VA, USDA, conventional, construction, land and down payment assistance loans. Get pre-approved today."
+   "title": "Southern Home Loans | Ocala, FL Mortgage Lender, Lending Nationwide",
+   "description": "Ocala mortgage lender serving all of Florida and lending nationwide: FHA, VA, USDA, conventional, construction, land and down payment assistance loans."
   },
   "/loans/": {
    "title": "Types of Home Loans in Florida: FHA, VA, USDA & More | Southern Home Loans",
