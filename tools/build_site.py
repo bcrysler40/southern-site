@@ -42,13 +42,37 @@ BUILDER_NOTE = (f"*Builder Advantage: {BUILDER_RATE} interest rate, {BUILDER_APR
     "without notice. Not all applicants will qualify. "
     '<a href="/loans/builder-advantage-program/">See program terms and a payment example</a>.')
 META_PIXEL, GOOGLE_ADS = "1267196966680196", "AW-957845406"
+GA4 = "G-57QE4PHWQ2"   # GA4 property 322236734 "Southern Home Loans - GA4" (the stream that collected the site's traffic through Oct 2026)
 SOCIAL = [("Facebook", "https://www.facebook.com/TeamSHL"), ("Instagram", "https://www.instagram.com/southernhl/"),
           ("LinkedIn", "https://www.linkedin.com/in/bcrysler/")]
 LOGO = "/wp-content/uploads/2025/07/LOGO-SHL.png"
 BRANDON = "/wp-content/uploads/2023/05/Brandon.jpg"
 HERO = "/wp-content/uploads/2022/05/Homepage-Hero.jpg"
+LUMINATE_NMLS = "1281698"
+LEGAL_NAME = "Southern Home Loans, a division of Luminate Bank"
+LINKEDIN_COMPANY = "https://www.linkedin.com/company/southern-home-team-luminate-home-loans/"
+PERSON_ID = DOMAIN + "/author/brandon/"
+ORG_ID = DOMAIN + "/#organization"
+ORG_DESC = (f"{LEGAL_NAME} (NMLS #{LUMINATE_NMLS}), is a mortgage lender based in Ocala, Florida, serving homebuyers and homeowners "
+            "in Ocala, Marion County and across Florida with FHA, VA, USDA, conventional, construction-to-permanent, land, reverse mortgage "
+            "and down payment assistance loans. Equal Housing Lender.")
+PERSON_DESC = (f"Brandon Crysler (NMLS #162096) is Branch Manager and a loan officer at {LEGAL_NAME} (NMLS #{LUMINATE_NMLS}) in Ocala, Florida.")
+PERSON_PAGES = {"/", "/about/", "/author/brandon/"}   # pages that carry a full Person node for Brandon
 
 PAGES = json.load(open(os.path.join(ROOT, "content", "pages.json")))
+# Author archive for Brandon (the URL every post's Person schema points to; restored after the WordPress move)
+AUTHOR_TITLE = "Brandon Crysler, Branch Manager & Loan Officer | Southern Home Loans"
+PAGES.append({"url": "/author/brandon/", "kind": "author", "title": AUTHOR_TITLE,
+    "description": "Brandon Crysler (NMLS #162096) is Branch Manager and a loan officer at Southern Home Loans, a division of Luminate Bank, in Ocala, FL. Read his articles.",
+    "h1": "Brandon Crysler", "hero": {}, "sections": [], "meta": [], "image": BRANDON,
+    "jsonld": [json.dumps({"@context": "https://schema.org", "@graph": [
+        {"@type": "ProfilePage", "@id": DOMAIN + "/author/brandon/#webpage", "url": DOMAIN + "/author/brandon/", "name": AUTHOR_TITLE,
+         "inLanguage": "en-US", "isPartOf": {"@id": DOMAIN + "/#website"}, "mainEntity": {"@id": DOMAIN + "/author/brandon/"}},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": DOMAIN + "/"},
+            {"@type": "ListItem", "position": 2, "name": "Blog", "item": DOMAIN + "/blog/"},
+            {"@type": "ListItem", "position": 3, "name": "Brandon Crysler", "item": DOMAIN + "/author/brandon/"}]}]},
+        separators=(",", ":"))]})
 LOANS = json.load(open(os.path.join(ROOT, "content", "loans.json")))
 BY_URL = {p["url"]: p for p in PAGES}
 SEO = json.load(open(os.path.join(ROOT, "content", "seo.json")))
@@ -66,6 +90,27 @@ def _meta_set(meta, key, value):
         if pat.fullmatch(m.strip()):
             meta[i] = new; return
     meta.append(new)
+
+POSTAL = {"@type": "PostalAddress", "streetAddress": ADDRESS[0], "addressLocality": "Ocala", "addressRegion": "FL",
+          "postalCode": "34470", "addressCountry": "US"}
+
+def org_fields():
+    return {"alternateName": [LEGAL_NAME, "Southern Home Loans | Luminate Bank"], "description": ORG_DESC,
+            "identifier": {"@type": "PropertyValue", "propertyID": "NMLS", "value": LUMINATE_NMLS},
+            "parentOrganization": {"@type": "Organization", "name": "Luminate Bank", "url": "https://www.luminate.bank/"},
+            "telephone": "+1-" + PHONE, "openingHours": ["Mo-Fr 08:30-17:30"], "hasMap": GOOGLE_MAPS,
+            "areaServed": [{"@type": "City", "name": "Ocala, Florida"}, {"@type": "AdministrativeArea", "name": "Marion County, Florida"},
+                           {"@type": "State", "name": "Florida"}],
+            "knowsAbout": ["FHA loans", "VA loans", "USDA loans", "Conventional mortgages", "Construction-to-permanent loans",
+                           "Lot and land loans", "Reverse mortgages", "Florida Hometown Heroes", "Marion County SHIP", "Down payment assistance"],
+            "employee": {"@id": PERSON_ID},
+            "sameAs": [u for _, u in SOCIAL] + [LINKEDIN_COMPANY, "https://twitter.com/SouthernHL", GOOGLE_MAPS]}
+
+def person_fields():
+    return {"name": "Brandon Crysler", "jobTitle": "Branch Manager and Loan Officer", "description": PERSON_DESC,
+            "url": PERSON_ID, "image": DOMAIN + BRANDON, "telephone": "+1-" + PHONE, "email": EMAIL,
+            "identifier": {"@type": "PropertyValue", "propertyID": "NMLS", "value": NMLS},
+            "worksFor": {"@id": ORG_ID}, "sameAs": ["https://www.linkedin.com/in/bcrysler/"]}
 
 def apply_seo(p):
     """Layer content/seo.json (titles, descriptions, FAQs) and schema fixes onto a page."""
@@ -86,18 +131,20 @@ def apply_seo(p):
         _meta_set(meta, "og:image", DOMAIN + (p.get("image") or HERO)); _meta_set(meta, "twitter:card", "summary_large_image")
     p["meta"] = meta
     lds = []
+    has_org = has_person = False
     for j in p.get("jsonld", []):
-        j = (j.replace('"https://southernhl.com/author/cody/"', '"https://southernhl.com/about/#brandon"')
+        j = (j.replace('"https://southernhl.com/author/cody/"', '"' + PERSON_ID + '"').replace('"https://southernhl.com/about/#brandon"', '"' + PERSON_ID + '"')
               .replace('"name":"cody"', '"name":"Brandon Crysler"').replace('"caption":"cody"', '"caption":"Brandon Crysler"'))
         j = re.sub(r'"https://southernhl.com/wp-content/litespeed/avatar/[^"]*"', '"' + DOMAIN + BRANDON + '"', j)
         try: d = json.loads(j)
         except ValueError: lds.append(j); continue
         for n in d.get("@graph", [d]):
             if n.get("@id", "").endswith("#organization"):
-                n["sameAs"] = [u for _, u in SOCIAL] + ["https://twitter.com/SouthernHL", GOOGLE_MAPS]
-                n["openingHours"] = ["Mo-Fr 08:30-17:30"]
-                n.setdefault("telephone", "+1-" + PHONE)
-                n["areaServed"] = {"@type": "State", "name": "Florida"}
+                n.update(org_fields())
+                has_org = True
+            if n.get("@type") == "Person" and n.get("@id") == PERSON_ID:
+                n.update(person_fields())
+                has_person = True
             if n.get("@type") == "WebPage" and o.get("title"):
                 n["name"] = p["title"]
                 if p.get("description"): n["description"] = p["description"]
@@ -108,6 +155,15 @@ def apply_seo(p):
             if n.get("@type") in ("WebPage", "BlogPosting") and o.get("modified"):
                 n["dateModified"] = o["modified"]
         lds.append(json.dumps(d, ensure_ascii=False, separators=(",", ":")))
+    extra = []
+    if not has_org:          # sitewide: every page carries the Organization / FinancialService node
+        extra.append(dict({"@type": ["FinancialService", "Organization"], "@id": ORG_ID, "name": "Southern Home Loans",
+                           "url": DOMAIN, "logo": DOMAIN + "/wp-content/uploads/2023/11/SHL-Square.png", "email": EMAIL,
+                           "address": POSTAL}, **org_fields()))
+    if p["url"] in PERSON_PAGES and not has_person:
+        extra.append(dict({"@type": "Person", "@id": PERSON_ID}, **person_fields()))
+    if extra:
+        lds.append(json.dumps({"@context": "https://schema.org", "@graph": extra}, ensure_ascii=False, separators=(",", ":")))
     faqs = SEO["faqs"].get(p["url"])
     if faqs:
         p["faqs"] = faqs
@@ -288,7 +344,7 @@ function goQuote(){{var q=document.getElementById('quote');if(q){{q.scrollIntoVi
   function hs(){{if(loaded||!document.querySelector('.hs-form-frame'))return;loaded=true;var s=document.createElement('script');s.src='https://js-{HS_REGION}.hsforms.net/forms/embed/{HS_PORTAL}.js';s.defer=true;document.body.appendChild(s)}}
   function el(){{if(!document.querySelector('.{ELFSIGHT}'))return;var s=document.createElement('script');s.src='https://static.elfsight.com/platform/platform.js';s.defer=true;document.body.appendChild(s)}}
   function track(){{
-    window.dataLayer=window.dataLayer||[];window.gtag=function(){{dataLayer.push(arguments)}};gtag('js',new Date());gtag('config','{GOOGLE_ADS}');
+    window.dataLayer=window.dataLayer||[];window.gtag=function(){{dataLayer.push(arguments)}};gtag('js',new Date());gtag('config','{GOOGLE_ADS}');gtag('config','{GA4}');
     var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id={GOOGLE_ADS}';document.head.appendChild(g);
     !function(f,b,e,v,n,t,s){{if(f.fbq)return;n=f.fbq=function(){{n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)}};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
     fbq('init','{META_PIXEL}');fbq('track','PageView');
@@ -397,6 +453,7 @@ def render_sections(secs):
     return "".join(blocks), grid
 
 OLD_LINKS = {"/loans/hometown-heroes/": "/loans/down-payment-assistance/", "/loans/hometown-heros/": "/loans/down-payment-assistance/",
+             "/loans/hometownheroes/": "/loans/down-payment-assistance/",
              "/loans/mobile-home-financing/": "/loans/manufactured-home-financing/", "/apply-online/": APPLY}
 
 def write(url, doc):
@@ -552,6 +609,19 @@ def render_loans(p):
 <div>{quote_form()}</div></div></section>""" + reviews() + cta_band()
     return doc(p, main)
 
+def render_author(p):
+    hero = f"""<section class="hero page-hero noimg on-dark" style="--hero-img:url('{HERO}')"><div class="wrap">
+  <div><div class="crumbs"><a href="/">Home</a> / <a href="/blog/">Blog</a> / Brandon Crysler</div><span class="eyebrow">Author</span>
+  <h1>Brandon Crysler</h1><p class="lead">Branch Manager and loan officer · NMLS# {NMLS}</p></div></div></section>"""
+    bio = f"""<section class="s"><div class="wrap prose" style="max-width:1000px">
+  <div class="author"><img src="{BRANDON}" alt="Brandon Crysler" width="76" height="76"><div>
+  <p>Brandon Crysler is Branch Manager and a loan officer at {LEGAL_NAME} (NMLS# {LUMINATE_NMLS}), based at {ADDRESS[0]}, {ADDRESS[1]}. His individual NMLS number is {NMLS}.</p>
+  <p>Brandon helps homebuyers and homeowners in Ocala, Marion County and across Florida with FHA, VA, USDA, conventional, construction, land, reverse mortgage and down payment assistance loans. Below are the articles he has written for the Southern Home Loans blog.</p>
+  <p>Questions? Call <a href="tel:{PHONE_TEL}">{PHONE}</a>, email <a href="mailto:{EMAIL}">{EMAIL}</a> or <a href="{APPLY}" target="_blank" rel="noopener">start a pre-approval</a>. Equal Housing Lender.</p>
+  </div></div></div></section>"""
+    posts = f'<section class="s alt"><div class="wrap"><div class="s-head"><h2>Articles by Brandon Crysler</h2></div>{post_cards(POSTS)}</div></section>'
+    return doc(p, hero + bio + posts + cta_band())
+
 def render_contact(p):
     main = f"""<section class="hero page-hero noimg on-dark" style="--hero-img:url('{HERO}')"><div class="wrap"><div>
   <span class="eyebrow">Contact</span><h1>Let's talk about your home loan</h1><p class="lead">We always respond quickly. Our friendly team is here to help.</p></div></div></section>
@@ -568,6 +638,13 @@ def render_contact(p):
   {quote_form("Send us a message")}
 </div></section>""" + reviews()
     return doc(p, main)
+
+# ---------------------------------------------------------------- robots.txt
+# Search and AI answer engines are allowed explicitly. Nothing is blocked.
+AI_BOTS = ["OAI-SearchBot", "ChatGPT-User", "GPTBot", "PerplexityBot", "Perplexity-User", "ClaudeBot", "Claude-SearchBot",
+           "Claude-User", "Google-Extended", "Applebot", "Applebot-Extended", "Bingbot"]
+ROBOTS = "User-agent: *\nAllow: /\n\n# Search and AI answer engines (explicitly allowed)\n" + "".join(
+    f"User-agent: {b}\nAllow: /\n\n" for b in AI_BOTS) + f"Sitemap: {DOMAIN}/sitemap.xml\n"
 
 # ---------------------------------------------------------------- build
 def build():
@@ -590,6 +667,8 @@ def build():
             d = render_loans(p)
         elif k == "contact":
             d = render_contact(p)
+        elif k == "author":
+            d = render_author(p)
         elif k == "loan":
             d = render_content(p, crumbs=[("Home", "/"), ("Loan options", "/loans/"), (titlecase(p["hero"].get("eyebrow") or p["h1"]), "")], side_current=p["url"])
         elif k == "area":
@@ -623,7 +702,7 @@ def build():
         f"<url><loc>{DOMAIN}{u}</loc><lastmod>{BY_URL.get(u,{}).get('modified') or today}</lastmod></url>\n" for u in urls) + "</urlset>\n"
     open(os.path.join(OUT, "sitemap.xml"), "w").write(sm)
     open(os.path.join(OUT, "b7589c92ab5559310f68eff9e7b66b65.txt"), "w").write("b7589c92ab5559310f68eff9e7b66b65")   # IndexNow key (Bing, Yandex, etc.)
-    open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\n\nSitemap: {DOMAIN}/sitemap.xml\n")
+    open(os.path.join(OUT, "robots.txt"), "w").write(ROBOTS)
     shutil.copy(os.path.join(UPLOADS_SRC, "2023/09/cropped-Favicon-Compass-32x32.png"), os.path.join(OUT, "favicon.ico"))
     # Extra static files (guides and other downloads not stored under wp-content/uploads)
     extra_dir = os.path.join(ROOT, "static")

@@ -71,6 +71,11 @@
       "permanent": true
     },
     {
+      "source": "/loans/hometownheroes/",
+      "destination": "/loans/down-payment-assistance/",
+      "permanent": true
+    },
+    {
       "source": "/loans/mobile-home-financing/",
       "destination": "/loans/manufactured-home-financing/",
       "permanent": true
@@ -84,6 +89,12 @@
       "source": "/loans/hobby-farm-loans-marion-county/",
       "destination": "/loans/hobby-farm-loans/",
       "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/wp-content/:path*",
+      "destination": "https://southernhl-1phw4k3z0-cryslermortgage-2029.vercel.app/wp-content/:path*"
     }
   ]
 }
