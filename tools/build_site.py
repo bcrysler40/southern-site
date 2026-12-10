@@ -112,6 +112,46 @@ def person_fields():
             "identifier": {"@type": "PropertyValue", "propertyID": "NMLS", "value": NMLS},
             "worksFor": {"@id": ORG_ID}, "sameAs": ["https://www.linkedin.com/in/bcrysler/"]}
 
+
+def post_crumbs(p):
+    """Home > Blog > Category > Post trail used for BreadcrumbList on every blog post."""
+    url = DOMAIN + p["url"]
+    cat_url = next((u for u, n in CATS.items() if n == p.get("category")), None)
+    trail = [("Home", DOMAIN + "/"), ("Blog", DOMAIN + "/blog/")]
+    if cat_url: trail.append((p.get("category"), DOMAIN + cat_url))
+    trail.append((p.get("h1") or p.get("title"), url))
+    return {"@type": "BreadcrumbList", "@id": url + "#breadcrumb", "itemListElement": [
+        {"@type": "ListItem", "position": i, "name": html.unescape(n), "item": u} for i, (n, u) in enumerate(trail, 1)]}
+
+def post_author_node():
+    return {"@type": "Person", "@id": PERSON_ID, "name": "Brandon Crysler", "url": PERSON_ID,
+            "jobTitle": "Branch Manager and Loan Officer",
+            "identifier": {"@type": "PropertyValue", "propertyID": "NMLS", "value": NMLS},
+            "worksFor": {"@id": ORG_ID}}
+
+def post_publisher_node():
+    return {"@type": "Organization", "@id": ORG_ID, "name": LEGAL_NAME, "url": DOMAIN,
+            "logo": {"@type": "ImageObject", "url": DOMAIN + "/wp-content/uploads/2023/11/SHL-Square.png"}}
+
+def normalize_blogposting(n, p):
+    """Every post gets the same author (Person, NMLS 162096), publisher (Organization), dates and mainEntityOfPage."""
+    url = DOMAIN + p["url"]
+    old_author = n.get("author") if isinstance(n.get("author"), dict) else {}
+    author = post_author_node()
+    if old_author.get("knowsAbout"): author["knowsAbout"] = old_author["knowsAbout"]
+    n["@id"] = n.get("@id") or url + "#article"
+    n["author"] = author
+    n["publisher"] = post_publisher_node()
+    n["mainEntityOfPage"] = {"@type": "WebPage", "@id": url + "#webpage"}
+    n["inLanguage"] = "en-US"
+    if p.get("category"): n["articleSection"] = p["category"]
+    n["datePublished"] = n.get("datePublished") or p.get("date")
+    n["dateModified"] = n.get("dateModified") or p.get("modified") or n["datePublished"]
+    if n.get("description"): n["description"] = html.unescape(n["description"])
+    elif p.get("description"): n["description"] = p["description"]
+    if not n.get("image") and p.get("image"): n["image"] = DOMAIN + p["image"]
+    n["wordCount"] = len(html.unescape(re.sub(r"<[^>]+>", " ", p.get("body", ""))).split())
+
 def apply_seo(p):
     """Layer content/seo.json (titles, descriptions, FAQs) and schema fixes onto a page."""
     o = SEO["pages"].get(p["url"], {})
@@ -132,6 +172,9 @@ def apply_seo(p):
     p["meta"] = meta
     lds = []
     has_org = has_person = False
+    is_post = p.get("kind") == "post"
+    need_crumbs = is_post and not any("BreadcrumbList" in j for j in p.get("jsonld", []))
+    saw_blogposting = False
     for j in p.get("jsonld", []):
         j = (j.replace('"https://southernhl.com/author/cody/"', '"' + PERSON_ID + '"').replace('"https://southernhl.com/about/#brandon"', '"' + PERSON_ID + '"')
               .replace('"name":"cody"', '"name":"Brandon Crysler"').replace('"caption":"cody"', '"caption":"Brandon Crysler"'))
@@ -154,12 +197,22 @@ def apply_seo(p):
                 if o.get("keywords"): n["keywords"] = o["keywords"]
             if n.get("@type") in ("WebPage", "BlogPosting") and o.get("modified"):
                 n["dateModified"] = o["modified"]
+            if is_post and n.get("@type") == "BlogPosting":
+                normalize_blogposting(n, p); saw_blogposting = True
+            if need_crumbs and n.get("@type") == "WebPage" and not n.get("breadcrumb"):
+                n["breadcrumb"] = {"@id": DOMAIN + p["url"] + "#breadcrumb"}
         lds.append(json.dumps(d, ensure_ascii=False, separators=(",", ":")))
     extra = []
     if not has_org:          # sitewide: every page carries the Organization / FinancialService node
         extra.append(dict({"@type": ["FinancialService", "Organization"], "@id": ORG_ID, "name": "Southern Home Loans",
                            "url": DOMAIN, "logo": DOMAIN + "/wp-content/uploads/2023/11/SHL-Square.png", "email": EMAIL,
                            "address": POSTAL}, **org_fields()))
+    if is_post and not saw_blogposting:
+        bp = {"@type": "BlogPosting", "headline": p.get("h1") or p["title"], "description": p.get("description", ""),
+              "image": DOMAIN + (p.get("image") or HERO)}
+        normalize_blogposting(bp, p); extra.append(bp)
+    if need_crumbs:
+        extra.append(post_crumbs(p))
     if p["url"] in PERSON_PAGES and not has_person:
         extra.append(dict({"@type": "Person", "@id": PERSON_ID}, **person_fields()))
     if extra:
@@ -548,7 +601,7 @@ def render_post(p):
     shown = fmt_date(p.get("date"))
     if SEO["pages"].get(p["url"], {}).get("modified"):
         shown = "Updated " + fmt_date(p["modified"][:10])
-    meta = f'<div class="post-meta"><span>{esc(p.get("category",""))}</span><span>{shown}</span><span>By Brandon Crysler</span></div>'
+    meta = f'<div class="post-meta"><span>{esc(p.get("category",""))}</span><span>{shown}</span><span>By <a href="/author/brandon/" rel="author">Brandon Crysler</a></span></div>'
     hero = f"""<section class="hero page-hero noimg on-dark" style="--hero-img:url('{p.get('image') or HERO}')"><div class="wrap" style="padding-bottom:90px">
   <div><div class="crumbs"><a href="/">Home</a> / <a href="/blog/">Blog</a> / <a href="{cat_url}">{esc(p.get('category',''))}</a></div>
   <h1>{esc(p['h1'])}</h1>{meta}</div></div></section>"""
@@ -556,7 +609,8 @@ def render_post(p):
     related = [x for x in POSTS if x["url"] != p["url"] and x.get("category") == p.get("category")][:3] or [x for x in POSTS if x["url"] != p["url"]][:3]
     main = hero + feat + f"""<section class="s" style="padding-top:56px"><div class="wrap content-grid">
   <article class="prose content">{p['body']}{post_faq(p)}
-    <div class="author"><img src="{BRANDON}" alt="Brandon Crysler" width="76" height="76"><div><b>Brandon Crysler</b><br>Branch Manager at Southern Home Loans · NMLS# {NMLS}. Questions about this article? <a href="tel:{PHONE_TEL}">Call {PHONE}</a>.</div></div>
+    <div class="author"><img src="{BRANDON}" alt="Brandon Crysler" width="76" height="76"><div><b><a href="/author/brandon/" rel="author">Brandon Crysler</a></b><br>Branch Manager and Loan Officer, {LEGAL_NAME} · NMLS# {NMLS}. Questions about this article? <a href="tel:{PHONE_TEL}">Call {PHONE}</a>.</div></div>
+    <p class="post-legal" style="font-size:.85rem;opacity:.8;margin-top:18px">{LEGAL_NAME} (NMLS# {LUMINATE_NMLS}), {ADDRESS[0]}, {ADDRESS[1]}, serving Ocala, Marion County and across Florida. Equal Housing Lender. This article is for general education and is not a commitment to lend or a rate quote; loan approval, rates and terms depend on credit, income, property and underwriting.</p>
     <div style="margin-top:44px">{quote_form("Talk to a loan officer", heading=p.get("url") not in QUOTE_NO_HEADING)}</div>
   </article>
   {sidebar()}
@@ -701,7 +755,7 @@ def build():
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
         f"<url><loc>{DOMAIN}{u}</loc><lastmod>{BY_URL.get(u,{}).get('modified') or today}</lastmod></url>\n" for u in urls) + "</urlset>\n"
     open(os.path.join(OUT, "sitemap.xml"), "w").write(sm)
-    open(os.path.join(OUT, "b7589c92ab5559310f68eff9e7b66b65.txt"), "w").write("b7589c92ab5559310f68eff9e7b66b65")   # IndexNow key (Bing, Yandex, etc.)
+    # IndexNow key file lives in static/ (copied below with llms.txt); tools/indexnow_ping.py reads it from there
     open(os.path.join(OUT, "robots.txt"), "w").write(ROBOTS)
     shutil.copy(os.path.join(UPLOADS_SRC, "2023/09/cropped-Favicon-Compass-32x32.png"), os.path.join(OUT, "favicon.ico"))
     # Extra static files (guides and other downloads not stored under wp-content/uploads)
