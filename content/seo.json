@@ -10,8 +10,8 @@
    "description": "Compare the types of mortgages available in Florida: FHA, VA, USDA, conventional, jumbo, construction, land, 203(k), reverse and manufactured home loans."
   },
   "/loans/builder-advantage-program/": {
-   "title": "Builder Forward Commitments in Florida | Southern Home Loans",
-   "description": "Florida builders: offer every qualified buyer a below-market 30-year fixed rate with a forward commitment. See how it compares to buydowns, plus FAQs."
+   "title": "Builder Forward Commitment Program | Southern Home Loans",
+   "description": "Builders nationwide: offer every qualified buyer a below-market 30-year fixed rate with a forward commitment. Compare it with buydowns and price cuts."
   },
   "/loans/ship/": {
    "title": "Marion County SHIP Down Payment Help (Paused) | Southern Home Loans",
@@ -197,6 +197,15 @@
   "/professional-mortgage-vs-conventional-loan/": {
    "title": "Professional Mortgage vs. Conventional Loan",
    "keywords": "professional mortgage vs conventional, attorney mortgage, pilot mortgage, no pmi loan for professionals"
+  },
+  "/builder-incentive-calculator/": {
+   "title": "Builder Incentive Calculator: Rate Buydown vs. Price Cut",
+   "description": "Free calculator for home builders: compare a forward commitment rate with a price cut. See buyer payments, the matching price cut and what you keep."
+  },
+  "/builder-incentives-that-sell-homes/": {
+   "title": "Builder Incentives in 2027: Which Ones Actually Sell New Homes?",
+   "description": "Compare builder incentives: price cuts, closing cost credits, upgrades, 2-1 buydowns and forward commitments, with real payment math and NAHB data.",
+   "keywords": "builder incentives, new construction incentives, builder incentives 2027, forward commitment, 2-1 buydown vs forward commitment, builder rate buydown, price cut vs rate buydown"
   }
  },
  "faqs": {
@@ -468,8 +477,8 @@
     "Yes. The committed rate is available to qualified buyers who finance with Southern Home Loans and close within the commitment window."
    ],
    [
-    "Do you work with builders outside Marion County?",
-    "Yes. We work with builders across Florida, not just in Ocala, Marion County and Citrus County. Call us to talk about a commitment for your communities."
+    "Do you work with builders outside Florida?",
+    "Yes. The Builder Advantage Program is available to builders nationwide. Southern Home Loans is based in Ocala, Florida, and Luminate Bank lends in all 50 states, so we can set up a commitment for your communities wherever you build."
    ]
   ],
   "/service-areas/orlando/": [
@@ -860,6 +869,42 @@
    [
     "Who can get a professional mortgage?",
     "Our program is for attorneys admitted to the bar, and pilots issued an ATP certificate, within the last 10 years."
+   ]
+  ],
+  "/builder-incentive-calculator/": [
+   [
+    "How much does a price cut lower a buyer's payment?",
+    "Much less than most people expect. On a $350,000 FHA home at a 7.00% rate, a 6% price cut lowers principal and interest by about $137 a month. Lowering the rate to 4.99% instead lowers it by about $443 a month."
+   ],
+   [
+    "How does the calculator estimate the commitment cost?",
+    "It starts with an industry estimate of about 3.2% of the price for each 1 percentage point of rate reduction. You can type in your own number. Actual pricing depends on the rate you choose, the size of the pool and the buyer credit profile."
+   ],
+   [
+    "Is a rate buydown better than a price cut for builders?",
+    "Usually. A permanent rate reduction lowers the buyer's payment far more per dollar than a price cut, helps more buyers qualify, and keeps your list price and comps intact."
+   ],
+   [
+    "Can builders outside Florida use a forward commitment?",
+    "Yes. The Southern Home Loans Builder Advantage Program is available to builders nationwide on 30-year fixed FHA, VA, USDA and conventional loans."
+   ]
+  ],
+  "/builder-incentives-that-sell-homes/": [
+   [
+    "What is the best builder incentive?",
+    "For most buyers today, a lower rate. A forward commitment gives every qualified buyer a below-market rate for the life of a 30-year fixed loan, which lowers the payment far more per dollar than a price cut and helps more buyers qualify."
+   ],
+   [
+    "How many builders are offering incentives?",
+    "In November 2026, 68% of builders offered sales incentives and 46% cut prices, according to the NAHB/Wells Fargo Housing Market Index. Both were the highest shares since the pandemic."
+   ],
+   [
+    "Do builder incentives count toward FHA seller concessions?",
+    "Closing cost credits and other seller-paid costs count toward FHA's 6% limit. With the Southern Home Loans Builder Advantage Program, the forward commitment does not count toward that limit, so a builder can still contribute up to an additional 6%."
+   ],
+   [
+    "Is a 2-1 buydown or a forward commitment better?",
+    "A 2-1 buydown lowers the payment for only the first two years, and buyers usually still qualify at the full rate. A forward commitment lowers the rate for the life of the loan and lets buyers qualify at the lower rate."
    ]
   ]
  }
