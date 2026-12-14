@@ -180,7 +180,7 @@
   },
   "/loans/attorney-mortgage-loans/": {
    "title": "Attorney Mortgage Loans, No PMI | Southern Home Loans",
-   "description": "Home loans for attorneys: no mortgage insurance up to $2 million, gift funds allowed, and qualify on a new associate offer, lateral move or partnership."
+   "description": "Home loans for attorneys: no PMI up to $2 million, student loan payments left out of your DTI, and qualify on a new offer, lateral move or partnership."
   },
   "/loans/pilot-mortgage-loans/": {
    "title": "Pilot Mortgage Loans, No PMI | Southern Home Loans",
@@ -774,8 +774,8 @@
     "Yes. A promotion, lateral move or admission to the partnership can qualify on your current compensation through manual underwriting."
    ],
    [
-    "Do my law school loans stop me from qualifying?",
-    "Not necessarily. Student loans count toward your debt-to-income ratio, but how the payment is calculated depends on your repayment plan and the loan program. Send us your statements and we'll show you exactly how they are counted."
+    "Do my law school loans count against me?",
+    "No. With this program, student loan payments do not count toward your debt-to-income ratio."
    ],
    [
     "Can family help with the down payment?",
@@ -808,6 +808,10 @@
     "Your income is figured from your current contractual pay rate. Tell us your upgrade timing and we'll show you how it fits your loan."
    ],
    [
+    "Do my flight training loans count against me?",
+    "No. With this program, student loan payments do not count toward your debt-to-income ratio."
+   ],
+   [
     "What credit score do pilots need?",
     "Loans up to $1.5 million need a credit score of 680 or higher. Loans up to $2 million need a score of 720 or higher."
    ],
@@ -828,6 +832,10 @@
    [
     "Will I pay mortgage insurance?",
     "No. There is no mortgage insurance on these loans up to $2 million."
+   ],
+   [
+    "Do my law school loans count toward my debt-to-income ratio?",
+    "No. With our attorney mortgage, student loan payments are not counted in your debt-to-income ratio."
    ]
   ],
   "/how-pilots-qualify-for-a-mortgage/": [
