@@ -273,6 +273,7 @@
   },
   "h1": "ABOUT SOUTHERN HOME TEAM",
   "sections": [
+   "<p><strong>Southern Home Loans is a division of Luminate Bank.</strong> Learn more about <a href=\"/luminate-bank-florida/\">Luminate Bank in Florida</a> and our Ocala office.</p>",
    "<h3>Treated Like Family</h3>Not only have we streamlined the mortgage process to make it easier on you, but we also make sure to always stay in contact with our clients so that they are always well-informed. Because understanding your mortgage is the most important part to ensuring that it works for you and doesn’t end up being a burden, we pride ourselves in always fully explaining the terms and rates that apply to any sort of offer. This guarantees that you’ll always be happy with whatever option you choose. Contact us directly today or click on the mortgage option you’re interested in to get more information.<br/><a class=\"btn\" href=\"http://\" rel=\"noopener\" target=\"_blank\">Get A Quote</a>",
    "<h2>Our Service Areas</h2>We are licensed in every state but New York. However, we like to give that family owned small business feel to Marion County and surrounding areas.<a href=\"/service-areas/levy-county/\">Levy County</a><a href=\"/service-areas/mortgages-and-fha-loans-in-florida/\">Mortgages and FHA Loans in Florida</a><a href=\"/service-areas/crystal-river/\">Crystal River</a><a href=\"/service-areas/gainesville/\">Gainesville</a><a href=\"/service-areas/inverness/\">Inverness</a><a href=\"/service-areas/hernando/\">Hernando</a><a href=\"/service-areas/spring-hill/\">Spring Hill</a><a href=\"/service-areas/gainesville/\">Gainesville</a><a href=\"/service-areas/crystal-river/\">Crystal River</a><a href=\"/service-areas/inverness/\">Inverness</a><a href=\"/service-areas/hernando/\">Hernando</a><a href=\"/service-areas/spring-hill/\">Spring Hill</a><img alt=\"Service Area Map\" loading=\"lazy\" src=\"/wp-content/uploads/2023/09/Service-Area-Map-4.svg\"/>"
   ]
@@ -5167,5 +5168,42 @@
   "date": "2026-12-14",
   "modified": "2026-12-14",
   "category": "Education"
+ },
+ {
+  "url": "/luminate-bank-florida/",
+  "title": "Luminate Bank in Florida | Ocala Office | Southern Home Loans",
+  "description": "Southern Home Loans is Luminate Bank's mortgage office in Ocala, Florida (NMLS# 1281698, Member FDIC). Home loans across Florida and nationwide.",
+  "canonical": "https://southernhl.com/luminate-bank-florida/",
+  "robots": "follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+  "meta": [
+   "<meta content=\"en_US\" property=\"og:locale\"/>",
+   "<meta content=\"website\" property=\"og:type\"/>",
+   "<meta content=\"Southern Home Loans | Luminate Bank\" property=\"og:site_name\"/>"
+  ],
+  "jsonld": [
+   "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"WebPage\",\"@id\":\"https://southernhl.com/luminate-bank-florida/#webpage\",\"url\":\"https://southernhl.com/luminate-bank-florida/\",\"name\":\"Luminate Bank in Florida | Ocala Office | Southern Home Loans\",\"description\":\"Southern Home Loans is Luminate Bank's mortgage office in Ocala, Florida (NMLS# 1281698, Member FDIC). Home loans across Florida and nationwide.\",\"isPartOf\":{\"@id\":\"https://southernhl.com/#website\"},\"about\":{\"@id\":\"https://southernhl.com/#organization\"},\"inLanguage\":\"en-US\",\"datePublished\":\"2026-12-14\",\"dateModified\":\"2026-12-14\"},{\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://southernhl.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Luminate Bank in Florida\",\"item\":\"https://southernhl.com/luminate-bank-florida/\"}]},{\"@type\":\"Organization\",\"@id\":\"https://www.luminate.bank/#organization\",\"name\":\"Luminate Bank\",\"url\":\"https://www.luminate.bank/\",\"subOrganization\":{\"@id\":\"https://southernhl.com/#organization\"}}]}"
+  ],
+  "image": "/wp-content/uploads/2023/12/ocala-square.jpg",
+  "kind": "page",
+  "hero": {
+   "h1": "Luminate Bank in Florida",
+   "eyebrow": "Southern Home Loans, a division of Luminate Bank",
+   "lead": "Luminate Bank's mortgage office in Ocala, serving homebuyers and homeowners across Florida.",
+   "image": "/wp-content/uploads/2023/12/ocala-square.jpg",
+   "buttons": [
+    {
+     "text": "Apply Now",
+     "href": "https://southernhl.co"
+    }
+   ]
+  },
+  "h1": "Luminate Bank in Florida",
+  "sections": [
+   "<div class=\"hl\"><h2>Luminate Bank in Ocala at a glance</h2><ul class=\"checks\"><li>Southern Home Loans is a division of Luminate Bank</li><li>Office: 2050 E Silver Springs Blvd, Ocala, FL 34470</li><li>Phone: 352-622-1521 · Email: bc@southernhl.co</li><li>Luminate Bank NMLS# 1281698 · Member FDIC · Equal Housing Lender</li><li>Branch Manager: Brandon Crysler, NMLS# 162096</li><li>Home loans for buyers and homeowners across Florida, with lending nationwide</li></ul></div>",
+   "<h2>Who is Luminate Bank?</h2><p>Luminate Bank is a Member FDIC bank headquartered in Minneapolis, Minnesota, with a national mortgage business. Southern Home Loans is a division of Luminate Bank, and our Ocala office is a mortgage loan production office of the bank. That means when you get a home loan through Southern Home Loans, your lender is Luminate Bank.</p><p>For Luminate Bank's company information and banking products, visit <a href=\"https://www.luminate.bank/\" target=\"_blank\" rel=\"noopener\">luminate.bank</a>.</p><h2>Why work with the Ocala office?</h2><p>You get Luminate Bank's loan programs with a local team that has helped Florida families finance homes since 2000. We know Florida property taxes, insurance, well and septic homes, manufactured homes, acreage and new construction, and we answer the phone when you call.</p>",
+   "<h2>Luminate Bank home loans available through our Ocala office</h2><ul><li><a href=\"/loans/fha-loans/\">FHA loans</a>, <a href=\"/loans/va-loans/\">VA loans</a> and <a href=\"/loans/usda-loans/\">USDA loans</a></li><li><a href=\"/loans/30-year-fixed-mortgage/\">Fixed-rate</a> and <a href=\"/loans/adjustable-rate-mortgage/\">adjustable-rate</a> conventional loans</li><li><a href=\"/loans/jumbo-loans/\">Jumbo loans</a> and <a href=\"/portfolio-products/\">portfolio and non-QM loans</a>, including bank statement and <a href=\"/dscr-loan-florida/\">DSCR loans</a></li><li><a href=\"/loans/construction-loans/\">Construction loans</a>, <a href=\"/loans/lot-and-land-loans/\">lot and land loans</a> and <a href=\"/loans/hobby-farm-loans/\">hobby farm loans</a></li><li><a href=\"/loans/reverse-mortgage/\">Reverse mortgages</a></li><li><a href=\"/loans/attorney-mortgage-loans/\">Attorney mortgage loans</a> and <a href=\"/loans/pilot-mortgage-loans/\">pilot mortgage loans</a></li><li><a href=\"/loans/down-payment-assistance/\">Down payment assistance</a>, including Florida Housing programs</li><li><a href=\"/loans/builder-advantage-program/\">Builder Advantage forward commitments</a> for new homes</li></ul>",
+   "<h2>Luminate Bank mortgages across Florida</h2><p>Our office is in Ocala, and we lend statewide, including <a href=\"/service-areas/ocala/\">Ocala and Marion County</a>, <a href=\"/service-areas/gainesville/\">Gainesville</a>, <a href=\"/service-areas/crystal-river/\">Crystal River</a>, <a href=\"/service-areas/orlando/\">Orlando</a>, <a href=\"/service-areas/jacksonville/\">Jacksonville</a>, <a href=\"/service-areas/st-augustine/\">St. Augustine</a>, Tampa, Tallahassee and South Florida. Luminate Bank also lends nationwide.</p><h2>Get started</h2><p><a href=\"https://southernhl.co\" target=\"_blank\" rel=\"noopener\">Apply online</a> to get pre-approved, call 352-622-1521, or stop by 2050 E Silver Springs Blvd in Ocala. Learn more <a href=\"/about/\">about our team</a>.</p>"
+  ],
+  "modified": "2026-12-14"
  }
 ]

@@ -2,8 +2,8 @@
  "_note": "Search titles, descriptions and FAQs layered on top of pages.json by tools/build_site.py. Keep titles under ~60 characters and descriptions under ~155. Avoid Reg Z trigger terms (down payment amounts/percentages, payment amounts, number of payments, finance charges) unless the full disclosure is next to them.",
  "pages": {
   "/": {
-   "title": "Southern Home Loans | Ocala, FL Mortgage Lender for All of Florida",
-   "description": "Ocala-based mortgage lender serving all of Florida. FHA, VA, USDA, conventional, construction, land and down payment assistance loans. Get pre-approved today."
+   "title": "Southern Home Loans, a Division of Luminate Bank | Ocala FL",
+   "description": "Southern Home Loans, a division of Luminate Bank, is an Ocala mortgage lender serving all of Florida. FHA, VA, USDA, conventional, construction & DPA loans."
   },
   "/loans/": {
    "title": "Types of Home Loans in Florida: FHA, VA, USDA & More | Southern Home Loans",
@@ -202,6 +202,10 @@
    "title": "Builder Incentives in 2027: Which Ones Actually Sell New Homes?",
    "description": "Compare builder incentives: price cuts, closing cost credits, upgrades, 2-1 buydowns and forward commitments, with real payment math and NAHB data.",
    "keywords": "builder incentives, new construction incentives, builder incentives 2027, forward commitment, 2-1 buydown vs forward commitment, builder rate buydown, price cut vs rate buydown"
+  },
+  "/luminate-bank-florida/": {
+   "title": "Luminate Bank in Florida | Ocala Office | Southern Home Loans",
+   "description": "Southern Home Loans is Luminate Bank's mortgage office in Ocala, Florida (NMLS# 1281698, Member FDIC). Home loans across Florida and nationwide."
   }
  },
  "faqs": {
@@ -883,6 +887,36 @@
    [
     "Is a 2-1 buydown or a forward commitment better?",
     "A 2-1 buydown lowers the payment for only the first two years, and buyers usually still qualify at the full rate. A forward commitment lowers the rate for the life of the loan and lets buyers qualify at the lower rate."
+   ]
+  ],
+  "/luminate-bank-florida/": [
+   [
+    "Is Southern Home Loans part of Luminate Bank?",
+    "Yes. Southern Home Loans is a division of Luminate Bank (NMLS# 1281698, Member FDIC). When you get a home loan through Southern Home Loans, your lender is Luminate Bank."
+   ],
+   [
+    "Does Luminate Bank have an office in Ocala, Florida?",
+    "Yes. Southern Home Loans, a division of Luminate Bank, has a mortgage office at 2050 E Silver Springs Blvd, Ocala, FL 34470."
+   ],
+   [
+    "What is the phone number for Luminate Bank in Ocala?",
+    "Call the Ocala office at 352-622-1521, or email bc@southernhl.co."
+   ],
+   [
+    "What is Luminate Bank's NMLS number?",
+    "Luminate Bank's company NMLS number is 1281698. Branch Manager Brandon Crysler's NMLS number is 162096."
+   ],
+   [
+    "Does Luminate Bank make home loans in Florida?",
+    "Yes. Through Southern Home Loans, Luminate Bank makes FHA, VA, USDA, conventional, jumbo, construction, land, reverse and portfolio home loans across Florida."
+   ],
+   [
+    "Can I open a bank account at the Ocala office?",
+    "The Ocala office handles home loans. For Luminate Bank deposit accounts and other banking services, visit luminate.bank."
+   ],
+   [
+    "Is Luminate Bank FDIC insured?",
+    "Luminate Bank is a Member FDIC bank and an Equal Housing Lender."
    ]
   ]
  }

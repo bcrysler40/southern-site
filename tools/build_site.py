@@ -366,7 +366,7 @@ def footer(apply=True):
   <div class="f-grid">
     <div>
       <a class="f-logo" href="/"><img src="{LOGO}" alt="Southern Home Loans" width="500" height="211"></a>
-      <p>Local mortgage guidance from Ocala, Florida. Southern Home Loans is a division of Luminate Bank.</p>
+      <p>Local mortgage guidance from Ocala, Florida. Southern Home Loans is a division of <a href="/luminate-bank-florida/">Luminate Bank</a>.</p>
       <div class="social">{social}</div>
     </div>
     <div><h4>Loans</h4><ul>{loans}<li><a href="/loans/">All loan options →</a></li></ul></div>
@@ -526,9 +526,9 @@ def doc(p, main, **kw):
 def render_home(p):
     hero = f"""<section class="hero hero-home on-dark" style="--hero-img:url('{HERO}')"><div class="wrap">
   <div>
-    <span class="eyebrow">Southern Home Loans · Ocala, Florida</span>
+    <span class="eyebrow">Southern Home Loans · A Division of Luminate Bank</span>
     <h1>Florida home loans, made simple.</h1>
-    <p class="lead">Local guidance from Ocala, lending across Florida. See why Southern Home Loans lends in 50 states and still feels like your neighbor.</p>
+    <p class="lead">Local guidance from Ocala, lending across Florida. Southern Home Loans is a division of <a href="/luminate-bank-florida/" style="color:inherit;text-decoration:underline">Luminate Bank</a>, lending in 50 states while still feeling like your neighbor.</p>
     <ul class="checks">
       <li>FHA, VA, USDA, conventional, jumbo, construction and land loans</li>
       <li>Down payment assistance, including Florida Hometown Heroes and SHIP</li>
