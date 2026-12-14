@@ -304,7 +304,7 @@ def loan_menu():
     items += '<a href="/portfolio-products/">Portfolio Products (Investors)</a>'
     return items + '<a class="all" href="/loans/">View all loan options →</a>'
 
-NO_APPLY = {"/loans/builder-advantage-program/", "/builder-incentive-calculator/"}   # pages with no Apply Now buttons
+NO_APPLY = {"/loans/builder-advantage-program/"}   # pages with no Apply Now buttons
 # downloadable guides: page url -> (button label, file under uploads/)
 DOWNLOADS = {"/loans/construction-loans/": ("Construction Loan Guide (PDF)", "/wp-content/uploads/2026/11/How-Do-Construction-Loans-Work.pdf")}
 

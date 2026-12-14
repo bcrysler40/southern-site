@@ -94,6 +94,11 @@
       "source": "/loans/attorney-and-pilot-mortgage-loans/",
       "destination": "/loans/attorney-mortgage-loans/",
       "permanent": true
+    },
+    {
+      "source": "/builder-incentive-calculator/",
+      "destination": "/loans/builder-advantage-program/",
+      "permanent": true
     }
   ],
   "rewrites": [
