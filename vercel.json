@@ -89,6 +89,11 @@
       "source": "/loans/hobby-farm-loans-marion-county/",
       "destination": "/loans/hobby-farm-loans/",
       "permanent": true
+    },
+    {
+      "source": "/loans/attorney-and-pilot-mortgage-loans/",
+      "destination": "/loans/attorney-mortgage-loans/",
+      "permanent": true
     }
   ],
   "rewrites": [
