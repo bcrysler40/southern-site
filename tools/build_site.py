@@ -323,7 +323,7 @@ def header(apply=True):
 <div class="topbar"><div class="wrap">
   <a href="tel:{PHONE_TEL}">{ICON['phone']} {PHONE}</a>
   <a href="mailto:{EMAIL}">{ICON['mail']} {EMAIL}</a>
-  <span class="sp">Ocala, FL · NMLS# {NMLS}</span>
+  <span class="sp">Ocala, FL · Brandon Crysler NMLS# {NMLS} · Luminate Bank NMLS# {LUMINATE_NMLS}</span>
 </div></div>
 <header class="site"><div class="wrap">
   <a class="logo" href="/" aria-label="Southern Home Loans home"><img src="{LOGO}" alt="Southern Home Loans, a division of Luminate Bank" width="500" height="211"></a>
@@ -535,7 +535,7 @@ def render_home(p):
       <li>Bank-statement and investor cash-flow loans for the self-employed</li>
     </ul>
     <div class="btns"><a class="btn btn-teal" href="{APPLY}" target="_blank" rel="noopener">Get Pre-Approved</a><a class="btn btn-ghost" href="tel:{PHONE_TEL}">{ICON['phone']} Call {PHONE}</a></div>
-    <div class="trust" style="margin-top:26px"><span><b>Since 2003</b> serving Florida families</span><span><b>NMLS# {NMLS}</b></span><span><b>Equal Housing</b> Opportunity</span></div>
+    <div class="trust" style="margin-top:26px"><span><b>Since 2003</b> serving Florida families</span><span>Brandon Crysler <b>NMLS# {NMLS}</b></span><span>Luminate Bank <b>NMLS# {LUMINATE_NMLS}</b></span><span><b>Equal Housing</b> Opportunity</span></div>
   </div>
 </div></section>"""
     strip_ = f"""<section class="strip"><div class="wrap">
