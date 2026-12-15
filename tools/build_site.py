@@ -535,14 +535,14 @@ def render_home(p):
       <li>Bank-statement and investor cash-flow loans for the self-employed</li>
     </ul>
     <div class="btns"><a class="btn btn-teal" href="{APPLY}" target="_blank" rel="noopener">Get Pre-Approved</a><a class="btn btn-ghost" href="tel:{PHONE_TEL}">{ICON['phone']} Call {PHONE}</a></div>
-    <div class="trust" style="margin-top:26px"><span><b>Since 2000</b> serving Florida families</span><span><b>NMLS# {NMLS}</b></span><span><b>Equal Housing</b> Opportunity</span></div>
+    <div class="trust" style="margin-top:26px"><span><b>Since 2003</b> serving Florida families</span><span><b>NMLS# {NMLS}</b></span><span><b>Equal Housing</b> Opportunity</span></div>
   </div>
 </div></section>"""
     strip_ = f"""<section class="strip"><div class="wrap">
   <div class="stat"><div class="badge">{ICON['clock']}</div><div><div class="n">Minutes</div><div class="t">to apply online and get pre-approved</div></div></div>
   <div class="stat"><div class="badge">{ICON['home']}</div><div><div class="n">15+</div><div class="t">loan programs for buyers, builders and investors</div></div></div>
   <div class="stat"><div class="badge">{ICON['pin']}</div><div><div class="n">Ocala</div><div class="t">local team serving Marion County and all of Florida</div></div></div>
-  <div class="stat"><div class="badge">{ICON['shield']}</div><div><div class="n">Since 2000</div><div class="t">helping families finance their homes</div></div></div>
+  <div class="stat"><div class="badge">{ICON['shield']}</div><div><div class="n">Since 2003</div><div class="t">helping families finance their homes</div></div></div>
 </div></section>"""
     loans = f"""<section class="s"><div class="wrap">
   <div class="s-head"><span class="eyebrow">Loan options</span><h2>Find the right loan for your move</h2><p>Whether it's your first home, a new build, land, or an investment property, we'll match you with the program that fits.</p></div>
