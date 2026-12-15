@@ -527,7 +527,7 @@ def render_home(p):
     hero = f"""<section class="hero hero-home on-dark" style="--hero-img:url('{HERO}')"><div class="wrap">
   <div>
     <span class="eyebrow">Southern Home Loans · A Division of Luminate Bank</span>
-    <h1>Home loans for wherever life takes you.</h1>
+    <h1>Florida roots. Home loans in all 50 states.</h1>
     <p class="lead">Local guidance from Ocala, lending across Florida. Southern Home Loans is a division of <a href="/luminate-bank-florida/" style="color:inherit;text-decoration:underline">Luminate Bank</a>, lending in 50 states while still feeling like your neighbor.</p>
     <ul class="checks">
       <li>FHA, VA, USDA, conventional, jumbo, construction and land loans</li>
