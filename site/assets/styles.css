@@ -42,6 +42,7 @@ p{margin:0 0 1em}
 .topbar a{color:#cfd6ea;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
 .topbar a:hover{color:#fff}
 .topbar .sp{margin-left:auto}
+@media (max-width:860px){.topbar .wrap{gap:12px}.topbar .wrap>*{white-space:nowrap;font-size:.74rem}}
 header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.97);backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line)}
 header.site .wrap{display:flex;align-items:center;gap:26px;height:var(--hdr)}
 .logo img{height:46px;width:auto}
