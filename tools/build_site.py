@@ -103,7 +103,8 @@ def org_fields():
             "areaServed": [{"@type": "City", "name": "Ocala, Florida"}, {"@type": "AdministrativeArea", "name": "Marion County, Florida"},
                            {"@type": "State", "name": "Florida"}, {"@type": "Country", "name": "United States"}],
             "knowsAbout": ["FHA loans", "VA loans", "USDA loans", "Conventional mortgages", "Construction-to-permanent loans",
-                           "Lot and land loans", "Reverse mortgages", "Florida Hometown Heroes", "Marion County SHIP", "Down payment assistance"],
+                           "Lot and land loans", "Reverse mortgages", "Florida Hometown Heroes", "Marion County SHIP", "Down payment assistance",
+                           "DSCR loans", "Hard money loans", "Private money loans"],
             "employee": {"@id": PERSON_ID},
             "sameAs": [u for _, u in SOCIAL] + [LINKEDIN_COMPANY, "https://twitter.com/SouthernHL", GOOGLE_MAPS]}
 
@@ -566,7 +567,7 @@ def render_home(p):
   <div><span class="eyebrow">Self-employed &amp; investors</span><h2>Options for entrepreneurs and investors</h2>
     <p>Tired of endless hurdles and strict income verification? Our programs for self-employed borrowers and investors offer flexible bank statement requirements, generous loan amounts and attractive terms.</p>
     <ul class="checks"><li>3-month bank statement</li><li>12-month bank statement</li><li>Investor cash flow (DSCR)</li><li>ATR-in-full</li></ul>
-    <a class="btn btn-teal" href="/portfolio-products/">Explore portfolio products</a></div>
+    <div class="btns"><a class="btn btn-teal" href="/portfolio-products/">Explore portfolio products</a><a class="btn btn-ghost" href="/loans/hard-money-loans/">Hard money loans</a></div></div>
   <div><img src="/wp-content/uploads/2023/06/Portfolio-Products1-636x1024.jpg" alt="Self-employed home buyer reviewing bank statement loan options" loading="lazy" style="max-height:520px;width:auto;margin:0 auto"></div>
 </div></section>"""
     blog = f"""<section class="s"><div class="wrap">
