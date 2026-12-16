@@ -349,6 +349,10 @@
   },
   "/service-areas/ocala/": {
    "description": "Ocala mortgage lender on East Silver Springs Boulevard. FHA, VA, USDA, conventional, construction, refinance, and Florida down payment assistance."
+  },
+  "/loans/hard-money-loans/": {
+   "title": "Florida Hard Money & Private Money Loans",
+   "description": "Hard money and private money loans for real estate investors in Florida and nationwide. All property types, no minimum credit score, close in 2 to 3 weeks."
   }
  },
  "faqs": {
@@ -1138,6 +1142,48 @@
    [
     "Do you lend outside of Ocala?",
     "Yes. Southern Home Loans is based in Ocala and lends in all 50 states."
+   ]
+  ],
+  "/loans/hard-money-loans/": [
+   [
+    "What is a hard money loan?",
+    "A hard money loan is a short-term, business-purpose loan for real estate investors that is based mainly on the property and the deal rather than your personal income. Investors use them to close quickly, renovate properties and finance properties that don't fit bank guidelines."
+   ],
+   [
+    "What's the difference between hard money and private money?",
+    "The terms are often used the same way. Both describe asset-based investor loans that close faster and are more flexible than bank loans. Private money sometimes refers to funds from individual investors, while hard money usually refers to an established lender. For you, the loan works the same way."
+   ],
+   [
+    "What are your hard money loan rates?",
+    "Rates range from 10% to 15%, depending on the property type, loan amount, your equity in the deal and your experience. Request a quote for the rate on your specific deal."
+   ],
+   [
+    "How much do I need to put down?",
+    "At least 20% of the purchase price or value. We lend up to 80% loan-to-value on investment properties."
+   ],
+   [
+    "Is there a minimum credit score?",
+    "No. We look at the property, your equity and your exit plan, not just your credit score."
+   ],
+   [
+    "How does the 1 to 5 year balloon work?",
+    "Your monthly payment is calculated as if the loan were paid over 30 years, which keeps it lower than a short payoff schedule. At the end of the 1 to 5 year term, the remaining balance is due, and most investors sell or refinance into a long-term loan before then."
+   ],
+   [
+    "How fast can you close?",
+    "Most hard money loans close in 2 to 3 weeks. Timing depends on the appraisal, title and how quickly documents come in, so tell us your closing date when you request a quote."
+   ],
+   [
+    "What types of property do you finance?",
+    "All property types are considered, including single-family homes, 2 to 4 units, condos, apartment buildings, mixed-use, commercial properties and short-term rentals."
+   ],
+   [
+    "Can I use a hard money loan for a home I'll live in?",
+    "No. These are business-purpose loans for investment property only. If you're buying a home to live in, see our other loan options or call us to talk through them."
+   ],
+   [
+    "Can I refinance out of the hard money loan?",
+    "Yes. Many investors refinance into a DSCR or portfolio loan once the property is renovated or rented. We offer both, so we can plan your exit before you close."
    ]
   ]
  }
