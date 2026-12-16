@@ -6,6 +6,23 @@
   "trailingSlash": true,
   "headers": [
     {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": {
+            "re": ".*\\.vercel\\.app"
+          }
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
       "source": "/wp-content/(.*)",
       "headers": [
         {
@@ -98,6 +115,11 @@
     {
       "source": "/builder-incentive-calculator/",
       "destination": "/loans/builder-advantage-program/",
+      "permanent": true
+    },
+    {
+      "source": "/loans/harp-loans/",
+      "destination": "/loans/refinance/",
       "permanent": true
     }
   ],

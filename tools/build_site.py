@@ -62,7 +62,7 @@ PERSON_PAGES = {"/", "/about/", "/author/brandon/"}   # pages that carry a full 
 
 PAGES = json.load(open(os.path.join(ROOT, "content", "pages.json")))
 # Author archive for Brandon (the URL every post's Person schema points to; restored after the WordPress move)
-AUTHOR_TITLE = "Brandon Crysler, Branch Manager & Loan Officer | Southern Home Loans"
+AUTHOR_TITLE = "Brandon Crysler, Branch Manager in Ocala"
 PAGES.append({"url": "/author/brandon/", "kind": "author", "title": AUTHOR_TITLE,
     "description": "Brandon Crysler (NMLS #162096) is Branch Manager and a loan officer at Southern Home Loans, a division of Luminate Bank, in Ocala, FL. Read his articles.",
     "h1": "Brandon Crysler", "hero": {}, "sections": [], "meta": [], "image": BRANDON,
@@ -103,7 +103,8 @@ def org_fields():
             "areaServed": [{"@type": "City", "name": "Ocala, Florida"}, {"@type": "AdministrativeArea", "name": "Marion County, Florida"},
                            {"@type": "State", "name": "Florida"}, {"@type": "Country", "name": "United States"}],
             "knowsAbout": ["FHA loans", "VA loans", "USDA loans", "Conventional mortgages", "Construction-to-permanent loans",
-                           "Lot and land loans", "Reverse mortgages", "Florida Hometown Heroes", "Marion County SHIP", "Down payment assistance"],
+                           "Lot and land loans", "Reverse mortgages", "Mortgage refinance", "FHA Streamline refinance", "VA IRRRL",
+                           "Florida Hometown Heroes", "Luminate Path", "Marion County SHIP", "Down payment assistance"],
             "employee": {"@id": PERSON_ID},
             "sameAs": [u for _, u in SOCIAL] + [LINKEDIN_COMPANY, "https://twitter.com/SouthernHL", GOOGLE_MAPS]}
 
@@ -358,7 +359,7 @@ def header(apply=True):
 </div>"""
 
 def footer(apply=True):
-    loans = "".join(f'<li><a href="{l["href"]}">{esc(l["title"])}</a></li>' for l in LOANS[:9])
+    loans = "".join(f'<li><a href="{l["href"]}">{esc(l["title"])}</a></li>' for l in LOANS[:10])
     social = "".join(f'<a href="{u}" target="_blank" rel="noopener" aria-label="{n}">{ICON[{"Facebook":"fb","Instagram":"ig","LinkedIn":"li"}[n]]}</a>' for n, u in SOCIAL)
     year = datetime.date.today().year
     return f"""
@@ -392,6 +393,25 @@ def footer(apply=True):
 
 SCRIPTS = f"""
 <script>
+window.dataLayer=window.dataLayer||[];
+window.gtag=window.gtag||function(){{dataLayer.push(arguments)}};
+document.addEventListener('click',function(e){{
+  var a=e.target&&e.target.closest?e.target.closest('a'):null;
+  if(!a)return;
+  var href=a.getAttribute('href')||'';
+  if(/southernhl\\.co/i.test(href))gtag('event','preapproval_click',{{link_url:href}});
+  else if(/^tel:/i.test(href))gtag('event','phone_click',{{link_url:href}});
+}});
+(function(){{
+  var sent=0;
+  function lead(id){{var now=Date.now();if(now-sent<1500)return;sent=now;gtag('event','generate_lead',{{form_id:id||'hubspot'}})}}
+  document.addEventListener('submit',function(e){{lead((e.target&&e.target.id)||'site_form')}},true);
+  window.addEventListener('hs-form-event:on-submission:success',function(e){{lead(e.detail&&e.detail.formId)}});
+  window.addEventListener('message',function(e){{
+    var d=e.data;if(!d||typeof d!=='object')return;
+    if(d.type==='hsFormCallback'&&d.eventName==='onFormSubmitted')lead(d.id);
+  }});
+}})();
 function goQuote(){{var q=document.getElementById('quote');if(q){{q.scrollIntoView({{behavior:'smooth',block:'start'}});return false}}location.href='/contact/#quote';return false}}
 (function(){{
   var loaded=false;
@@ -527,8 +547,8 @@ def render_home(p):
     hero = f"""<section class="hero hero-home on-dark" style="--hero-img:url('{HERO}')"><div class="wrap">
   <div>
     <span class="eyebrow">Southern Home Loans · A Division of Luminate Bank</span>
-    <h1>Florida home loans, made simple.</h1>
-    <p class="lead">Local guidance from Ocala, lending across Florida. Southern Home Loans is a division of <a href="/luminate-bank-florida/" style="color:inherit;text-decoration:underline">Luminate Bank</a>, lending in 50 states while still feeling like your neighbor.</p>
+    <h1>Ocala mortgage lender and home loans.</h1>
+    <p class="lead">Local guidance from your <a href="/service-areas/ocala/" style="color:inherit;text-decoration:underline">Ocala mortgage lender</a>, with home loans across Florida. Southern Home Loans is a division of <a href="/luminate-bank-florida/" style="color:inherit;text-decoration:underline">Luminate Bank</a>, lending in 50 states while still feeling like your neighbor.</p>
     <ul class="checks">
       <li>FHA, VA, USDA, conventional, jumbo, construction and land loans</li>
       <li>Down payment assistance, including Florida Hometown Heroes and SHIP</li>
@@ -550,7 +570,16 @@ def render_home(p):
   {loan_cards(limit=9)}
   <div class="center btns" style="margin-top:34px;justify-content:center"><a class="btn btn-navy" href="/loans/">See all loan options</a><a class="btn btn-teal" href="{MAP_URL}" target="_blank" rel="noopener">See 4.99% homes on the map</a></div>
 </div></section>"""
-    steps = f"""<section class="s alt"><div class="wrap">
+    programs = f"""<section class="s alt"><div class="wrap">
+  <div class="s-head"><span class="eyebrow">More ways we help</span><h2>Refinance, down payment help, and a stronger offer</h2><p>Three programs homeowners and buyers in Ocala ask about. Each one depends on credit, the property, and program rules.</p></div>
+  <div class="steps">
+    <div class="step"><h3><a href="/loans/refinance/">Refinance</a></h3><p>Rate-and-term, cash-out, FHA streamline, and VA IRRRL options if you already have a mortgage. Whether it helps depends on your rate, how long you plan to stay, and closing costs.</p></div>
+    <div class="step"><h3><a href="/loans/down-payment-assistance/#luminate-path">Luminate Path</a></h3><p>Luminate Bank's down payment assistance, used toward the down payment or closing costs. No first-time buyer requirement and no income limits.</p></div>
+    <div class="step"><h3><a href="/why-the-luminate-power-buyer-program-is-a-game-changer-for-homebuyers/">Luminate Power Buyer</a></h3><p>Turns a financing pre-approval into a cash offer, subject to program terms and eligibility, so your offer can be viewed with similar strength as a cash offer.</p></div>
+  </div>
+  <p class="center" style="margin-top:28px">Buying for the first time? Read the <a href="/first-time-home-buyer-florida/">Florida first-time home buyer guide</a>.</p>
+</div></section>"""
+    steps = f"""<section class="s"><div class="wrap">
   <div class="s-head"><span class="eyebrow">How it works</span><h2>From pre-approval to keys in hand</h2><p>We've streamlined the process so you always know what's next.</p></div>
   <div class="steps">
     <div class="step"><h3>Get pre-approved</h3><p>Apply online in minutes or call us. We'll review your options and give you a clear pre-approval to shop with.</p></div>
@@ -571,7 +600,7 @@ def render_home(p):
   {post_cards(POSTS[:3])}
   <div class="center" style="margin-top:34px"><a class="btn btn-line" href="/blog/">Read more articles</a></div>
 </div></section>"""
-    return doc(p, hero + strip_ + loans + steps + investors + reviews() + blog + cta_band())
+    return doc(p, hero + strip_ + loans + programs + steps + investors + reviews() + blog + cta_band())
 
 def render_content(p, crumbs=None, side_current="", show_grid_title="Explore loan options"):
     body, grid = render_sections(p.get("sections", []))
@@ -632,6 +661,7 @@ COMPARE_TYPES = [   # (loan type, link, who it fits, what stands out) – Reg Z-
     ("VA loans", "/loans/va-loans/", "Eligible veterans, service members and surviving spouses", "Backed by the Department of Veterans Affairs, with no monthly mortgage insurance"),
     ("USDA loans", "/loans/usda-loans/", "Buyers in eligible rural and suburban areas who meet income limits", "Backed by USDA Rural Development for homes in eligible areas"),
     ("Conventional fixed-rate loans", "/loans/30-year-fixed-mortgage/", "Buyers with steady credit who want a rate that never changes", "The rate stays the same for the life of the loan, and mortgage insurance can be removed later"),
+    ("Refinance", "/loans/refinance/", "Homeowners who already have a mortgage", "Rate-and-term, cash-out, FHA streamline and VA IRRRL options. Whether it helps depends on your rate, timeline and closing costs"),
     ("Adjustable-rate mortgages (ARMs)", "/loans/adjustable-rate-mortgage/", "Buyers who expect to move or refinance in a few years", "Lower starting rate that can change after the fixed period ends"),
     ("Jumbo loans", "/loans/jumbo-loans/", "Higher-priced homes", "Loan amounts above the conforming loan limit"),
     ("Construction loans", "/loans/construction-loans/", "Buyers building a new home", "Construction-to-permanent financing with one closing"),
