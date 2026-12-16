@@ -2,6 +2,7 @@
 // through Vercel AI Gateway. No API key is stored here: on Vercel the gateway accepts the
 // project's OIDC token. Rebuild the knowledge with: python3 tools/build_chat_kb.py
 const KB = require("./_kb.json");
+const { sendAlert } = require("./_alert.js");
 
 const GATEWAY = "https://ai-gateway.vercel.sh/v1/chat/completions";
 const MODEL = process.env.CHAT_MODEL || "openai/gpt-4.1-mini";
@@ -139,7 +140,14 @@ module.exports = async (req, res) => {
     }
     const offerCall = /\[\[OFFER_CALL\]\]/.test(text) || (/\bBrandon\b/.test(text) && /\b(him|Brandon)\b[^.?!]{0,60}\bcall you\b[^.!]*\?/i.test(text));
     text = scrub(text.replace(/\[\[OFFER_CALL\]\]/g, "").trim());
-    return res.status(200).json({ reply: text, offerCall });
+    // Brandon asked to be told when someone asks about financing: email him once per chat (if alerts are on)
+    let notified = false;
+    if (offerCall && !body.alerted) {
+      const sid = typeof body.sid === "string" ? body.sid.slice(0, 40) : "";
+      const a = await sendAlert({ kind: "question", key: sid || null, page, messages: [...history, { role: "assistant", content: text }] }).catch(() => ({ ok: false }));
+      notified = !!a.ok;
+    }
+    return res.status(200).json({ reply: text, offerCall, notified });
   } catch (e) {
     console.error("chat error", e.message);
     return res.status(502).json({ reply: "Sorry, I couldn't answer just now. Please try again, call (352) 622-1521, or apply at https://southernhl.co." });

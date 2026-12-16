@@ -8,6 +8,7 @@
 //   TWILIO_FROM (the Twilio number, like +13525550123), BRANDON_CELL (like +13525550199)
 // Optional: CALLBACK_HOURS (Eastern time, default "8-20"), CALLBACK_DAYS (default "1-6", Mon-Sat)
 const crypto = require("crypto");
+const { sendAlert, alertsEnabled } = require("./_alert.js");
 
 const env = process.env;
 const enabled = () => env.CALLBACK_ENABLED === "true" && env.TWILIO_ACCOUNT_SID && env.TWILIO_AUTH_TOKEN && env.TWILIO_FROM && env.BRANDON_CELL;
@@ -37,7 +38,7 @@ function limited(ip) {
 
 module.exports = async (req, res) => {
   res.setHeader("Cache-Control", "no-store");
-  if (req.method === "GET") return res.status(200).json({ enabled: !!enabled(), open: !!enabled() && openNow() });
+  if (req.method === "GET") return res.status(200).json({ enabled: !!enabled(), open: !!enabled() && openNow(), alerts: alertsEnabled() });
   if (req.method !== "POST") return res.status(405).json({ error: "GET or POST" });
   if (!enabled()) return res.status(200).json({ ok: false, reason: "off" });
   if (!openNow()) return res.status(200).json({ ok: false, reason: "closed" });
@@ -66,6 +67,9 @@ module.exports = async (req, res) => {
     body: new URLSearchParams({ To: env.BRANDON_CELL, From: env.TWILIO_FROM, Twiml: twiml, Timeout: "25" }),
   }).catch((e) => ({ ok: false, status: 0, text: async () => e.message }));
   if (!r.ok) { console.error("callback twilio", r.status, (await r.text()).slice(0, 300)); return res.status(502).json({ ok: false, reason: "provider" }); }
+  // also email Brandon the name, number and chat, in case he misses the call
+  const messages = Array.isArray(b?.messages) ? b.messages.filter((m) => m && typeof m.content === "string") : [];
+  await sendAlert({ kind: "lead", messages, page: String(b?.page || "").slice(0, 200), lead: { name, phone: visitor, consent: true } }).catch(() => {});
   return res.status(200).json({ ok: true });
 };
 

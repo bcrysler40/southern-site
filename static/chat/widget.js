@@ -3,9 +3,10 @@
   if (window.__shlChat) return; window.__shlChat = 1;
   var AVATAR = "/chat/avatar.jpg";
   var PHONE = "(352) 622-1521", TEL = "tel:+13526221521", APPLY = "https://southernhl.co";
-  var KEY = "shl-chat-v1", state = { open: false, msgs: [] };
-  try { state.msgs = JSON.parse(sessionStorage.getItem(KEY) || "[]"); } catch (e) {}
-  var save = function () { try { sessionStorage.setItem(KEY, JSON.stringify(state.msgs.slice(-30))); } catch (e) {} };
+  var KEY = "shl-chat-v1", state = { open: false, msgs: [], sid: "", alerted: false };
+  try { var saved = JSON.parse(sessionStorage.getItem(KEY) || "{}"); if (Array.isArray(saved)) saved = { msgs: saved }; state.msgs = saved.msgs || []; state.sid = saved.sid || ""; state.alerted = !!saved.alerted; } catch (e) {}
+  if (!state.sid) state.sid = Math.random().toString(36).slice(2) + Date.now().toString(36);
+  var save = function () { try { sessionStorage.setItem(KEY, JSON.stringify({ msgs: state.msgs.slice(-30), sid: state.sid, alerted: state.alerted })); } catch (e) {} };
   var track = function (n, p) { try { window.gtag && gtag("event", n, p || {}); } catch (e) {} };
 
   var css = "\
@@ -84,12 +85,13 @@
     text = text.replace(/\b\d{3}[- ]?\d{2}[- ]?\d{4}\b/g, "[number removed]").replace(/\b(?:\d[ -]?){13,19}\b/g, "[number removed]");
     busy = true; state.msgs.push({ role: "user", content: text }); save(); bubble("user", text);
     var wait = bubble("assistant", ""); wait.innerHTML = '<span class="shlc-dots"><span></span><span></span><span></span></span>';
-    fetch("/api/chat/", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messages: state.msgs.slice(-12), page: location.pathname }) })
+    fetch("/api/chat/", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messages: state.msgs.slice(-12), page: location.pathname, sid: state.sid, alerted: state.alerted }) })
       .then(function (r) { return r.json(); })
       .then(function (j) {
         (wait.parentNode.className === "shlc-row" ? wait.parentNode : wait).remove(); var reply = j.reply || "Sorry, something went wrong. Please call " + PHONE + ".";
         state.msgs.push({ role: "assistant", content: reply }); save();
         bubble("assistant", reply);
+        if (j.notified) { state.alerted = true; save(); bubble("assistant", "I've let Brandon know you have a financing question."); }
         if (j.offerCall) offerCall(text);
       })
       .catch(function () { (wait.parentNode.className === "shlc-row" ? wait.parentNode : wait).remove(); bubble("assistant", "Sorry, I couldn't connect. Please call " + PHONE + " or apply at " + APPLY + "."); })
@@ -102,7 +104,7 @@
   function callForm(topic) {
     track("chat_call_yes");
     fetch("/api/callback/").then(function (r) { return r.json(); }).catch(function () { return {}; }).then(function (s) {
-      if (!(s.enabled && s.open)) return leadForm(s.enabled);
+      if (!(s.enabled && s.open)) return s.alerts ? contactForm(topic) : leadForm(s.enabled);
       var f = document.createElement("form"); f.className = "shlc-form";
       f.innerHTML = '<b>Brandon will get a call right now and be connected to you.</b>' +
         '<input type="text" name="name" placeholder="First name" maxlength="40" required autocomplete="given-name">' +
@@ -112,7 +114,7 @@
         '<button type="submit">Call me now</button>';
       f.onsubmit = function (e) {
         e.preventDefault(); var b = f.querySelector("button"); b.disabled = true; b.textContent = "Connecting...";
-        fetch("/api/callback/", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: f.name.value, phone: f.phone.value, consent: f.consent.checked, website: f.website.value, topic: topic.slice(0, 140) }) })
+        fetch("/api/callback/", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: f.name.value, phone: f.phone.value, consent: f.consent.checked, website: f.website.value, topic: topic.slice(0, 140), messages: state.msgs.slice(-12), page: location.pathname }) })
           .then(function (r) { return r.json(); }).then(function (j) {
             if (j.ok) { f.remove(); track("chat_call_placed"); bubble("assistant", "Calling Brandon now. If he can pick up, your phone will ring in a minute or two. If he's with a client, he has your name and number and will call you back."); }
             else if (j.reason === "input" || j.reason === "consent") { b.disabled = false; b.textContent = "Call me now"; bubble("assistant", "Please enter your first name and a 10-digit US phone number, and tick the box."); }
@@ -121,6 +123,26 @@
       };
       log.appendChild(f); log.scrollTop = log.scrollHeight;
     });
+  }
+  function contactForm(topic) {
+    var f = document.createElement("form"); f.className = "shlc-form";
+    f.innerHTML = '<b>Leave your details and Brandon will reach out.</b>' +
+      '<input type="text" name="name" placeholder="First name" maxlength="40" required autocomplete="given-name">' +
+      '<input type="tel" name="phone" placeholder="Mobile phone" maxlength="20" autocomplete="tel">' +
+      '<input type="text" name="email" placeholder="Email (optional if you gave a phone)" maxlength="120" autocomplete="email">' +
+      '<input class="shlc-hp" type="text" name="website" tabindex="-1" autocomplete="off">' +
+      '<label><input type="checkbox" name="consent" required> <span>I agree that Southern Home Loans may contact me by phone or email about my question. This is not required to get a loan.</span></label>' +
+      '<button type="submit">Send to Brandon</button>';
+    f.onsubmit = function (e) {
+      e.preventDefault(); var b = f.querySelector("button"); b.disabled = true; b.textContent = "Sending...";
+      fetch("/api/notify/", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: f.name.value, phone: f.phone.value, email: f.email.value, consent: f.consent.checked, website: f.website.value, messages: state.msgs.slice(-12), page: location.pathname }) })
+        .then(function (r) { return r.json(); }).then(function (j) {
+          if (j.ok) { f.remove(); track("chat_lead_sent"); bubble("assistant", "Thanks! I've sent your details and this chat to Brandon, and he'll reach out. You can also call " + PHONE + " anytime."); }
+          else if (j.reason === "input" || j.reason === "consent") { b.disabled = false; b.textContent = "Send to Brandon"; bubble("assistant", "Please add your first name and a phone number or email, and tick the box."); }
+          else { f.remove(); leadForm(false); }
+        }).catch(function () { f.remove(); leadForm(false); });
+    };
+    log.appendChild(f); log.scrollTop = log.scrollHeight;
   }
   function leadForm(enabled) {
     bubble("assistant", (enabled ? "Brandon can't take a live call right now. " : "") + "Leave your details on our quick form and Brandon will call you back, or call " + PHONE + ".");
