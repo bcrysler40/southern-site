@@ -134,8 +134,7 @@ module.exports = async (req, res) => {
     }
     const offerCall = /\[\[OFFER_CALL\]\]/.test(text);
     text = scrub(text.replace(/\[\[OFFER_CALL\]\]/g, "").trim());
-    const sources = [...new Map(found.slice(0, 3).map((d) => [d.url, { title: d.title, url: d.url }])).values()];
-    return res.status(200).json({ reply: text, offerCall, sources });
+    return res.status(200).json({ reply: text, offerCall });
   } catch (e) {
     console.error("chat error", e.message);
     return res.status(502).json({ reply: "Sorry, I couldn't answer just now. Please try again, call (352) 622-1521, or apply at https://southernhl.co." });

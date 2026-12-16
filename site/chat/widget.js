@@ -21,7 +21,6 @@
 .shlc-a{background:#fff;border:1px solid #e3e8f2;align-self:flex-start;border-bottom-left-radius:4px}\
 .shlc-u{background:#0c173d;color:#fff;align-self:flex-end;border-bottom-right-radius:4px}\
 .shlc-a a{color:#0e9f9c;font-weight:600}\
-.shlc-src{font-size:12px;color:#6b7593;margin-top:6px}.shlc-src a{color:#6b7593;font-weight:400}\
 .shlc-chips{display:flex;flex-wrap:wrap;gap:6px}\
 .shlc-chip{background:#fff;border:1px solid #17c7c4;color:#0c173d;border-radius:999px;padding:6px 11px;font-size:13px;cursor:pointer}.shlc-chip:hover{background:#e8fcfc}\
 .shlc-chip.pri{background:#17c7c4;font-weight:700}\
@@ -82,9 +81,7 @@
       .then(function (j) {
         wait.remove(); var reply = j.reply || "Sorry, something went wrong. Please call " + PHONE + ".";
         state.msgs.push({ role: "assistant", content: reply }); save();
-        var src = null;
-        if (j.sources && j.sources.length) { src = document.createElement("div"); src.className = "shlc-src"; src.innerHTML = "From: " + j.sources.map(function (s) { return '<a href="' + esc(s.url) + '">' + esc(s.title) + "</a>"; }).join(" · "); }
-        bubble("assistant", reply, src);
+        bubble("assistant", reply);
         if (j.offerCall) offerCall(text);
       })
       .catch(function () { wait.remove(); bubble("assistant", "Sorry, I couldn't connect. Please call " + PHONE + " or apply at " + APPLY + "."); })
