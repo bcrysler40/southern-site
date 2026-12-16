@@ -4,7 +4,7 @@
 const KB = require("./_kb.json");
 
 const GATEWAY = "https://ai-gateway.vercel.sh/v1/chat/completions";
-const MODEL = process.env.CHAT_MODEL || "anthropic/claude-haiku-5.5";
+const MODEL = process.env.CHAT_MODEL || "openai/gpt-4.1-mini";
 const MAX_TURNS = 12, MAX_CHARS = 1200, TOP_K = 6;
 
 // ------------------------------------------------------------------ retrieval (BM25 over site passages)
