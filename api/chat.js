@@ -71,7 +71,7 @@ const redact = (t) => t.replace(/\b\d{3}[- ]?\d{2}[- ]?\d{4}\b/g, "[number remov
 
 // ------------------------------------------------------------------ guard rails on the output
 const NUM_PCT = /\d[\d,.]*\s?(%|percent\b)/i;
-const NO_DOWN = /\b(no|zero|0)[\s-]*(money[\s-]*)?down\b|no down payment|low or no down|little or no down|100% financing|(doesn't|does not|don't|do not|without)( always)?( requir\w*| need\w*)? (a |any )?down payment/i;
+const NO_DOWN = /\b(no|zero|0)[\s-]*(money[\s-]*)?down\b|no down payment|low or no down|little or no down|100% financing|(doesn['’]t|does not|don['’]t|do not|without|not)( always)?( requir\w*| need\w*)? (a |any )?down payment/i;
 const MONEY_NEAR = /\$\s?\d[\d,.]*\s*(k|m|million|thousand)?[^.!?\n]{0,40}(per month|a month|\/mo|monthly|payment|down|closing cost|fee)/i;
 function scrub(text) {
   const parts = text.split(/(?<=[.!?])\s+|\n/);
