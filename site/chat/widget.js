@@ -1,6 +1,7 @@
 /* Southern Home Loans website assistant (AI). Talks to /api/chat; call requests go to /api/callback. */
 (function () {
   if (window.__shlChat) return; window.__shlChat = 1;
+  var AVATAR = "/chat/avatar.jpg";
   var PHONE = "(352) 622-1521", TEL = "tel:+13526221521", APPLY = "https://southernhl.co";
   var KEY = "shl-chat-v1", state = { open: false, msgs: [] };
   try { state.msgs = JSON.parse(sessionStorage.getItem(KEY) || "[]"); } catch (e) {}
@@ -10,9 +11,13 @@
   var css = "\
 .shlc-btn{position:fixed;right:18px;bottom:18px;z-index:70;display:flex;align-items:center;gap:8px;background:#0c173d;color:#fff;border:0;border-radius:999px;padding:12px 18px 12px 14px;font:700 15px/1 Montserrat,system-ui,sans-serif;box-shadow:0 10px 30px rgba(12,23,61,.35);cursor:pointer}\
 .shlc-btn svg{width:22px;height:22px;fill:#17c7c4}.shlc-btn:hover{background:#16245a}\
+.shlc-btn img{width:38px;height:38px;border-radius:50%;border:2px solid #17c7c4;object-fit:cover;margin:-6px 2px -6px -6px}\
+.shlc-av{width:42px;height:42px;border-radius:50%;border:2px solid #17c7c4;object-fit:cover;flex:none}\
+.shlc-row{display:flex;gap:8px;align-items:flex-end;align-self:flex-start;max-width:94%}.shlc-row .shlc-m{max-width:none}\
+.shlc-row img{width:28px;height:28px;border-radius:50%;object-fit:cover;flex:none;margin-bottom:2px}\
 .shlc-panel{position:fixed;right:18px;bottom:18px;z-index:90;width:380px;max-width:calc(100vw - 24px);height:600px;max-height:calc(100vh - 36px);background:#fff;border-radius:18px;box-shadow:0 20px 60px rgba(12,23,61,.35);display:none;flex-direction:column;overflow:hidden;font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#26304f}\
 .shlc-open .shlc-panel{display:flex}.shlc-open .shlc-btn{display:none}\
-.shlc-hd{background:#0c173d;color:#fff;padding:14px 16px;display:flex;align-items:flex-start;gap:10px}\
+.shlc-hd{background:#0c173d;color:#fff;padding:12px 16px;display:flex;align-items:center;gap:10px}\
 .shlc-hd b{display:block;font:700 15px Montserrat,system-ui,sans-serif}.shlc-hd small{color:#b9c3e6;font-size:12px}\
 .shlc-x{margin-left:auto;background:none;border:0;color:#fff;font-size:24px;line-height:1;cursor:pointer;padding:0 4px}\
 .shlc-note{background:#e8fcfc;color:#0c173d;font-size:12px;padding:8px 14px;border-bottom:1px solid #d7eeee}\
@@ -38,8 +43,8 @@
   var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
   var root = document.createElement("div"); root.className = "shlc";
-  root.innerHTML = '<button class="shlc-btn" type="button" aria-label="Open the home loan assistant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg>Questions? Ask here</button>' +
-    '<div class="shlc-panel" role="dialog" aria-label="Southern Home Loans assistant"><div class="shlc-hd"><div><b>Southern Home Loans Assistant</b><small>AI assistant · answers come from southernhl.com</small></div><button class="shlc-x" type="button" aria-label="Close">×</button></div>' +
+  root.innerHTML = '<button class="shlc-btn" type="button" aria-label="Open the home loan assistant"><img src="' + AVATAR + '" alt="" width="38" height="38">Questions? Ask here</button>' +
+    '<div class="shlc-panel" role="dialog" aria-label="Southern Home Loans assistant"><div class="shlc-hd"><img class="shlc-av" src="' + AVATAR + '" alt="AI assistant avatar" width="42" height="42"><div><b>Southern Home Loans Assistant</b><small>AI assistant · answers come from southernhl.com</small></div><button class="shlc-x" type="button" aria-label="Close">×</button></div>' +
     '<div class="shlc-note">I\'m an AI assistant, not a loan officer. I can\'t quote rates or approve loans. Please don\'t type Social Security, account or other sensitive numbers.</div>' +
     '<div class="shlc-log" aria-live="polite"></div>' +
     '<form class="shlc-in"><textarea rows="1" maxlength="1000" placeholder="Ask about FHA, VA, down payment help..." aria-label="Your question"></textarea><button type="submit">Send</button></form>' +
@@ -58,7 +63,9 @@
     var d = document.createElement("div"); d.className = "shlc-m " + (role === "user" ? "shlc-u" : "shlc-a");
     d.innerHTML = role === "user" ? esc(text) : linkify(text);
     if (extra) d.appendChild(extra);
-    log.appendChild(d); log.scrollTop = log.scrollHeight; return d;
+    if (role === "user") { log.appendChild(d); }
+    else { var row = document.createElement("div"); row.className = "shlc-row"; row.innerHTML = '<img src="' + AVATAR + '" alt="" width="28" height="28">'; row.appendChild(d); log.appendChild(row); }
+    log.scrollTop = log.scrollHeight; return d;
   }
   function chips(list) {
     var w = document.createElement("div"); w.className = "shlc-chips";
@@ -80,12 +87,12 @@
     fetch("/api/chat/", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messages: state.msgs.slice(-12), page: location.pathname }) })
       .then(function (r) { return r.json(); })
       .then(function (j) {
-        wait.remove(); var reply = j.reply || "Sorry, something went wrong. Please call " + PHONE + ".";
+        (wait.parentNode.className === "shlc-row" ? wait.parentNode : wait).remove(); var reply = j.reply || "Sorry, something went wrong. Please call " + PHONE + ".";
         state.msgs.push({ role: "assistant", content: reply }); save();
         bubble("assistant", reply);
         if (j.offerCall) offerCall(text);
       })
-      .catch(function () { wait.remove(); bubble("assistant", "Sorry, I couldn't connect. Please call " + PHONE + " or apply at " + APPLY + "."); })
+      .catch(function () { (wait.parentNode.className === "shlc-row" ? wait.parentNode : wait).remove(); bubble("assistant", "Sorry, I couldn't connect. Please call " + PHONE + " or apply at " + APPLY + "."); })
       .then(function () { busy = false; });
   }
   function offerCall(topic) {
