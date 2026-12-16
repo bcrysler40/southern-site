@@ -317,7 +317,7 @@ def download_btn(url, cls="btn btn-line"):
 
 ICON_DL = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg>' 
 
-def header(apply=True):
+def header(apply=True, quote="#quote"):
     social = "".join(f'<a href="{u}" target="_blank" rel="noopener" aria-label="{n}">{ICON[{"Facebook":"fb","Instagram":"ig","LinkedIn":"li"}[n]]}</a>' for n, u in SOCIAL)
     drawer_loans = "".join(f'<a href="{l["href"]}">{esc(l["title"])}</a>' for l in LOANS)
     return f"""
@@ -354,7 +354,7 @@ def header(apply=True):
 </div></div>
 <div class="actionbar" aria-label="Quick actions">
   <a href="tel:{PHONE_TEL}">{ICON['phone']}Call</a>
-  <a class="pri" href="{APPLY}" target="_blank" rel="noopener">{ICON['doc']}Free Quote</a>
+  <a class="pri" href="{quote}" onclick="return goQuote()">{ICON['doc']}Free Quote</a>
   {f'<a class="sec" href="{APPLY}" target="_blank" rel="noopener">{ICON["spark"]}Apply</a>' if apply else ''}
 </div>"""
 
@@ -399,7 +399,10 @@ document.addEventListener('click',function(e){{
   var a=e.target&&e.target.closest?e.target.closest('a'):null;
   if(!a)return;
   var href=a.getAttribute('href')||'';
-  if(/southernhl\\.co/i.test(href))gtag('event','preapproval_click',{{link_url:href}});
+  var label=(a.textContent||'').replace(/\\s+/g,' ').trim().toLowerCase();
+  var quote=/quote|request a call|contact/.test(label);
+  var apply=/apply now|get pre-approved|start my pre-approval|apply online/.test(label);
+  if(!quote && apply && /southernhl\\.co/i.test(href))gtag('event','preapproval_click',{{link_url:href}});
   else if(/^tel:/i.test(href))gtag('event','phone_click',{{link_url:href}});
 }});
 (function(){{
@@ -479,7 +482,7 @@ def sidebar(current="", apply=True):
     {'<h3 style="margin-top:20px">Get pre-approved today</h3>' if apply else '<h3 style="margin-top:20px">Contact today to learn more.</h3>'}
     {f"""<p style="margin:0">Apply online in minutes or get a free, no-obligation quote.</p>
     <a class="btn btn-teal" href="{APPLY}" target="_blank" rel="noopener">Apply Now</a>""" if apply else ''}
-    <a class="btn btn-ghost" href="{APPLY}" target="_blank" rel="noopener">Free Quote</a>
+    <a class="btn btn-ghost" href="#quote" onclick="return goQuote()">Free Quote</a>
     <a class="ph-line" href="tel:{PHONE_TEL}">{ICON['phone']} {PHONE}</a>
   </div>
   <div class="side-links"><h4>Loan options</h4>{links}</div>
@@ -493,7 +496,7 @@ def page_hero(p, eyebrow=None, lead=None, image=None, buttons=True, crumbs=None,
     img_html = f'<div class="hero-img"><img src="{image}" alt="{esc(strip(p.get('h1','')))}" fetchpriority="high"></div>' if image else ""
     apply_btn = f'<a class="btn btn-teal" href="{APPLY}" target="_blank" rel="noopener">Apply Now</a>' if apply else ''
     btns = f"""<div class="btns" style="margin-top:26px">{apply_btn}
-<a class="btn btn-ghost" href="{APPLY}" target="_blank" rel="noopener">Get a Free Quote</a>{download_btn(p.get("url"), "btn btn-ghost")}</div>""" if buttons else ""
+<a class="btn btn-ghost" href="#quote" onclick="return goQuote()">Get a Free Quote</a>{download_btn(p.get("url"), "btn btn-ghost")}</div>""" if buttons else ""
     cr = ""
     if crumbs:
         cr = '<div class="crumbs">' + " / ".join(f'<a href="{u}">{esc(t)}</a>' if u else esc(t) for t, u in crumbs) + "</div>"
@@ -539,8 +542,9 @@ def write(url, doc):
     with open(path, "w", encoding="utf-8") as f:
         f.write(doc)
 
-def doc(p, main, **kw):
-    return head(p, **kw) + header(p.get("url") not in NO_APPLY) + f'<main id="main">{main}</main>' + footer(p.get("url") not in NO_APPLY) + SCRIPTS
+def doc(p, main, has_quote=True, **kw):
+    quote = "#quote" if has_quote else "/contact/#quote"
+    return head(p, **kw) + header(p.get("url") not in NO_APPLY, quote) + f'<main id="main">{main}</main>' + footer(p.get("url") not in NO_APPLY) + SCRIPTS
 
 # ---------------------------------------------------------------- page types
 HOME_PHOTO = "/wp-content/uploads/2026/12/florida-home-ocala-pexels-20708166.jpg"
@@ -619,7 +623,7 @@ def render_home(p):
 <section class="hp-sec" style="padding-top:0"><div class="wrap"><div class="hp-final">
   <div><h2>Ready to see what you qualify for?</h2><p>Get pre-approved online in minutes, or call the Southern Home Loans team in Ocala.</p></div>
   <div class="btns"><a class="btn btn-navy" href="{APPLY}" target="_blank" rel="noopener">Get Pre-Approved</a><a class="btn btn-line" href="tel:{PHONE_TEL}">{ICON['phone']} {PHONE}</a></div>
-</div></div></section>""")
+</div></div></section>""", has_quote=False)
 
 def render_content(p, crumbs=None, side_current="", show_grid_title="Explore loan options"):
     body, grid = render_sections(p.get("sections", []))
@@ -673,7 +677,7 @@ def blog_index(p, posts, active_url="/blog/", heading="The Southern Home Loans B
     hero = f"""<section class="hero page-hero noimg on-dark" style="--hero-img:url('{HERO}')"><div class="wrap">
   <div><span class="eyebrow">Blog</span><h1>{esc(heading)}</h1><p class="lead">Home buying tips, loan program guides and Central Florida market updates from the Southern Home Loans team.</p></div></div></section>"""
     main = hero + f'<section class="s"><div class="wrap"><div class="chips">{chips}</div>{post_cards(posts)}</div></section>' + cta_band()
-    return doc(p, main)
+    return doc(p, main, has_quote=False)
 
 COMPARE_TYPES = [   # (loan type, link, who it fits, what stands out) – Reg Z-safe: no down payment, payment or term figures
     ("FHA loans", "/loans/fha-loans/", "First-time buyers and buyers rebuilding credit", "Flexible credit guidelines and low down payment options, insured by the Federal Housing Administration"),
@@ -698,7 +702,7 @@ def compare_types():
 <h2>Types of mortgages compared</h2>
 <p>The right type of home loan depends on your credit, how much you have saved, where you're buying and how long you plan to stay. Here's how the main mortgage types we offer in Florida compare. Brandon and the Southern Home Loans team will price more than one for you side by side.</p>
 <table><thead><tr><th>Loan type</th><th>Who it fits</th><th>What stands out</th></tr></thead><tbody>{rows}</tbody></table>
-<p>Not sure which one fits? <a href="{APPLY}" target="_blank" rel="noopener">Get a free quote</a> or call <a href="tel:{PHONE_TEL}">{PHONE}</a>, and we'll compare your options for you.</p>
+<p>Not sure which one fits? <a href="#quote" onclick="return goQuote()">Get a free quote</a> or call <a href="tel:{PHONE_TEL}">{PHONE}</a>, and we'll compare your options for you.</p>
 </div></section>"""
 
 def render_loans(p):
@@ -724,7 +728,7 @@ def render_author(p):
   <p>Questions? Call <a href="tel:{PHONE_TEL}">{PHONE}</a>, email <a href="mailto:{EMAIL}">{EMAIL}</a> or <a href="{APPLY}" target="_blank" rel="noopener">start a pre-approval</a>. Equal Housing Lender.</p>
   </div></div></div></section>"""
     posts = f'<section class="s alt"><div class="wrap"><div class="s-head"><h2>Articles by Brandon Crysler</h2></div>{post_cards(POSTS)}</div></section>'
-    return doc(p, hero + bio + posts + cta_band())
+    return doc(p, hero + bio + posts + cta_band(), has_quote=False)
 
 def render_contact(p):
     main = f"""<section class="hero page-hero noimg on-dark" style="--hero-img:url('{HERO}')"><div class="wrap"><div>
@@ -784,7 +788,7 @@ def build():
     nf = {"url": "/404/", "title": "Page not found | Southern Home Loans", "description": "", "canonical": DOMAIN + "/", "robots": "noindex", "h1": "Page not found"}
     os.makedirs(OUT, exist_ok=True)
     open(os.path.join(OUT, "404.html"), "w").write(doc(nf, f"""<section class="s"><div class="wrap center"><span class="eyebrow">404</span><h1>We couldn't find that page</h1>
-<p class="lead">It may have moved. Try one of these instead.</p><div class="btns" style="justify-content:center;margin:24px 0 40px"><a class="btn btn-navy" href="/">Home</a><a class="btn btn-line" href="/loans/">Loan options</a><a class="btn btn-line" href="/blog/">Blog</a></div>{loan_cards(limit=3)}</div></section>"""))
+<p class="lead">It may have moved. Try one of these instead.</p><div class="btns" style="justify-content:center;margin:24px 0 40px"><a class="btn btn-navy" href="/">Home</a><a class="btn btn-line" href="/loans/">Loan options</a><a class="btn btn-line" href="/blog/">Blog</a></div>{loan_cards(limit=3)}</div></section>""", has_quote=False))
     # uploads actually used + sitemaps/robots
     used = set()
     for f in glob.glob(os.path.join(OUT, "**", "*.html"), recursive=True):
