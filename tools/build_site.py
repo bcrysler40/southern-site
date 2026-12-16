@@ -410,6 +410,9 @@ function goQuote(){{var q=document.getElementById('quote');if(q){{q.scrollIntoVi
 </script>
 </body></html>"""
 
+# per-page quote form heading: url -> (title, subtitle)
+QUOTE_TEXT = {"/loans/hard-money-loans/": ("Get a hard money loan quote", "Share the property, the price, your plan and your closing date, and we'll come back with terms for your deal. No obligation.")}
+
 QUOTE_NO_HEADING = {"/marion-county-down-payment-assistance/", "/blog/marion-county-ship-paused-down-payment-help-ocala/"}
 
 def quote_form(title="Get your free quote", sub="Tell us a little about your plans and a loan officer will reach out with options and rates. No obligation.", anchor=True, apply=True, heading=True):
@@ -586,7 +589,7 @@ def render_content(p, crumbs=None, side_current="", show_grid_title="Explore loa
     if p.get("url") in DOWNLOADS:
         guide = f'<div class="block guide-dl"><h3>Free guide: How do construction loans work?</h3><p>From the first draw to your finished home — see how draws, interest-only payments and construction-to-permanent financing work.</p>{download_btn(p["url"], "btn btn-navy")}</div>'
     main = page_hero(p, crumbs=crumbs, apply=ap) + f"""<section class="s"><div class="wrap content-grid">
-  <div class="prose content">{guide}{map_callout() if p.get("url") in MAP_PAGES else ""}{body}{faq}<div style="margin-top:44px">{quote_form(apply=ap, heading=p.get("url") not in QUOTE_NO_HEADING)}</div></div>
+  <div class="prose content">{guide}{map_callout() if p.get("url") in MAP_PAGES else ""}{body}{faq}<div style="margin-top:44px">{quote_form(*QUOTE_TEXT.get(p.get("url"), ()), apply=ap, heading=p.get("url") not in QUOTE_NO_HEADING)}</div></div>
   {sidebar(side_current, apply=ap)}
 </div></section>""" + grid_html + reviews() + band
     return doc(p, main)
@@ -640,6 +643,7 @@ COMPARE_TYPES = [   # (loan type, link, who it fits, what stands out) – Reg Z-
     ("Manufactured home loans", "/loans/manufactured-home-financing/", "Manufactured and mobile home buyers", "Financing for manufactured and mobile homes that meet program guidelines"),
     ("Down payment assistance", "/loans/down-payment-assistance/", "Buyers who need help with upfront costs", "Florida Hometown Heroes, Luminate Path and county programs, paired with FHA, VA, USDA or conventional loans"),
     ("Reverse mortgages", "/loans/reverse-mortgage/", "Homeowners 62 and older for an FHA HECM; 55 and older for our non-FHA reverse mortgage", "Turn home equity into cash with no required monthly mortgage payment; you still pay taxes, insurance and upkeep"),
+    ("Hard money and private money loans", "/loans/hard-money-loans/", "Real estate investors who need to close fast", "Short-term, business-purpose loans based on the property, with no minimum credit score"),
     ("Portfolio and non-QM loans", "/portfolio-products/", "Self-employed borrowers and real estate investors", "Bank-statement, DSCR and other alternative-income programs"),
 ]
 
