@@ -67,10 +67,11 @@ Style: friendly, plain English, short (2 to 5 sentences, or a short list). Link 
 
 // ------------------------------------------------------------------ guard rails on the output
 const NUM_PCT = /\d[\d,.]*\s?(%|percent\b)/i;
+const NO_DOWN = /\b(no|zero|0)[\s-]*(money[\s-]*)?down\b|no down payment|low or no down|little or no down|100% financing/i;
 const MONEY_NEAR = /\$\s?\d[\d,.]*\s*(k|m|million|thousand)?[^.!?\n]{0,40}(per month|a month|\/mo|monthly|payment|down|closing cost|fee)/i;
 function scrub(text) {
   const parts = text.split(/(?<=[.!?])\s+|\n/);
-  const kept = parts.filter((s) => !NUM_PCT.test(s) && !MONEY_NEAR.test(s));
+  const kept = parts.filter((s) => !NUM_PCT.test(s) && !MONEY_NEAR.test(s) && !NO_DOWN.test(s));
   let out = kept.join(" ").replace(/\s{2,}/g, " ").trim();
   if (kept.length !== parts.length)
     out += (out ? "\n\n" : "") + "Rates, payments and down payment amounts depend on your full situation, so I can't quote them here. Brandon can give you real numbers.";
@@ -128,11 +129,11 @@ module.exports = async (req, res) => {
 
   try {
     let text = await callModel(token, messages);
-    if (NUM_PCT.test(text) || MONEY_NEAR.test(text)) {
+    if (NUM_PCT.test(text) || MONEY_NEAR.test(text) || NO_DOWN.test(text)) {
       text = await callModel(token, [...messages, { role: "assistant", content: text },
         { role: "user", content: "(System check: your last reply included a rate, percent, payment or down payment figure, which you must not give. Rewrite it without any such figures.)" }]);
     }
-    const offerCall = /\[\[OFFER_CALL\]\]/.test(text);
+    const offerCall = /\[\[OFFER_CALL\]\]/.test(text) || /Brandon[^.?!]{0,40}\bcall you\b|\bcall you\b[^.?!]{0,40}Brandon/i.test(text);
     text = scrub(text.replace(/\[\[OFFER_CALL\]\]/g, "").trim());
     return res.status(200).json({ reply: text, offerCall });
   } catch (e) {
