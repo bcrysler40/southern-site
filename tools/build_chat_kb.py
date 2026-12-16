@@ -14,6 +14,12 @@ SKIP = re.compile(r"^/(404|author|category|blog/?$|privacy-policy|cip-disclosure
 MAX = 1400
 
 def text_of(fragment):
+    # drop page furniture: rate banner, quote form, sidebar, reviews and call-to-action bands
+    fragment = re.sub(r'<div class="block map-cta">.*?</div>', " ", fragment, flags=re.S)
+    fragment = re.sub(r'<div class="quote-card".*?</aside>', " ", fragment, flags=re.S)
+    fragment = re.sub(r'<aside.*?</aside>', " ", fragment, flags=re.S)
+    fragment = re.sub(r'<section class="s (alt|tight)".*?</section>', " ", fragment, flags=re.S)
+    fragment = re.sub(r'<p class="rate-note".*?</p>', " ", fragment, flags=re.S)
     s = re.sub(r"<(script|style|noscript)[^>]*>.*?</\1>", " ", fragment, flags=re.S | re.I)
     s = re.sub(r'<div class="crumbs">.*?</div>', " ", s, flags=re.S)
     s = re.sub(r"<form.*?</form>", " ", s, flags=re.S | re.I)
