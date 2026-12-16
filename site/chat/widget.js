@@ -74,6 +74,7 @@
   var busy = false;
   function send(text) {
     text = (text || "").trim(); if (!text || busy) return;
+    text = text.replace(/\b\d{3}[- ]?\d{2}[- ]?\d{4}\b/g, "[number removed]").replace(/\b(?:\d[ -]?){13,19}\b/g, "[number removed]");
     busy = true; state.msgs.push({ role: "user", content: text }); save(); bubble("user", text);
     var wait = bubble("assistant", ""); wait.innerHTML = '<span class="shlc-dots"><span></span><span></span><span></span></span>';
     fetch("/api/chat/", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messages: state.msgs.slice(-12), page: location.pathname }) })
