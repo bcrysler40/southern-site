@@ -133,7 +133,7 @@ module.exports = async (req, res) => {
       text = await callModel(token, [...messages, { role: "assistant", content: text },
         { role: "user", content: "(System check: your last reply included a rate, percent, payment or down payment figure, which you must not give. Rewrite it without any such figures.)" }]);
     }
-    const offerCall = /\[\[OFFER_CALL\]\]/.test(text) || /Brandon[^.?!]{0,40}\bcall you\b|\bcall you\b[^.?!]{0,40}Brandon/i.test(text);
+    const offerCall = /\[\[OFFER_CALL\]\]/.test(text) || (/\bBrandon\b/.test(text) && /\b(him|Brandon)\b[^.?!]{0,30}\bcall you\b[^.!]*\?/i.test(text));
     text = scrub(text.replace(/\[\[OFFER_CALL\]\]/g, "").trim());
     return res.status(200).json({ reply: text, offerCall });
   } catch (e) {
