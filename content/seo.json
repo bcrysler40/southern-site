@@ -2,11 +2,11 @@
  "_note": "Search titles, descriptions and FAQs layered on top of pages.json by tools/build_site.py. Keep titles under ~60 characters and descriptions under ~155. Avoid Reg Z trigger terms (down payment amounts/percentages, payment amounts, number of payments, finance charges) unless the full disclosure is next to them.",
  "pages": {
   "/": {
-   "title": "Southern Home Loans, a Division of Luminate Bank | Ocala FL",
-   "description": "Southern Home Loans, a division of Luminate Bank, is an Ocala mortgage lender serving all of Florida. FHA, VA, USDA, conventional, construction & DPA loans."
+   "title": "Ocala Mortgage Lender & Home Loans | Southern Home Loans",
+   "description": "Ocala mortgage lender for FHA, VA, USDA, conventional, construction, and down payment help across Florida. Southern Home Loans, a division of Luminate Bank."
   },
   "/loans/": {
-   "title": "Types of Home Loans in Florida: FHA, VA, USDA & More | Southern Home Loans",
+   "title": "Florida Home Loans: FHA, VA, USDA and More",
    "description": "Compare the types of mortgages available in Florida: FHA, VA, USDA, conventional, jumbo, construction, land, 203(k), reverse and manufactured home loans."
   },
   "/loans/builder-advantage-program/": {
@@ -14,7 +14,7 @@
    "description": "Builders nationwide: offer every qualified buyer a below-market 30-year fixed rate with a forward commitment. Compare it with buydowns and price cuts."
   },
   "/loans/ship/": {
-   "title": "Marion County SHIP Down Payment Help (Paused) | Southern Home Loans",
+   "title": "Marion County SHIP Down Payment Help (Paused)",
    "description": "Marion County SHIP purchase assistance is paused for now. See down payment help you can use today and how SHIP works when it reopens."
   },
   "/loans/lot-and-land-loans/": {
@@ -22,7 +22,7 @@
    "description": "Finance a building lot or acreage in Florida, then roll it into a construction loan when you're ready to build. Local guidance from our Ocala team."
   },
   "/loans/construction-loans/": {
-   "title": "Construction Loans in Florida | One-Time Close | Southern Home Loans",
+   "title": "Construction Loans in Florida | One-Time Close",
    "description": "Build your home with an FHA, VA, USDA or conventional construction-to-permanent loan. Options for primary, second and investment homes across Florida."
   },
   "/loans/30-year-fixed-mortgage/": {
@@ -38,11 +38,11 @@
    "description": "Pay your home off faster and save on interest with a 15-year fixed-rate mortgage. Compare it with a 30-year loan and get a free quote from our Ocala team."
   },
   "/loans/adjustable-rate-mortgage/": {
-   "title": "Adjustable-Rate Mortgage (ARM) in Florida | Southern Home Loans",
+   "title": "Adjustable-Rate Mortgage (ARM) in Florida",
    "description": "See how an adjustable-rate mortgage works, how the fixed period and rate caps protect you, and whether an ARM fits your plans. Free quote from our team."
   },
   "/loans/fha-loans/": {
-   "title": "FHA Loans in Florida | Low Down Payment | Southern Home Loans",
+   "title": "FHA Loans in Florida | Low Down Payment",
    "description": "FHA home loans with a low down payment and flexible credit guidelines for Florida buyers, including first-time buyers. Get pre-approved in minutes."
   },
   "/loans/va-loans/": {
@@ -74,7 +74,7 @@
    "description": "Florida portfolio loans from Luminate Bank: bank statement loans for the self-employed, DSCR investor loans, physician, second home, investment and land loans."
   },
   "/builders/": {
-   "title": "New Construction Homes with Builder Rate | Southern Home Loans",
+   "title": "New Construction Homes with a Builder Rate",
    "description": "Buy a new home from our partner builders in Marion and Citrus counties with the Builder Advantage forward-commitment rate. See homes and full terms."
   },
   "/mortgage-process/": {
@@ -110,7 +110,8 @@
    "description": "Licensing information for Southern Home Loans, a division of Luminate Bank, NMLS# 1281698. Licensed in all 50 states."
   },
   "/congress-just-passed-a-game-changing-housing-bill/": {
-   "description": "What the new federal housing bill means for Marion County home buyers, Realtors and builders, and how it could affect your next purchase."
+   "description": "What the new federal housing bill means for Marion County home buyers, Realtors and builders, and how it could affect your next purchase.",
+   "title": "What the New Housing Bill Means for Buyers"
   },
   "/service-areas/gainesville/": {
    "title": "Gainesville, FL Mortgage Lender | Southern Home Loans",
@@ -133,19 +134,19 @@
    "description": "Financing for hobby farms, horse properties and homes on acreage across Florida. Conventional, FHA, VA, USDA, land and construction loans."
   },
   "/home-loans-for-firefighters/": {
-   "title": "Florida Home Loans for Firefighters (2026 Guide) | Southern Home Loans",
+   "title": "Florida Home Loans for Firefighters",
    "description": "Florida firefighter mortgage guide: Hometown Heroes assistance up to $35,000, HUD Good Neighbor Next Door, FHA, VA and USDA loans, and how overtime counts.",
    "modified": "2026-12-07",
    "keywords": "home loans for firefighters, firefighter mortgage, Florida Hometown Heroes"
   },
   "/home-loans-for-law-enforcement/": {
-   "title": "Florida Home Loans for Police Officers (2026 Guide) | Southern Home Loans",
+   "title": "Florida Home Loans for Police Officers",
    "description": "Florida police mortgage guide: Hometown Heroes assistance up to $35,000, HUD Good Neighbor Next Door, FHA, VA and USDA loans, and how overtime counts.",
    "modified": "2026-12-07",
    "keywords": "home loans for law enforcement, police mortgage, Florida Hometown Heroes"
   },
   "/home-loans-for-first-responders/": {
-   "title": "Florida Home Loans for First Responders (2026) | Southern Home Loans",
+   "title": "Florida Home Loans for First Responders",
    "description": "Home loans for Florida first responders: Hometown Heroes down payment and closing cost help, Good Neighbor Next Door, and FHA, VA and USDA loans.",
    "modified": "2026-12-07",
    "keywords": "home loans for first responders, first responder mortgage, Florida Hometown Heroes"
@@ -199,12 +200,12 @@
    "keywords": "professional mortgage vs conventional, attorney mortgage, pilot mortgage, no pmi loan for professionals"
   },
   "/builder-incentives-that-sell-homes/": {
-   "title": "Builder Incentives in 2027: Which Ones Actually Sell New Homes?",
+   "title": "Builder Incentives That Sell New Homes",
    "description": "Compare builder incentives: price cuts, closing cost credits, upgrades, 2-1 buydowns and forward commitments, with real payment math and NAHB data.",
    "keywords": "builder incentives, new construction incentives, builder incentives 2027, forward commitment, 2-1 buydown vs forward commitment, builder rate buydown, price cut vs rate buydown"
   },
   "/luminate-bank-florida/": {
-   "title": "Luminate Bank in Florida | Ocala Office | Southern Home Loans",
+   "title": "Luminate Bank in Florida | Ocala Office",
    "description": "Southern Home Loans is Luminate Bank's mortgage office in Ocala, Florida (NMLS# 1281698, Member FDIC). Home loans across Florida and nationwide."
   },
   "/first-time-home-buyer-florida/": {
@@ -212,13 +213,145 @@
    "description": "First-time home buyer in Florida? See who qualifies, which 2027 programs and loans can help, and how the new $150,000 homestead exemption works."
   },
   "/owning-a-home-in-sunshine-state-your-guide-to-florida-property-tax-exemptions/": {
-   "modified": "2026-12-15"
+   "modified": "2026-12-15",
+   "title": "Florida Property Tax Exemptions for Homeowners"
   },
   "/6-top-tips-for-getting-your-first-home-loan/": {
-   "modified": "2026-12-15"
+   "modified": "2026-12-15",
+   "title": "6 Tips for Getting Your First Home Loan",
+   "description": "A home is one of the most expensive purchases you will make. Tips on research, credit, pre-approval, and what to expect on your first mortgage."
+  },
+  "/3-2-1-and-2-1-buydown-home-loans-how-they-work-and-benefit-buyers-and-sellers/": {
+   "title": "3-2-1 and 2-1 Buydown Mortgages: How They Work"
+  },
+  "/6-things-you-should-know-about-fha-loans-in-florida/": {
+   "title": "6 Things to Know About FHA Loans in Florida"
+  },
+  "/8-effective-tips-for-paying-off-a-mortgage/": {
+   "title": "8 Tips for Paying Off a Mortgage Faster"
+  },
+  "/are-trade-deals-good-for-mortgage-rates/": {
+   "title": "Are Trade Deals Good for Mortgage Rates?"
+  },
+  "/barndominiums-in-2024/": {
+   "title": "Barndominium Financing in Florida",
+   "description": "How barndominium financing works in Florida, which loan types can fit a barndo on your own land, and what to ask an Ocala lender before you build."
+  },
+  "/boom-times-bigger-taxes-dont-let-home-sale-profits-sink-you/": {
+   "title": "Home Sale Taxes: Don't Let Profits Surprise You"
+  },
+  "/downsizing-success-how-retirees-are-winning-in-todays-market-even-with-a-fixed-income/": {
+   "title": "Downsizing in Retirement: How to Buy Before You Sell"
+  },
+  "/fha-and-conventional-construction-to-permanent-loans-understanding-your-options/": {
+   "title": "FHA and Conventional Construction-to-Permanent Loans"
+  },
+  "/fix-and-flip-loans-a-powerful-tool-for-real-estate-investors/": {
+   "title": "Fix and Flip Loans for Real Estate Investors"
+  },
+  "/forward-commitments-why-builders-win/": {
+   "title": "What Is a Forward Commitment for Builders?"
+  },
+  "/homeowner-escrow-a-comprehensive-guide-for-savvy-homeowners/": {
+   "title": "Homeowner Escrow: Taxes, Insurance and Payments"
+  },
+  "/how-a-reverse-mortgage-can-enhance-retirees-lifestyles/": {
+   "title": "How a Reverse Mortgage Can Help in Retirement"
+  },
+  "/how-the-next-federal-reserve-meeting-could-affect-your-mortgage-rates/": {
+   "title": "How the Next Fed Meeting Can Affect Mortgage Rates"
+  },
+  "/how-to-choose-a-mortgage-lender-everything-you-need-to-know/": {
+   "title": "How to Choose a Mortgage Lender"
+  },
+  "/how-to-make-your-move-to-ocala-a-success/": {
+   "title": "How to Make Your Move to Ocala a Success"
+  },
+  "/how-to-simplify-the-administrative-burden-of-buying-a-home/": {
+   "title": "How to Simplify the Paperwork of Buying a Home"
+  },
+  "/how-to-unlock-your-dream-house-with-a-home-construction-loan/": {
+   "title": "How a Home Construction Loan Works"
+  },
+  "/is-a-newly-built-home-the-right-choice-for-you-weighing-the-pros-and-cons/": {
+   "title": "Is a Newly Built Home the Right Choice?"
+  },
+  "/is-now-the-right-time-to-buy-or-refinance/": {
+   "title": "Is Now the Right Time to Buy or Refinance?"
+  },
+  "/loans/refinance/": {
+   "title": "Florida Mortgage Refinance: Rate, Cash-Out, FHA, VA",
+   "description": "Refinance a Florida home with a rate-and-term, cash-out, FHA streamline, or VA IRRRL loan. See how each option works and start an application."
+  },
+  "/mortgages-for-military-members-a-look-at-va-loan-requirements/": {
+   "title": "VA Loan Requirements for Military Members"
+  },
+  "/rebuilding-hope-how-the-fha-203h-mortgage-aids-disaster-victims-in-purchasing-a-new-home/": {
+   "title": "FHA 203(h) Loans After a Disaster"
+  },
+  "/rent-vs-own-why-buying-a-home-now-could-be-your-gen-z-millennial-power-move/": {
+   "title": "Rent vs. Own: A Guide for First-Time Buyers"
+  },
+  "/strategies-to-buy-your-dream-home-prior-to-selling-your-current-home-4-strategies-to-make-it-happen/": {
+   "title": "4 Ways to Buy a Home Before You Sell"
+  },
+  "/strengthen-your-offer-with-a-tbd-full-underwrite-approval/": {
+   "title": "Strengthen Your Offer with a TBD Underwrite"
+  },
+  "/top-mortgage-mistakes-to-avoid-as-a-homebuyer/": {
+   "title": "Mortgage Mistakes Homebuyers Should Avoid"
+  },
+  "/understanding-buyers-agent-agreements-a-comprehensive-guide/": {
+   "title": "Buyer's Agent Agreements, Explained"
+  },
+  "/understanding-fha-streamline-refinance-an-easy-path-to-lower-mortgage-payments/": {
+   "title": "FHA Streamline Refinance: How It Works"
+  },
+  "/understanding-va-streamline-refinance-simplifying-home-loans-for-military-and-veterans/": {
+   "title": "VA IRRRL Streamline Refinance, Explained"
+  },
+  "/unlocking-the-power-of-your-home-equity-how-to-upgrade-without-breaking-the-bank-with-the-southern-home-team-at-luminate-home-loans/": {
+   "title": "Using Home Equity to Upgrade Your House"
+  },
+  "/unveiling-the-mystery-what-are-closing-costs-and-can-you-get-the-seller-to-pay-them/": {
+   "title": "What Are Closing Costs? Can the Seller Pay?"
+  },
+  "/what-are-the-benefits-of-refinancing-making-your-home-work-for-you/": {
+   "title": "Benefits of Refinancing Your Home Loan"
+  },
+  "/what-are-the-different-types-of-mortgages/": {
+   "title": "What Are the Different Types of Mortgages?"
+  },
+  "/what-are-the-requirements-for-a-va-loan/": {
+   "title": "What Are the Requirements for a VA Loan?"
+  },
+  "/what-to-know-before-applying-for-a-home-renovation-loan/": {
+   "title": "What to Know Before a Home Renovation Loan"
+  },
+  "/which-is-the-better-option-for-you-home-equity-loan-or-reverse-mortgage/": {
+   "title": "Home Equity Loan or Reverse Mortgage?"
+  },
+  "/why-did-mortgage-rates-go-up-after-the-fed-cut-rates/": {
+   "title": "Why Mortgage Rates Rose After a Fed Cut",
+   "description": "Mortgage rates rose after the Fed cut interest rates. See how inflation, bond markets, and investor expectations often move rates more than the cut."
+  },
+  "/why-the-luminate-power-buyer-program-is-a-game-changer-for-homebuyers/": {
+   "title": "Luminate Power Buyer Program for Homebuyers"
+  },
+  "/why-were-in-a-buyers-market/": {
+   "title": "What a Buyer's Market Means for Homebuyers"
+  },
+  "/category/construction-loans/": {
+   "description": "Construction loan articles from Southern Home Loans in Ocala: one-time close, construction-to-permanent financing, and what to know before you build in Florida."
+  },
+  "/category/educational-blogs/": {
+   "description": "Mortgage education from Southern Home Loans in Ocala, covering loan types, credit, closing costs, refinancing, and first-time buyer basics in Florida."
+  },
+  "/service-areas/ocala/": {
+   "description": "Ocala mortgage lender on East Silver Springs Boulevard. FHA, VA, USDA, conventional, construction, refinance, and Florida down payment assistance."
   },
   "/loans/hard-money-loans/": {
-   "title": "Florida Hard Money & Private Money Loans | Southern Home Loans",
+   "title": "Florida Hard Money & Private Money Loans",
    "description": "Hard money and private money loans for real estate investors in Florida and nationwide. All property types, no minimum credit score, close in 2 to 3 weeks."
   }
  },
@@ -957,6 +1090,58 @@
    [
     "How do I apply for first-time home buyer programs in Florida?",
     "You apply through a participating lender, not directly with the state. The lender checks your credit, income and program eligibility, helps you find the required homebuyer education course, and reserves your assistance once you have a signed contract. There is no cost to apply for Hometown Heroes assistance."
+   ]
+  ],
+  "/loans/refinance/": [
+   [
+    "What kinds of refinance loans does Southern Home Loans offer?",
+    "Rate-and-term refinances, cash-out refinances, FHA Streamline refinances for homeowners who already have an FHA loan, and VA IRRRLs (VA streamline refinances) for homeowners who already have a VA loan. Every refinance is subject to credit approval, equity, and program guidelines. This is not a commitment to lend."
+   ],
+   [
+    "What is a rate-and-term refinance?",
+    "A rate-and-term refinance replaces your current mortgage with a new one so you can change the interest rate, the length of the loan, or both. It does not take extra cash out. Whether it helps depends on your current rate, how long you plan to stay, and closing costs."
+   ],
+   [
+    "What is a cash-out refinance?",
+    "A cash-out refinance replaces your mortgage with a new, larger loan and gives you the difference in cash if you qualify and have enough equity. Homeowners use it for projects such as repairs. It is not the same as a home equity loan, and both should be compared before you choose."
+   ],
+   [
+    "Who can use an FHA Streamline refinance?",
+    "The FHA Streamline Refinance is a HUD program for homeowners who already have an FHA-insured loan. It is designed with less paperwork than a full refinance, and in many cases an appraisal is not required. Lender requirements vary, and a lender may still review your payment history."
+   ],
+   [
+    "What is a VA IRRRL?",
+    "A VA IRRRL, also called a VA Streamline Refinance, is for homeowners who already have a VA-guaranteed loan. It is meant to lower the rate or move from an adjustable rate to a fixed rate, usually with less paperwork than a full refinance and often without an appraisal."
+   ],
+   [
+    "Will refinancing lower my payment?",
+    "Not always. A new rate or a different term can change the payment, but closing costs and a longer term can offset a lower rate. We compare your current loan with a new one before you decide. Loan approval, rates, and terms depend on credit, income, the property, and underwriting."
+   ]
+  ],
+  "/": [
+   [
+    "How do I get pre-approved for a mortgage in Ocala?",
+    "Start online at southernhl.co or call 352-622-1521. We'll review your information and explain your options. This is not a commitment to lend."
+   ],
+   [
+    "Which program is right for a first-time buyer?",
+    "It depends on your situation. Many first-time buyers start with an FHA, VA, or USDA loan if they qualify, and compare Florida Hometown Heroes or Luminate Path for down payment help."
+   ],
+   [
+    "Can I refinance my current mortgage?",
+    "You may be able to refinance with a rate-and-term, cash-out, FHA streamline, or VA IRRRL loan, depending on the loan you have now. Whether it helps depends on your rate, how long you plan to stay, and closing costs."
+   ],
+   [
+    "Who can get a reverse mortgage?",
+    "An FHA reverse mortgage (HECM) is for homeowners 62 and older. Our non-FHA reverse mortgage starts at 55. Eligibility depends on the program, credit, and the home."
+   ],
+   [
+    "Do you finance land and construction?",
+    "Yes. We offer construction-to-permanent loans and lot and land loans. The Builder Advantage Program is available on select new homes."
+   ],
+   [
+    "Do you lend outside of Ocala?",
+    "Yes. Southern Home Loans is based in Ocala and lends in all 50 states."
    ]
   ],
   "/loans/hard-money-loans/": [
