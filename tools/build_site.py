@@ -435,7 +435,7 @@ function goQuote(){{var q=document.getElementById('quote');if(q){{q.scrollIntoVi
 </body></html>"""
 
 # per-page quote form heading: url -> (title, subtitle)
-QUOTE_TEXT = {"/loans/hard-money-loans/": ("Get a hard money loan quote", "Share the property, the price, your plan and your closing date, and we'll come back with terms for your deal. No obligation.")}
+QUOTE_TEXT = {"/loans/hard-money-loans/": ("Get a private money loan quote", "Share the property, the price, your plan and your closing date, and we'll come back with terms for your deal. No obligation.")}
 
 QUOTE_NO_HEADING = {"/marion-county-down-payment-assistance/", "/blog/marion-county-ship-paused-down-payment-help-ocala/"}
 
@@ -497,7 +497,7 @@ def page_hero(p, eyebrow=None, lead=None, image=None, buttons=True, crumbs=None,
     eyebrow = eyebrow if eyebrow is not None else titlecase(h.get("eyebrow", ""))
     lead = lead if lead is not None else h.get("lead", "")
     image = image if image is not None else h.get("image", "")
-    img_html = f'<div class="hero-img"><img src="{image}" alt="{esc(strip(p.get('h1','')))}" fetchpriority="high"></div>' if image else ""
+    img_html = f'<div class="hero-img"><img src="{image}" alt="{esc(p.get('image_alt') or strip(p.get('h1','')))}" fetchpriority="high"></div>' if image else ""
     apply_btn = f'<a class="btn btn-teal" href="{APPLY}" target="_blank" rel="noopener">Apply Now</a>' if apply else ''
     btns = f"""<div class="btns" style="margin-top:26px">{apply_btn}
 <a class="btn btn-ghost" href="#quote" onclick="return goQuote()">Get a Free Quote</a>{download_btn(p.get("url"), "btn btn-ghost")}</div>""" if buttons else ""
