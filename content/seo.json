@@ -353,6 +353,18 @@
   "/loans/hard-money-loans/": {
    "title": "Florida Hard Money & Private Money Loans",
    "description": "Hard money and private money loans for real estate investors in Florida and nationwide. All property types, no minimum credit score, close in 2 to 3 weeks."
+  },
+  "/loans/hard-money-loans/miami/": {
+   "title": "Hard Money Lenders Miami, FL",
+   "description": "Hard money and private money loans for Miami and South Florida investors. Condos, multifamily and commercial considered. No minimum credit score."
+  },
+  "/loans/hard-money-loans/orlando/": {
+   "title": "Hard Money Lenders Orlando, FL",
+   "description": "Hard money and private money loans for Orlando and Central Florida investors: flips, vacation rentals and bridge loans. No minimum credit score."
+  },
+  "/loans/hard-money-loans/tampa/": {
+   "title": "Hard Money Lenders Tampa, FL",
+   "description": "Hard money and private money loans for Tampa Bay investors: fix and flips, storm-damaged homes, rentals and bridge loans. No minimum credit score."
   }
  },
  "faqs": {
@@ -1184,6 +1196,72 @@
    [
     "Can I refinance out of the hard money loan?",
     "Yes. Many investors refinance into a DSCR or portfolio loan once the property is renovated or rented. We offer both, so we can plan your exit before you close."
+   ]
+  ],
+  "/loans/hard-money-loans/miami/": [
+   [
+    "Do you make hard money loans in Miami-Dade, Broward and Palm Beach counties?",
+    "Yes. We finance investment properties throughout Miami-Dade, Broward and Palm Beach counties, as well as the rest of Florida and nationwide."
+   ],
+   [
+    "Can I get a hard money loan on a Miami condo?",
+    "Yes, condos are considered, including units in buildings that a conventional lender may not finance. We review the building, the unit and your plan case by case."
+   ],
+   [
+    "What are your hard money rates in Miami?",
+    "Rates range from 10% to 15%, depending on the property, the loan amount, your equity and your experience. Request a quote for your deal."
+   ],
+   [
+    "How much do I need to put down?",
+    "At least 20% of the purchase price or value. We lend up to 80% loan-to-value on investment properties."
+   ],
+   [
+    "How fast can you close a Miami deal?",
+    "Most loans close in 2 to 3 weeks, depending on the appraisal and title. Tell us your closing date when you ask for a quote."
+   ]
+  ],
+  "/loans/hard-money-loans/orlando/": [
+   [
+    "Do you make hard money loans in Orange, Seminole, Osceola and Lake counties?",
+    "Yes. We finance investment properties throughout the Orlando area and the rest of Florida, as well as nationwide."
+   ],
+   [
+    "Can I use a hard money loan to buy an Orlando vacation rental?",
+    "Yes. Investors often buy and furnish a short-term rental with a hard money loan, then refinance into a long-term rental loan once the property has a booking history."
+   ],
+   [
+    "What are your hard money rates in Orlando?",
+    "Rates range from 10% to 15%, depending on the property, the loan amount, your equity and your experience. Request a quote for your deal."
+   ],
+   [
+    "How much do I need to put down?",
+    "At least 20% of the purchase price or value. We lend up to 80% loan-to-value on investment properties."
+   ],
+   [
+    "How fast can you close?",
+    "Most loans close in 2 to 3 weeks, depending on the appraisal and title."
+   ]
+  ],
+  "/loans/hard-money-loans/tampa/": [
+   [
+    "Do you make hard money loans in Hillsborough, Pinellas and Pasco counties?",
+    "Yes. We finance investment properties throughout Tampa Bay and the rest of Florida, as well as nationwide."
+   ],
+   [
+    "Can I get a hard money loan on a home with storm or flood damage?",
+    "Often, yes. We consider properties that need major repairs case by case. We'll look at the property, the repair plan and budget, and your exit plan."
+   ],
+   [
+    "What are your hard money rates in Tampa?",
+    "Rates range from 10% to 15%, depending on the property, the loan amount, your equity and your experience. Request a quote for your deal."
+   ],
+   [
+    "How much do I need to put down?",
+    "At least 20% of the purchase price or value. We lend up to 80% loan-to-value on investment properties."
+   ],
+   [
+    "How fast can you close?",
+    "Most loans close in 2 to 3 weeks, depending on the appraisal and title."
    ]
   ]
  }

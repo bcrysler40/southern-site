@@ -18,7 +18,7 @@ SECTIONS = [
                        "/loans/15-year-fixed-mortgage/", "/loans/adjustable-rate-mortgage/", "/loans/jumbo-loans/",
                        "/loans/construction-loans/", "/loans/lot-and-land-loans/", "/loans/203k-loans/",
                        "/loans/manufactured-home-financing/", "/loans/hobby-farm-loans/", "/loans/reverse-mortgage/",
-                       "/loans/refinance/", "/portfolio-products/", "/dscr-loan-florida/", "/loans/hard-money-loans/",
+                       "/loans/refinance/", "/portfolio-products/", "/dscr-loan-florida/", "/loans/hard-money-loans/", "/loans/hard-money-loans/miami/", "/loans/hard-money-loans/orlando/", "/loans/hard-money-loans/tampa/",
                        "/loans/attorney-mortgage-loans/", "/loans/pilot-mortgage-loans/", "/loans/builder-advantage-program/"]),
     ("Down payment help", ["/loans/down-payment-assistance/", "/loans/ship/", "/marion-county-down-payment-assistance/",
                            "/first-time-home-buyer-florida/"]),
