@@ -44,8 +44,9 @@ BUILDER_NOTE = (f"*Builder Advantage: {BUILDER_RATE} interest rate, {BUILDER_APR
     '<a href="/loans/builder-advantage-program/">See program terms and a payment example</a>.')
 META_PIXEL, GOOGLE_ADS = "1267196966680196", "AW-957845406"
 GA4 = "G-57QE4PHWQ2"   # GA4 property 322236734 "Southern Home Loans - GA4" (the stream that collected the site's traffic through Oct 2026)
+YOUTUBE = "https://www.youtube.com/@SouthernHL"   # channel "Southern Home Loans, a Division of Luminate Bank"
 SOCIAL = [("Facebook", "https://www.facebook.com/TeamSHL"), ("Instagram", "https://www.instagram.com/southernhl/"),
-          ("LinkedIn", "https://www.linkedin.com/in/bcrysler/")]
+          ("LinkedIn", "https://www.linkedin.com/in/bcrysler/"), ("YouTube", YOUTUBE)]
 LOGO = "/wp-content/uploads/2025/07/LOGO-SHL.png"
 BRANDON = "/wp-content/uploads/2023/05/Brandon.jpg"
 HERO = "/wp-content/uploads/2022/05/Homepage-Hero.jpg"
@@ -155,6 +156,81 @@ def normalize_blogposting(n, p):
     if not n.get("image") and p.get("image"): n["image"] = DOMAIN + p["image"]
     n["wordCount"] = len(html.unescape(re.sub(r"<[^>]+>", " ", p.get("body", ""))).split())
 
+# ---------------------------------------------------------------- program / area schema (AI citations)
+# Loan and service-area pages that came over from WordPress without their own WebPage, BreadcrumbList and
+# Service nodes get them here, so search engines and AI assistants can tell what each page offers, who offers it
+# and where. These nodes carry no rates, payments or down payment figures (Reg Z).
+PROGRAM_NAMES = {"/loans/15-year-fixed-mortgage/": "15-Year Fixed-Rate Mortgage", "/loans/30-year-fixed-mortgage/": "30-Year Fixed-Rate Mortgage",
+                 "/loans/203k-loans/": "FHA 203(k) Renovation Loan", "/loans/adjustable-rate-mortgage/": "Adjustable-Rate Mortgage (ARM)",
+                 "/loans/construction-loans/": "Construction-to-Permanent Loan", "/loans/fha-loans/": "FHA Loan", "/loans/va-loans/": "VA Loan",
+                 "/loans/usda-loans/": "USDA Rural Development Loan", "/loans/jumbo-loans/": "Jumbo Loan", "/loans/lot-and-land-loans/": "Lot and Land Loan",
+                 "/loans/manufactured-home-financing/": "Manufactured Home Financing", "/loans/reverse-mortgage/": "Reverse Mortgage",
+                 "/loans/refinance/": "Mortgage Refinance", "/portfolio-products/": "Portfolio Loans",
+                 "/loans/ship/": "Marion County SHIP Purchase Assistance", "/loans/builder-advantage-program/": "Builder Advantage Forward Commitment Program"}
+NOT_A_LOAN = {"/loans/ship/", "/loans/down-payment-assistance/", "/loans/builder-advantage-program/"}   # programs, not mortgage products
+AREA_SERVED = {"/service-areas/crystal-river/": ("City", "Crystal River, Florida"), "/service-areas/gainesville/": ("City", "Gainesville, Florida"),
+               "/service-areas/hernando/": ("City", "Hernando, Florida"), "/service-areas/inverness/": ("City", "Inverness, Florida"),
+               "/service-areas/levy-county/": ("AdministrativeArea", "Levy County, Florida"), "/service-areas/ocala/": ("City", "Ocala, Florida"),
+               "/service-areas/mortgages-and-fha-loans-in-florida/": ("State", "Florida"), "/service-areas/spring-hill/": ("City", "Spring Hill, Florida"),
+               "/service-areas/orlando/": ("City", "Orlando, Florida"), "/service-areas/jacksonville/": ("City", "Jacksonville, Florida"),
+               "/service-areas/st-augustine/": ("City", "St. Augustine, Florida")}
+FL_US = [{"@type": "State", "name": "Florida"}, {"@type": "Country", "name": "United States"}]
+
+def _types_in(lds):
+    ts = set()
+    for j in lds:
+        try: d = json.loads(j)
+        except ValueError: continue
+        for n in d.get("@graph", [d]):
+            t = n.get("@type")
+            ts |= set(t if isinstance(t, list) else [t])
+    return ts
+
+def program_nodes(p, lds):
+    kind, path = p.get("kind"), p["url"]
+    if kind not in ("loan", "area"):
+        return []
+    url = DOMAIN + path
+    have = _types_in(lds)
+    desc = p.get("description", "")
+    if re.search(r"\d\s?%|\$\s?\d", desc):        # never copy a rate, payment or down payment figure into schema
+        desc = (p.get("hero") or {}).get("lead", "")
+    nodes = []
+    if kind == "loan":
+        name = PROGRAM_NAMES.get(path) or (p.get("hero") or {}).get("eyebrow") or p.get("h1", "")
+        crumbs = [("Home", DOMAIN + "/"), ("Loan options", DOMAIN + "/loans/"), (name, url)]
+        if not have & {"Service", "LoanOrCredit", "MortgageLoan"}:
+            area = [{"@type": "AdministrativeArea", "name": "Marion County, Florida"}] if path == "/loans/ship/" else FL_US
+            svc = {"@type": "Service" if path in NOT_A_LOAN else "MortgageLoan", "@id": url + "#service", "name": name,
+                   "description": desc, "url": url, "provider": {"@id": ORG_ID}, "areaServed": area,
+                   "category": "Home loans", "availableChannel": {"@type": "ServiceChannel", "serviceUrl": APPLY,
+                   "servicePhone": {"@type": "ContactPoint", "telephone": "+1-" + PHONE, "contactType": "sales"}}}
+            if svc["@type"] == "MortgageLoan": svc["loanType"] = name
+            else: svc["serviceType"] = name
+            nodes.append(svc)
+    else:
+        t, place = AREA_SERVED.get(path, ("State", "Florida"))
+        crumbs = [("Home", DOMAIN + "/"), (place.replace(", Florida", ", FL") + " home loans", url)]
+        if "Service" not in have:
+            nodes.append({"@type": "Service", "@id": url + "#service", "name": "Mortgage loans in " + place,
+                          "serviceType": "Mortgage lending", "description": desc, "url": url, "provider": {"@id": ORG_ID},
+                          "areaServed": {"@type": t, "name": place}})
+    if "WebSite" not in have:
+        nodes.append({"@type": "WebSite", "@id": DOMAIN + "/#website", "url": DOMAIN + "/", "name": "Southern Home Loans",
+                      "publisher": {"@id": ORG_ID}, "inLanguage": "en-US"})
+    if not have & {"WebPage", "Article"}:
+        wp = {"@type": "WebPage", "@id": url + "#webpage", "url": url, "name": p.get("title", ""), "description": desc,
+              "isPartOf": {"@id": DOMAIN + "/#website"}, "publisher": {"@id": ORG_ID}, "inLanguage": "en-US"}
+        if any(n["@type"] in ("Service", "MortgageLoan") for n in nodes): wp["about"] = {"@id": url + "#service"}
+        if "BreadcrumbList" not in have: wp["breadcrumb"] = {"@id": url + "#breadcrumb"}
+        if p.get("image"): wp["primaryImageOfPage"] = {"@type": "ImageObject", "url": DOMAIN + p["image"]}
+        if p.get("modified"): wp["dateModified"] = p["modified"]
+        nodes.append(wp)
+    if "BreadcrumbList" not in have:
+        nodes.append({"@type": "BreadcrumbList", "@id": url + "#breadcrumb", "itemListElement": [
+            {"@type": "ListItem", "position": i, "name": html.unescape(n), "item": u} for i, (n, u) in enumerate(crumbs, 1)]})
+    return nodes
+
 def apply_seo(p):
     """Layer content/seo.json (titles, descriptions, FAQs) and schema fixes onto a page."""
     o = SEO["pages"].get(p["url"], {})
@@ -218,6 +294,7 @@ def apply_seo(p):
         extra.append(post_crumbs(p))
     if p["url"] in PERSON_PAGES and not has_person:
         extra.append(dict({"@type": "Person", "@id": PERSON_ID}, **person_fields()))
+    extra += program_nodes(p, lds)
     if extra:
         lds.append(json.dumps({"@context": "https://schema.org", "@graph": extra}, ensure_ascii=False, separators=(",", ":")))
     faqs = SEO["faqs"].get(p["url"])
@@ -264,6 +341,7 @@ ICON = {
  "down": '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg>',
  "fb": '<svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.4V11H7v4h3v9h4v-9h3l1-4h-4V8.6c0-.4.2-.6.6-.6z"/></svg>',
  "ig": '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#fff"/></svg>',
+ "yt": '<svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1z"/></svg>',
  "li": '<svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M4 9h4v12H4zM6 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM10 9h4v1.7c.6-1 1.9-2 3.9-2 4 0 4.1 2.7 4.1 6V21h-4v-5.5c0-1.4 0-3.2-2-3.2s-2.2 1.5-2.2 3.1V21h-4z"/></svg>',
 }
 
@@ -319,7 +397,7 @@ def download_btn(url, cls="btn btn-line"):
 ICON_DL = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg>' 
 
 def header(apply=True, quote="#quote"):
-    social = "".join(f'<a href="{u}" target="_blank" rel="noopener" aria-label="{n}">{ICON[{"Facebook":"fb","Instagram":"ig","LinkedIn":"li"}[n]]}</a>' for n, u in SOCIAL)
+    social = "".join(f'<a href="{u}" target="_blank" rel="noopener" aria-label="{n}">{ICON[{"Facebook":"fb","Instagram":"ig","LinkedIn":"li","YouTube":"yt"}[n]]}</a>' for n, u in SOCIAL)
     drawer_loans = "".join(f'<a href="{l["href"]}">{esc(l["title"])}</a>' for l in LOANS)
     return f"""
 <div class="topbar"><div class="wrap">
@@ -361,7 +439,7 @@ def header(apply=True, quote="#quote"):
 
 def footer(apply=True):
     loans = "".join(f'<li><a href="{l["href"]}">{esc(l["title"])}</a></li>' for l in LOANS[:10])
-    social = "".join(f'<a href="{u}" target="_blank" rel="noopener" aria-label="{n}">{ICON[{"Facebook":"fb","Instagram":"ig","LinkedIn":"li"}[n]]}</a>' for n, u in SOCIAL)
+    social = "".join(f'<a href="{u}" target="_blank" rel="noopener" aria-label="{n}">{ICON[{"Facebook":"fb","Instagram":"ig","LinkedIn":"li","YouTube":"yt"}[n]]}</a>' for n, u in SOCIAL)
     year = datetime.date.today().year
     return f"""
 <footer class="site"><div class="wrap">
@@ -829,6 +907,9 @@ def build():
                 os.makedirs(os.path.dirname(dst), exist_ok=True)
                 shutil.copy(src, dst)
                 print("  copied static", rel)
+    # Full text of the key pages for AI assistants (llms-full.txt); the short index llms.txt lives in static/
+    import llms_full
+    llms_full.write_llms_full(OUT, LEGAL_NAME, LUMINATE_NMLS, NMLS, PHONE, ", ".join(ADDRESS), APPLY)
     print(f"built {len(PAGES)} pages, {len(used)} images ({missing} missing)")
 
 def optimize_images(used, max_w=1600, max_bytes=300_000):

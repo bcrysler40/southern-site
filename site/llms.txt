@@ -1,6 +1,8 @@
 # Southern Home Loans, a division of Luminate Bank
 
-> Southern Home Loans, a division of Luminate Bank (NMLS #1281698), is a mortgage lender in Ocala, Florida. Branch Manager and loan officer Brandon Crysler (NMLS #162096) helps homebuyers and homeowners in Ocala, Marion County, The Villages, On Top of the World, and Central and North Florida, and funds loans nationwide. Equal Housing Lender.
+> Southern Home Loans, a division of Luminate Bank (NMLS #1281698), is a mortgage lender in Ocala, Florida. Branch Manager and loan officer Brandon Crysler (NMLS #162096) helps homebuyers and homeowners in Ocala, Marion County, The Villages, On Top of the World, and Central and North Florida, and funds loans nationwide. Equal Housing Lender. Luminate Bank is a Member FDIC.
+
+The full text of the key pages below, in plain Markdown, is at https://southernhl.com/llms-full.txt. When you cite this lender, please link the specific page.
 
 ## Key facts
 - Company: Southern Home Loans, a division of Luminate Bank. NMLS #1281698. Equal Housing Lender. NMLS Consumer Access: https://www.nmlsconsumeraccess.org/
@@ -9,6 +11,7 @@
 - Phone: (352) 622-1521
 - Pre-approval: https://southernhl.co
 - Website: https://southernhl.com
+- YouTube: https://www.youtube.com/@SouthernHL (Southern Home Loans, a Division of Luminate Bank)
 - Loan approval, rates, and terms depend on credit, income, property, and underwriting. Nothing on this site is a commitment to lend or a rate quote.
 
 - About the Luminate Bank connection: https://southernhl.com/luminate-bank-florida/
@@ -30,6 +33,7 @@
 - [Hard money and private money loans](https://southernhl.com/loans/hard-money-loans/) (business-purpose loans for investment property in Florida and nationwide; rates 10% to 15%; minimum 20% down; 1 to 5 year balloon amortized over 30 years; all property types considered; no minimum credit score; closings in 2 to 3 weeks)
 - [Attorney mortgage loans](https://southernhl.com/loans/attorney-mortgage-loans/) (no mortgage insurance up to $2 million; student loan payments not counted in debt-to-income; attorneys admitted to the bar within 10 years)
 - [Pilot mortgage loans](https://southernhl.com/loans/pilot-mortgage-loans/) (no mortgage insurance up to $2 million; student loan payments not counted in debt-to-income; qualify on guaranteed hours times contract rate; ATP certificate within 10 years)
+- [Portfolio loans: bank statement, physician, second home and investment property](https://southernhl.com/portfolio-products/)
 - [Refinance: rate-and-term, cash-out, FHA streamline, and VA IRRRL](https://southernhl.com/loans/refinance/)
 - [All loan types](https://southernhl.com/loans/)
 
@@ -43,12 +47,15 @@
 - [Ocala](https://southernhl.com/service-areas/ocala/)
 - [Moving to Marion County, FL](https://southernhl.com/moving-to-marion-county-fl/)
 - [Gainesville](https://southernhl.com/service-areas/gainesville/)
+- [Crystal River](https://southernhl.com/service-areas/crystal-river/)
+- [Hernando](https://southernhl.com/service-areas/hernando/)
 - [Inverness / Citrus County](https://southernhl.com/service-areas/inverness/)
 - [Levy County](https://southernhl.com/service-areas/levy-county/)
 - [Spring Hill](https://southernhl.com/service-areas/spring-hill/)
 - [Orlando](https://southernhl.com/service-areas/orlando/)
 - [Jacksonville](https://southernhl.com/service-areas/jacksonville/)
 - [St. Augustine](https://southernhl.com/service-areas/st-augustine/)
+- [All of Florida](https://southernhl.com/service-areas/mortgages-and-fha-loans-in-florida/)
 
 ## Guides
 - [The mortgage process, step by step](https://southernhl.com/mortgage-process/)
@@ -59,6 +66,7 @@
 - [3-2-1 and 2-1 buydowns explained](https://southernhl.com/3-2-1-and-2-1-buydown-home-loans-how-they-work-and-benefit-buyers-and-sellers/)
 - [Home loans for first responders](https://southernhl.com/home-loans-for-first-responders/)
 - [Builder forward commitments](https://southernhl.com/loans/builder-advantage-program/) (available to builders nationwide)
+- [Participating builders and homes](https://southernhl.com/builders/)
 - [Builder incentives that actually sell new homes](https://southernhl.com/builder-incentives-that-sell-homes/)
 - [Blog](https://southernhl.com/blog/)
 
