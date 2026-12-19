@@ -513,7 +513,8 @@ function goQuote(){{var q=document.getElementById('quote');if(q){{q.scrollIntoVi
 </body></html>"""
 
 # per-page quote form heading: url -> (title, subtitle)
-QUOTE_TEXT = {"/loans/hard-money-loans/": ("Get a hard money loan quote", "Share the property, the price, your plan and your closing date, and we'll come back with terms for your deal. No obligation.")}
+QUOTE_TEXT = {**{f"/loans/hard-money-loans/{c}/": ("Get a hard money loan quote", "Share the property, the price, your plan and your closing date, and we'll come back with terms for your deal. No obligation.") for c in ("miami", "orlando", "tampa")},
+              "/loans/hard-money-loans/": ("Get a hard money loan quote", "Share the property, the price, your plan and your closing date, and we'll come back with terms for your deal. No obligation.")}
 
 QUOTE_NO_HEADING = {"/marion-county-down-payment-assistance/", "/blog/marion-county-ship-paused-down-payment-help-ocala/"}
 
