@@ -453,7 +453,7 @@ def footer(apply=True):
     <div><h4>Loans</h4><ul>{loans}<li><a href="/loans/">All loan options →</a></li></ul></div>
     <div><h4>Company</h4><ul>
       <li><a href="/about/">About</a></li><li><a href="/mortgage-process/">Mortgage Process</a></li><li><a href="/purchase-process/">Purchase Process</a></li>
-      <li><a href="/mortgage-terms/">Mortgage Terms</a></li><li><a href="/blog/">Blog</a></li><li><a href="/contact/">Contact</a></li><li><a href="/builders/">For Builders</a></li></ul></div>
+      <li><a href="/mortgage-terms/">Mortgage Terms</a></li><li><a href="/blog/">Blog</a></li><li><a href="/contact/">Contact</a></li><li><a href="/builders/">For Builders</a></li><li><a href="/realtors/">For Realtors</a></li></ul></div>
     <div><h4>Areas we serve</h4><ul>{"".join(f'<li><a href="{u}">{esc(n)}</a></li>' for n, u in AREAS)}</ul></div>
     <div><h4>Contact</h4><ul>
       <li><a href="tel:{PHONE_TEL}">{PHONE}</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li>
@@ -514,7 +514,8 @@ function goQuote(){{var q=document.getElementById('quote');if(q){{q.scrollIntoVi
 </body></html>"""
 
 # per-page quote form heading: url -> (title, subtitle)
-QUOTE_TEXT = {**{f"/loans/hard-money-loans/{c}/": ("Get a hard money loan quote", "Share the property, the price, your plan and your closing date, and we'll come back with terms for your deal. No obligation.") for c in ("miami", "orlando", "tampa")},
+QUOTE_TEXT = {"/realtors/": ("Refer a client or request a flyer", "Send us your buyer's contact details, price range and timeline (with their permission), or the listing address for a flyer. Include your name and brokerage so we can keep you updated."),
+              **{f"/loans/hard-money-loans/{c}/": ("Get a hard money loan quote", "Share the property, the price, your plan and your closing date, and we'll come back with terms for your deal. No obligation.") for c in ("miami", "orlando", "tampa")},
               "/loans/hard-money-loans/": ("Get a hard money loan quote", "Share the property, the price, your plan and your closing date, and we'll come back with terms for your deal. No obligation.")}
 
 QUOTE_NO_HEADING = {"/marion-county-down-payment-assistance/", "/blog/marion-county-ship-paused-down-payment-help-ocala/"}

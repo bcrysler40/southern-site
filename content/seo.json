@@ -77,6 +77,11 @@
    "title": "New Construction Homes with a Builder Rate",
    "description": "Buy a new home from our partner builders in Marion and Citrus counties with the Builder Advantage forward-commitment rate. See homes and full terms."
   },
+  "/realtors/": {
+   "title": "Mortgage Lender for Realtors in Florida",
+   "description": "Florida real estate agents: refer buyers, request co-branded listing flyers and ask about Broker Advantage, a forward-commitment rate program for brokerages.",
+   "modified": "2026-12-20"
+  },
   "/mortgage-process/": {
    "title": "The Mortgage Process, Step by Step | Southern Home Loans",
    "description": "From pre-approval to closing, see each step of getting a mortgage with Southern Home Loans, what documents you'll need and how long each step takes."
@@ -368,6 +373,36 @@
   }
  },
  "faqs": {
+  "/realtors/": [
+   [
+    "Do you pay referral fees to real estate agents?",
+    "No. The federal Real Estate Settlement Procedures Act (RESPA) does not allow a mortgage lender to pay agents or brokers for referrals, and Southern Home Loans does not. Agents send us buyers because we get them approved, keep the deal on track and keep the agent updated."
+   ],
+   [
+    "What is the Broker Advantage Program?",
+    "Broker Advantage is a forward commitment for real estate brokerages from Southern Home Loans, a division of Luminate Bank. The brokerage reserves a pool of mortgage financing at a fixed, below-market rate, and its agents can offer that rate to qualified buyers who finance with Southern Home Loans and close inside the commitment window."
+   ],
+   [
+    "How is Broker Advantage different from Builder Advantage?",
+    "They work the same way. Builder Advantage is a forward commitment a home builder buys for buyers of its new homes. Broker Advantage is a forward commitment a real estate brokerage buys so its agents can offer a reserved rate to qualified buyers on their deals."
+   ],
+   [
+    "Can my buyer get down payment help if they have owned a home before?",
+    "Often, yes. Luminate Path is a forgivable 0% interest second loan for down payment and closing costs, and the buyer does not have to be a first-time homebuyer. Florida Hometown Heroes and SHIP have their own first-time buyer, income and other rules."
+   ],
+   [
+    "How do I request a co-branded flyer for a listing?",
+    "Send the property address and what you need the flyer for through the form on this page, or call 352-622-1521. We send a draft for you to review before it is used."
+   ],
+   [
+    "Which areas do you serve?",
+    "Southern Home Loans is based in Ocala and works with agents and buyers across Florida, including Marion, Citrus, Alachua, Levy and Hernando counties, Orlando, Jacksonville and St. Augustine. Luminate Bank also funds loans nationwide."
+   ],
+   [
+    "How do I refer a buyer to Southern Home Loans?",
+    "Use the referral form on this page or call 352-622-1521. With your client's permission, include their contact details, price range and timeline, plus your name and brokerage so we can keep you updated."
+   ]
+  ],
   "/loans/fha-loans/": [
    [
     "Who is an FHA loan a good fit for?",
