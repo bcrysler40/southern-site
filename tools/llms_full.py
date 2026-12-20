@@ -20,7 +20,7 @@ SECTIONS = [
                        "/loans/manufactured-home-financing/", "/loans/hobby-farm-loans/", "/loans/reverse-mortgage/",
                        "/loans/refinance/", "/portfolio-products/", "/dscr-loan-florida/", "/loans/hard-money-loans/", "/loans/hard-money-loans/miami/", "/loans/hard-money-loans/orlando/", "/loans/hard-money-loans/tampa/",
                        "/loans/attorney-mortgage-loans/", "/loans/pilot-mortgage-loans/", "/loans/builder-advantage-program/"]),
-    ("Down payment help", ["/loans/down-payment-assistance/", "/loans/ship/", "/marion-county-down-payment-assistance/",
+    ("Down payment help", ["/loans/down-payment-assistance/", "/loans/ship/", "/marion-county-down-payment-assistance/", "/florida-down-payment-assistance-by-county/",
                            "/first-time-home-buyer-florida/"]),
     ("Service areas", ["/service-areas/ocala/", "/moving-to-marion-county-fl/", "/service-areas/gainesville/",
                        "/service-areas/crystal-river/", "/service-areas/inverness/", "/service-areas/hernando/",
