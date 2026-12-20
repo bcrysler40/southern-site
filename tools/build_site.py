@@ -563,9 +563,6 @@ def sidebar(current="", apply=True):
   <div class="side-card">
     <div class="lo"><img src="{BRANDON}" alt="Brandon Crysler" width="64" height="64"><div><b>Brandon Crysler</b><span>Branch Manager · NMLS# {NMLS}</span></div></div>
     {'<h3 style="margin-top:20px">Get pre-approved today</h3>' if apply else '<h3 style="margin-top:20px">Contact today to learn more.</h3>'}
-    {f"""<p style="margin:0">Apply online in minutes or get a free, no-obligation quote.</p>
-    <a class="btn btn-teal" href="{APPLY}" target="_blank" rel="noopener">Apply Now</a>""" if apply else ''}
-    <a class="btn btn-ghost" href="#quote" onclick="return goQuote()">Free Quote</a>
     <a class="ph-line" href="tel:{PHONE_TEL}">{ICON['phone']} {PHONE}</a>
   </div>
   <div class="side-links"><h4>Loan options</h4>{links}</div>
