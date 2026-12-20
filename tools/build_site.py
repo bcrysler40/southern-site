@@ -75,6 +75,7 @@ PAGES.append({"url": "/author/brandon/", "kind": "author", "title": AUTHOR_TITLE
             {"@type": "ListItem", "position": 2, "name": "Blog", "item": DOMAIN + "/blog/"},
             {"@type": "ListItem", "position": 3, "name": "Brandon Crysler", "item": DOMAIN + "/author/brandon/"}]}]},
         separators=(",", ":"))]})
+PAGES.append(__import__("dpa_finder").page(DOMAIN))   # Florida down payment assistance by county finder (tools/dpa_finder.py)
 LOANS = json.load(open(os.path.join(ROOT, "content", "loans.json")))
 BY_URL = {p["url"]: p for p in PAGES}
 SEO = json.load(open(os.path.join(ROOT, "content", "seo.json")))
