@@ -78,6 +78,7 @@ PAGES.append({"url": "/author/brandon/", "kind": "author", "title": AUTHOR_TITLE
 LOANS = json.load(open(os.path.join(ROOT, "content", "loans.json")))
 BY_URL = {p["url"]: p for p in PAGES}
 SEO = json.load(open(os.path.join(ROOT, "content", "seo.json")))
+REVIEWS = json.load(open(os.path.join(ROOT, "content", "reviews.json")))   # real Google reviews, text exactly as written
 AREAS = [("Ocala", "/service-areas/ocala/"), ("Gainesville", "/service-areas/gainesville/"), ("Crystal River", "/service-areas/crystal-river/"),
          ("Inverness", "/service-areas/inverness/"), ("Spring Hill", "/service-areas/spring-hill/"), ("Hernando", "/service-areas/hernando/"),
          ("Levy County", "/service-areas/levy-county/"), ("Orlando", "/service-areas/orlando/"),
@@ -552,10 +553,26 @@ def cta_band(title="Ready to see what you qualify for?", text="Get pre-approved 
   <div class="btns">{f'<a class="btn btn-teal" href="{APPLY}" target="_blank" rel="noopener">Get Pre-Approved</a>' if apply else ''}<a class="btn btn-ghost" href="tel:{PHONE_TEL}">{ICON['phone']} {PHONE}</a></div>
 </div></div></section>"""
 
-def reviews():
+def review_cards(url="", n=3):
+    """Static, crawlable Google review cards. Real reviews from content/reviews.json, shown exactly as written.
+    No Review/AggregateRating schema on purpose: Google ignores self-serving review markup on a business's own site."""
+    rv, items = REVIEWS, REVIEWS["reviews"]
+    start = int(hashlib.md5((url or "/").encode()).hexdigest(), 16) % len(items)   # different reviews on different pages
+    picked = [items[(start + i) % len(items)] for i in range(min(n, len(items)))]
+    def when(d):
+        return datetime.date.fromisoformat(d).strftime("%B %Y")
+    cards = "".join(f"""<figure class="rv-card"><div class="rv-stars" role="img" aria-label="{r['rating']} out of 5 stars">{'★' * r['rating']}{'☆' * (5 - r['rating'])}</div>
+<blockquote class="rv-text"><p>{esc(r['text']).replace(chr(10), '<br>')}</p></blockquote>
+<figcaption><b>{esc(r['name'])}</b><span>Google review · <time datetime="{r['date']}">{when(r['date'])}</time></span></figcaption></figure>""" for r in picked)
+    asof = datetime.date.fromisoformat(rv["as_of"]).strftime("%B %-d, %Y")
+    summary = f"""<p class="rv-sum"><span class="rv-stars" aria-hidden="true">★★★★★</span> <b>{rv['rating']:.1f} out of 5</b> from <a href="{GOOGLE_REVIEWS}" target="_blank" rel="noopener">{rv['count']} Google reviews</a> <span class="rv-asof">(as of {asof})</span></p>"""
+    note = '<p class="rv-note">A selection of recent 5-star reviews from our Google Business Profile, shown as written. Read every review on Google.</p>'
+    return summary + f'<div class="rv-grid">{cards}</div>' + note
+
+def reviews(url=""):
     return f"""<section class="s alt"><div class="wrap"><div class="s-head"><span class="eyebrow">Reviews</span><h2>What our borrowers say</h2></div>
-<div class="reviews"><div class="{ELFSIGHT}" data-elfsight-app-lazy></div></div>
-<div class="btns review-links"><a class="btn btn-navy" href="{GOOGLE_REVIEWS}" target="_blank" rel="noopener">Read our Google reviews</a><a class="btn btn-line" href="{GOOGLE_WRITE_REVIEW}" target="_blank" rel="noopener">Leave us a review</a></div></div></section>"""
+<div class="reviews">{review_cards(url)}</div>
+<div class="btns review-links"><a class="btn btn-navy" href="{GOOGLE_REVIEWS}" target="_blank" rel="noopener">Read all our Google reviews</a><a class="btn btn-line" href="{GOOGLE_WRITE_REVIEW}" target="_blank" rel="noopener">Leave us a review</a></div></div></section>"""
 
 def sidebar(current="", apply=True):
     links = "".join(f'<a href="{l["href"]}">{esc(l["title"])}</a>' for l in LOANS if l["href"] != current)
@@ -696,8 +713,8 @@ def render_home(p):
 </div></section>
 <section class="hp-sec hp-lum"><div class="wrap">
   <div class="hp-head"><span class="eyebrow">Reviews</span><h2>What our borrowers say</h2></div>
-  <div class="reviews"><div class="{ELFSIGHT}" data-elfsight-app-lazy></div></div>
-  <div class="btns" style="margin-top:22px"><a class="btn btn-navy" href="{GOOGLE_REVIEWS}" target="_blank" rel="noopener">Read our Google reviews</a><a class="btn btn-line" href="{GOOGLE_WRITE_REVIEW}" target="_blank" rel="noopener">Leave us a review</a></div>
+  <div class="reviews">{review_cards("/", 6)}</div>
+  <div class="btns" style="margin-top:22px"><a class="btn btn-navy" href="{GOOGLE_REVIEWS}" target="_blank" rel="noopener">Read all our Google reviews</a><a class="btn btn-line" href="{GOOGLE_WRITE_REVIEW}" target="_blank" rel="noopener">Leave us a review</a></div>
 </div></section>
 <section class="hp-sec"><div class="wrap hp-faq">
   <div><span class="eyebrow">FAQ</span><h2>Mortgage questions, answered</h2><p>Have another question? Call <a href="tel:{PHONE_TEL}">{PHONE}</a>.</p></div>
@@ -723,7 +740,7 @@ def render_content(p, crumbs=None, side_current="", show_grid_title="Explore loa
     main = page_hero(p, crumbs=crumbs, apply=ap) + f"""<section class="s"><div class="wrap content-grid">
   <div class="prose content">{guide}{map_callout() if p.get("url") in MAP_PAGES else ""}{body}{faq}<div style="margin-top:44px">{quote_form(*QUOTE_TEXT.get(p.get("url"), ()), apply=ap, heading=p.get("url") not in QUOTE_NO_HEADING)}</div></div>
   {sidebar(side_current, apply=ap)}
-</div></section>""" + grid_html + reviews() + band
+</div></section>""" + grid_html + reviews(p.get("url")) + band
     return doc(p, main)
 
 def post_faq(p):

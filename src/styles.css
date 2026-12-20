@@ -363,3 +363,17 @@ footer.site ul{list-style:none;padding:0;margin:0;display:grid;gap:9px}
 .content .terms b{display:block;font:800 1.45rem var(--f-head);color:var(--navy);line-height:1.15}
 .content .terms span{display:block;margin-top:6px;font-size:.88rem;color:var(--mute);line-height:1.35}
 @media (max-width:760px){.content .terms{grid-template-columns:repeat(2,1fr)}}
+
+/* Google review cards (static, crawlable) */
+.reviews{min-height:0}
+.rv-sum{text-align:center;margin:0 0 26px;color:var(--ink)}
+.rv-sum a{font-weight:700}
+.rv-asof{color:var(--mute);font-size:.85rem}
+.rv-stars{color:#f5a623;letter-spacing:2px;font-size:1.05rem;line-height:1}
+.rv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.rv-card{margin:0;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px 22px 18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px}
+.rv-text{margin:0;flex:1}
+.rv-text p{margin:0;font-size:.98rem;line-height:1.6;color:var(--body)}
+.rv-card figcaption b{display:block;font-family:var(--f-head);color:var(--ink)}
+.rv-card figcaption span{font-size:.85rem;color:var(--mute)}
+.rv-note{text-align:center;font-size:.82rem;color:var(--mute);margin:18px 0 0}
