@@ -74,8 +74,9 @@
    "description": "Florida portfolio loans from Luminate Bank: bank statement loans for the self-employed, DSCR investor loans, physician, second home, investment and land loans."
   },
   "/builders/": {
-   "title": "New Construction Homes with a Builder Rate",
-   "description": "Buy a new home from our partner builders in Marion and Citrus counties with the Builder Advantage forward-commitment rate. See homes and full terms."
+   "title": "New Construction Homes in Marion & Citrus County, FL",
+   "description": "Shopping new construction homes in Ocala, Marion County or Citrus County, FL? See homes from local builders, compare loan options and get pre-approved.",
+   "modified": "2026-12-21"
   },
   "/realtors/": {
    "title": "Mortgage Lender for Realtors in Florida",
@@ -1297,6 +1298,32 @@
    [
     "How fast can you close?",
     "Most loans close in 2 to 3 weeks, depending on the appraisal and title."
+   ]
+  ],
+  "/builders/": [
+   [
+    "Can I use an FHA, VA or USDA loan to buy a new construction home?",
+    "Yes. FHA, VA, USDA and conventional loans can all be used to buy a newly built home, as long as you qualify and the home meets the program's property requirements. USDA loans also require the home to be in an eligible area, which includes much of Marion and Citrus counties."
+   ],
+   [
+    "When should I get pre-approved for a new construction home?",
+    "Before you tour model homes. A pre-approval tells you your price range and payment, lets you compare builder incentives with real numbers, and shows the builder you are ready to buy."
+   ],
+   [
+    "Do I have to use the builder's lender?",
+    "No. You can choose your own lender. Some builder incentives, such as a reduced rate reserved through a forward commitment, are only available through the lender that holds them, so ask what each incentive requires before you decide."
+   ],
+   [
+    "Do I need a home inspection on a brand-new home?",
+    "It is a good idea. New homes can still have issues with things like grading, roofing, plumbing or electrical work, and an independent inspection before closing gives you a list to take to the builder while the work is covered."
+   ],
+   [
+    "Can I build a new home on my own lot in Marion or Citrus County?",
+    "Yes. Southern Home Loans offers construction-to-permanent loans that cover the build and your mortgage with one loan and one closing."
+   ],
+   [
+    "Can I use down payment assistance on a new construction home?",
+    "In many cases, yes, as long as you, the purchase price and the home meet that program's rules. Southern Home Loans is a participating lender for Florida Housing and several county programs."
    ]
   ]
  }

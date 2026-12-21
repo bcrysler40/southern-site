@@ -414,7 +414,7 @@ def header(apply=True, quote="#quote"):
     <div><button aria-haspopup="true">Buying a Home {ICON['down']}</button><div class="mega sm">
       <a href="/mortgage-process/">The Mortgage Process</a><a href="/purchase-process/">The Purchase Process</a>
       <a href="/mortgage-terms/">Mortgage Terms</a><a href="/moving-to-marion-county-fl/">Moving to Marion County</a>
-      <a href="/service-areas/ocala/">Ocala Home Loans</a><a href="{MAP_URL}" target="_blank" rel="noopener">4.99% (5.838% APR)* Homes Map</a><a href="/builders/">For Builders</a></div></div>
+      <a href="/service-areas/ocala/">Ocala Home Loans</a><a href="{MAP_URL}" target="_blank" rel="noopener">4.99% (5.838% APR)* Homes Map</a><a href="/builders/">New Construction Homes</a></div></div>
     <div><a href="/about/">About</a></div>
     <div><a href="/blog/">Blog</a></div>
     <div><a href="/contact/">Contact</a></div>
@@ -430,7 +430,7 @@ def header(apply=True, quote="#quote"):
   <a href="/" style="border:0;padding-top:4px"><img src="{LOGO}" alt="Southern Home Loans" style="height:40px;width:auto"></a>
   <div class="btns" style="margin:22px 0 6px">{f'<a class="btn btn-teal" href="{APPLY}" target="_blank" rel="noopener">Apply Now</a>' if apply else ''}<a class="btn btn-line" href="tel:{PHONE_TEL}">Call</a></div>
   <h4>Loan options</h4>{drawer_loans}<a href="/portfolio-products/">Portfolio Products (Investors)</a><a href="/loans/">All loan options</a>
-  <h4>Buying a home</h4><a href="/mortgage-process/">The Mortgage Process</a><a href="/purchase-process/">The Purchase Process</a><a href="/mortgage-terms/">Mortgage Terms</a><a href="/moving-to-marion-county-fl/">Moving to Marion County</a><a href="/service-areas/ocala/">Ocala Home Loans</a><a href="{MAP_URL}" target="_blank" rel="noopener">4.99% (5.838% APR)* Homes Map</a><a href="/builders/">For Builders</a>
+  <h4>Buying a home</h4><a href="/mortgage-process/">The Mortgage Process</a><a href="/purchase-process/">The Purchase Process</a><a href="/mortgage-terms/">Mortgage Terms</a><a href="/moving-to-marion-county-fl/">Moving to Marion County</a><a href="/service-areas/ocala/">Ocala Home Loans</a><a href="{MAP_URL}" target="_blank" rel="noopener">4.99% (5.838% APR)* Homes Map</a><a href="/builders/">New Construction Homes</a>
   <h4>Company</h4><a href="/about/">About</a><a href="/blog/">Blog</a><a href="/contact/">Contact</a>
 </div></div>
 <div class="actionbar" aria-label="Quick actions">
@@ -454,7 +454,7 @@ def footer(apply=True):
     <div><h4>Loans</h4><ul>{loans}<li><a href="/loans/">All loan options →</a></li></ul></div>
     <div><h4>Company</h4><ul>
       <li><a href="/about/">About</a></li><li><a href="/mortgage-process/">Mortgage Process</a></li><li><a href="/purchase-process/">Purchase Process</a></li>
-      <li><a href="/mortgage-terms/">Mortgage Terms</a></li><li><a href="/blog/">Blog</a></li><li><a href="/contact/">Contact</a></li><li><a href="/builders/">For Builders</a></li><li><a href="/realtors/">For Realtors</a></li></ul></div>
+      <li><a href="/mortgage-terms/">Mortgage Terms</a></li><li><a href="/blog/">Blog</a></li><li><a href="/contact/">Contact</a></li><li><a href="/builders/">New Construction Homes</a></li><li><a href="/realtors/">For Realtors</a></li></ul></div>
     <div><h4>Areas we serve</h4><ul>{"".join(f'<li><a href="{u}">{esc(n)}</a></li>' for n, u in AREAS)}</ul></div>
     <div><h4>Contact</h4><ul>
       <li><a href="tel:{PHONE_TEL}">{PHONE}</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li>

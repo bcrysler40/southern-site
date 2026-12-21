@@ -3,7 +3,7 @@
 > Southern Home Loans, a division of Luminate Bank (NMLS #1281698) is a mortgage lender at 2050 E Silver Springs Blvd, Ocala, FL 34470. Branch Manager Brandon Crysler (NMLS #162096) serves homebuyers and homeowners across Florida and funds loans nationwide. Phone 352-622-1521. Pre-approval: https://southernhl.co. Equal Housing Lender. Member FDIC (through Luminate Bank).
 
 This file holds the main text of the key pages on https://southernhl.com, so assistants can answer and cite from the source. A shorter index is at https://southernhl.com/llms.txt. Loan approval, rates and terms depend on credit, income, property and underwriting; nothing here is a commitment to lend or a rate quote. Please cite the page URL listed under each heading.
-Generated: 2026-12-20
+Generated: 2026-12-21
 
 
 === Loan programs ===
@@ -6044,12 +6044,12 @@ Hometown Heroes is for first-time buyers. Luminate Path, Luminate Bank's own dow
 
 ---
 
-# Lock in a 4.99% (5.838% APR) Fixed FHA Rate on Select New Homes
+# New Construction Homes in Marion and Citrus County, FL
 URL: https://southernhl.com/builders/
-Summary: Buy a new home from our partner builders in Marion and Citrus counties with the Builder Advantage forward-commitment rate. See homes and full terms.
-Now is the perfect time to buy a new home in Marion or Citrus County. With a limited-time 4.99% (5.838% APR)* fixed FHA rate and homes starting at just $239,000, you can lock in long-term savings and affordable monthly payments. Take the next step toward homeownership today.
+Summary: Shopping new construction homes in Ocala, Marion County or Citrus County, FL? See homes from local builders, compare loan options and get pre-approved.
+Looking at a new home in Ocala, Marion County or Citrus County? Browse homes from our local partner builders, compare your loan options and get pre-approved with a local lender before you visit the model.
 
-## Browse Available Homes from Our Trusted Builders
+## New homes from our partner builders
 
 To take advantage of the special 4.99% rate (5.838% APR)* and builder incentives, start by choosing a qualifying home from one of our trusted partners. Explore available homes and floor plans from Perfect Deed Homes and World Corp Realty—designed with quality, comfort, and affordability in mind.
 
@@ -6062,6 +6062,86 @@ To take advantage of the special 4.99% rate (5.838% APR)* and builder incentives
 -](https://worldcorprealtyllc.com/)
 
 *4.99% interest rate, 5.838% Annual Percentage Rate (APR), on a fixed-rate FHA purchase loan available only through a builder forward commitment on select new homes, for qualified buyers who close within the commitment period. Rates, terms and availability are subject to change without notice. Not all applicants will qualify. [See program terms and a payment example](https://southernhl.com/loans/builder-advantage-program/).
+
+## Where to find new construction in Marion and Citrus counties
+
+Marion and Citrus counties are among the faster-growing parts of Central Florida, and new homes are going up in planned communities and on individual lots across both counties.
+
+- Marion County: Ocala, Belleview, Dunnellon, Summerfield, Silver Springs Shores and Marion Oaks. See our [Ocala home loans](https://southernhl.com/service-areas/ocala/) page and our [guide to moving to Marion County](https://southernhl.com/moving-to-marion-county-fl/).
+
+- Citrus County: Inverness, Crystal River, Homosassa, Citrus Springs and Beverly Hills. See our [Inverness](https://southernhl.com/service-areas/inverness/) and [Crystal River](https://southernhl.com/service-areas/crystal-river/) home loan pages.
+
+## Loan options for a new construction home
+
+- [FHA loans](https://southernhl.com/loans/fha-loans/): flexible credit guidelines and a low down payment for first-time and repeat buyers.
+
+- [VA loans](https://southernhl.com/loans/va-loans/): for eligible veterans, service members and surviving spouses.
+
+- [USDA loans](https://southernhl.com/loans/usda-loans/): for eligible buyers in qualifying areas, which include much of Marion and Citrus counties.
+
+- [Conventional loans](https://southernhl.com/loans/30-year-fixed-mortgage/): fixed and adjustable options for buyers with solid credit.
+
+- [Construction-to-permanent loans](https://southernhl.com/loans/construction-loans/): build on your own lot with one loan and one closing.
+
+- Down payment help: see the [down payment assistance programs by county](https://southernhl.com/florida-down-payment-assistance-by-county/) and our [down payment assistance](https://southernhl.com/loans/down-payment-assistance/) options.
+
+- [Builder Advantage Program](https://southernhl.com/loans/builder-advantage-program/): a builder-paid rate on select new homes from participating builders.
+
+## How buying a new construction home works
+
+- Get pre-approved first. Know your price range and payment before you walk a model home, so you can compare homes and incentives with real numbers.
+
+- Bring your agent on the first visit. Many builders ask that your real estate agent register with you at your first visit.
+
+- Compare the builder's incentives. Ask what each incentive covers, such as closing costs or a reduced rate, and what it requires.
+
+- Get an independent inspection. A new home can still have problems, so an inspection before closing and before the builder warranty runs out is worth it.
+
+- Plan your rate lock around the build. If the home is still being built, ask us how long your rate can be locked and what happens if the finish date moves.
+
+- Final walk-through and closing. Walk the finished home, make a punch list with the builder, then close and get your keys.
+
+## Questions to ask about a new home in Marion or Citrus County
+
+- Is there an HOA or CDD fee, and how much is it each year?
+
+- Is the home on city water and sewer, or a well and septic system?
+
+- Is the lot in a flood zone, and what will homeowners and flood insurance cost?
+
+- Are impact fees and lot prep included in the price?
+
+- What does the builder warranty cover, and for how long?
+
+## Are you a builder?
+
+The Builder Advantage Program lets builders reserve a below-market fixed rate for their buyers through a forward commitment, and it's available to builders nationwide. Read [What Is a Forward Commitment?](https://southernhl.com/forward-commitments-why-builders-win/) and [How Much Does a Forward Commitment Cost?](https://southernhl.com/forward-commitment-cost-guide-for-builders/), or call 352-622-1521 or email bc@southernhl.co to price one for your next phase.
+
+## Frequently asked questions
+
+### Can I use an FHA, VA or USDA loan to buy a new construction home?
+
+Yes. FHA, VA, USDA and conventional loans can all be used to buy a newly built home, as long as you qualify and the home meets the program's property requirements. USDA loans also require the home to be in an eligible area, which includes much of Marion and Citrus counties.
+
+### When should I get pre-approved for a new construction home?
+
+Before you tour model homes. A pre-approval tells you your price range and payment, lets you compare builder incentives with real numbers, and shows the builder you are ready to buy.
+
+### Do I have to use the builder's lender?
+
+No. You can choose your own lender. Some builder incentives, such as a reduced rate reserved through a forward commitment, are only available through the lender that holds them, so ask what each incentive requires before you decide.
+
+### Do I need a home inspection on a brand-new home?
+
+It is a good idea. New homes can still have issues with things like grading, roofing, plumbing or electrical work, and an independent inspection before closing gives you a list to take to the builder while the work is covered.
+
+### Can I build a new home on my own lot in Marion or Citrus County?
+
+Yes. Southern Home Loans offers construction-to-permanent loans that cover the build and your mortgage with one loan and one closing.
+
+### Can I use down payment assistance on a new construction home?
+
+In many cases, yes, as long as you, the purchase price and the home meet that program's rules. Southern Home Loans is a participating lender for Florida Housing and several county programs.
 
 ---
 
