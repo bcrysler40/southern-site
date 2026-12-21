@@ -3,7 +3,7 @@
 > Southern Home Loans, a division of Luminate Bank (NMLS #1281698) is a mortgage lender at 2050 E Silver Springs Blvd, Ocala, FL 34470. Branch Manager Brandon Crysler (NMLS #162096) serves homebuyers and homeowners across Florida and funds loans nationwide. Phone 352-622-1521. Pre-approval: https://southernhl.co. Equal Housing Lender. Member FDIC (through Luminate Bank).
 
 This file holds the main text of the key pages on https://southernhl.com, so assistants can answer and cite from the source. A shorter index is at https://southernhl.com/llms.txt. Loan approval, rates and terms depend on credit, income, property and underwriting; nothing here is a commitment to lend or a rate quote. Please cite the page URL listed under each heading.
-Generated: 2026-12-20
+Generated: 2026-12-21
 
 
 === Loan programs ===
@@ -5543,9 +5543,9 @@ Homes in FEMA flood zones with a federally backed mortgage need flood insurance.
 
 ---
 
-# Full Range of Competitive Mortgages and FHA Loans in Florida
+# Florida Home Loans, Statewide from Ocala
 URL: https://southernhl.com/service-areas/mortgages-and-fha-loans-in-florida/
-Summary: Southern Home Loans offers a wide range of mortgages and FHA loans in Florida to suit your individual needs and budget. Contact us today to get started!
+Summary: Florida home loans from Southern Home Loans in Ocala: FHA, VA, USDA, conventional, construction and refinance, plus down payment help like Luminate Path.
 Southern Home Loans Offers an Exceptional Range of Mortgages, Refinancing, Fixed Rate, ARM, and FHA Loans in Florida. We’ll Find You the Right Mortgage Fast Whether you’re looking to refinance your existing home or build a new one, we can help with our selection of mortgages and FHA loans in Florida. Give us a call today to find out how!
 
 ## Mortgages and FHA Loans
@@ -5565,6 +5565,16 @@ FHA loans are insured by the [Federal Housing Administration](https://www.hud.go
 They can provide an excellent opportunity to get into the housing market in Florida with relative ease and at reasonable rates. FHA loans are available for both purchase and refinance.
 
 If you’d like to know if you’re eligible for an FHA loan, just give us a call.
+
+## Down Payment Help in Florida
+
+Many Florida buyers can get help with the down payment and closing costs. Southern Home Loans, a division of Luminate Bank, is a participating Florida Housing lender, so one pre-approval can check you for state, county and Luminate Bank programs at the same time.
+
+- [Luminate Path](https://southernhl.com/loans/down-payment-assistance/#luminate-path): Luminate Bank’s own down payment assistance, with no first-time homebuyer requirement.
+
+- [Florida down payment assistance](https://southernhl.com/loans/down-payment-assistance/): how Florida Hometown Heroes and other Florida Housing programs compare.
+
+- [Down payment assistance by county](https://southernhl.com/florida-down-payment-assistance-by-county/): pick your county to see the local programs available there.
 
 ## Florida Renovation Loans
 

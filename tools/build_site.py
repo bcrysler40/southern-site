@@ -697,7 +697,7 @@ def render_home(p):
     <span class="eyebrow">Local to Ocala</span>
     <h2>Your Ocala mortgage lender</h2>
     <p>Southern Home Loans is based at 2050 E Silver Springs Blvd in Ocala, the county seat of Marion County. We help buyers and homeowners downtown, in southwest Ocala, in 55+ communities such as On Top of the World, near the World Equestrian Center, and in Belleview, Dunnellon, Silver Springs, and on acreage toward the Ocala National Forest. We also lend in all 50 states.</p>
-    <div class="hp-areas"><a class="pri" href="/service-areas/ocala/">Ocala mortgage lender</a><a href="/service-areas/gainesville/">Gainesville</a><a href="/service-areas/crystal-river/">Crystal River</a><a href="/service-areas/inverness/">Inverness</a><a href="/service-areas/orlando/">Orlando</a><a href="/service-areas/jacksonville/">Jacksonville</a><a href="/service-areas/mortgages-and-fha-loans-in-florida/">All of Florida</a></div>
+    <div class="hp-areas"><a class="pri" href="/service-areas/ocala/">Ocala mortgage lender</a><a href="/service-areas/gainesville/">Gainesville</a><a href="/service-areas/crystal-river/">Crystal River</a><a href="/service-areas/inverness/">Inverness</a><a href="/service-areas/orlando/">Orlando</a><a href="/service-areas/jacksonville/">Jacksonville</a><a href="/service-areas/mortgages-and-fha-loans-in-florida/">Florida home loans</a></div>
     <a class="btn btn-ghost" href="/moving-to-marion-county-fl/">Moving to Marion County?</a>
   </div>
   <img src="{HOME_PHOTO_SM}" srcset="{HOME_PHOTO_SM} 800w, {HOME_PHOTO} 1400w" sizes="(max-width: 900px) 100vw, 46vw" alt="Modern single-family Florida home with a palm tree, stone accents and a blue sky" width="1400" height="933" loading="lazy" decoding="async">
