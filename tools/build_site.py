@@ -45,6 +45,20 @@ BUILDER_NOTE = (f"*Builder Advantage: {BUILDER_RATE} interest rate, {BUILDER_APR
 META_PIXEL, GOOGLE_ADS = "1267196966680196", "AW-957845406"
 GA4 = "G-57QE4PHWQ2"   # GA4 property 322236734 "Southern Home Loans - GA4" (the stream that collected the site's traffic through Oct 2026)
 YOUTUBE = "https://www.youtube.com/@SouthernHL"   # channel "Southern Home Loans, a Division of Luminate Bank"
+# Homepage "Watch and learn" section: public videos on the channel (ids, titles, dates and lengths read from YouTube, Dec 21 2026).
+# Players load only on tap (thumbnail first), so the page stays fast. No rate figures in this copy.
+VIDEOS = [
+    {"id": "KTLob4KLSmA", "label": "Buying a home", "title": "How to Buy a House in Florida: The Mortgage Process Step by Step",
+     "desc": "A short walk-through of the mortgage process for buying a home, from pre-approval to closing.",
+     "date": "2016-03-11", "dur": "PT1M46S", "len": "1:46"},
+    {"id": "yurxKGE_7i0", "label": "Down payment help", "title": "Florida Down Payment Assistance 2027: Who Qualifies and Where the Money Comes From",
+     "desc": "Where Florida down payment help comes from (state, county SHIP and lender programs), the three types of help, who qualifies, and the timing mistake that can cost you the deal.",
+     "date": "2026-11-23", "dur": "PT6M11S", "len": "6:11"},
+    {"id": "H5CP9LCpqio", "label": "Reverse mortgages", "title": "Reverse Mortgage Warning: 7 Ways Families Lose the House (and How to Avoid Them)",
+     "desc": "Seven reverse mortgage warnings: what can put the house at risk, what your spouse and heirs need to know, the real costs and the red flags to walk away from.",
+     "date": "2026-12-15", "dur": "PT4M16S", "len": "4:16"},
+]
+YT_SUB = YOUTUBE + "?sub_confirmation=1"
 SOCIAL = [("Facebook", "https://www.facebook.com/TeamSHL"), ("Instagram", "https://www.instagram.com/southernhl/"),
           ("LinkedIn", "https://www.linkedin.com/in/bcrysler/"), ("YouTube", YOUTUBE)]
 LOGO = "/wp-content/uploads/2025/07/LOGO-SHL.png"
@@ -496,6 +510,19 @@ document.addEventListener('click',function(e){{
     if(d.type==='hsFormCallback'&&d.eventName==='onFormSubmitted')lead(d.id);
   }});
 }})();
+document.addEventListener('click',function(e){{
+  var a=e.target&&e.target.closest?e.target.closest('a[data-yt]'):null;
+  if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;
+  e.preventDefault();
+  var f=document.createElement('iframe');
+  f.src='https://www.youtube-nocookie.com/embed/'+a.getAttribute('data-yt')+'?autoplay=1&rel=0&playsinline=1';
+  f.title=(a.getAttribute('aria-label')||'Video').replace(/^Play video: /,'');
+  f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+  f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';
+  var w=document.createElement('div');w.className='yt-lite yt-on';w.appendChild(f);
+  a.parentNode.replaceChild(w,a);
+  if(window.gtag)gtag('event','video_play',{{video_id:a.getAttribute('data-yt')}});
+}});
 function goQuote(){{var q=document.getElementById('quote');if(q){{q.scrollIntoView({{behavior:'smooth',block:'start'}});return false}}location.href='/contact/#quote';return false}}
 (function(){{
   var loaded=false;
@@ -650,7 +677,35 @@ HOME_PHOTO = "/wp-content/uploads/2026/12/florida-home-ocala-pexels-20708166.jpg
 HOME_PHOTO_SM = "/wp-content/uploads/2026/12/florida-home-ocala-pexels-20708166-800.jpg"
 POWER_BUYER = "/why-the-luminate-power-buyer-program-is-a-game-changer-for-homebuyers/"
 
+def yt_thumb(v):
+    return f"https://i.ytimg.com/vi/{v['id']}/hqdefault.jpg"
+
+def video_section():
+    cards = "".join(f"""<article class="hp-vid">
+  <a class="yt-lite" href="https://www.youtube.com/watch?v={v['id']}" data-yt="{v['id']}" target="_blank" rel="noopener" aria-label="Play video: {esc(v['title'])} ({v['len']})">
+    <img src="{yt_thumb(v)}" alt="" width="480" height="360" loading="lazy" decoding="async">
+    <span class="yt-play" aria-hidden="true"><svg viewBox="0 0 68 48" width="68" height="48"><path d="M66.5 7.7A8.6 8.6 0 0 0 60.4 1.6C55.1.2 34 .2 34 .2S12.9.2 7.6 1.6A8.6 8.6 0 0 0 1.5 7.7C.1 13 .1 24 .1 24s0 11 1.4 16.3a8.6 8.6 0 0 0 6.1 6.1C12.9 47.8 34 47.8 34 47.8s21.1 0 26.4-1.4a8.6 8.6 0 0 0 6.1-6.1C67.9 35 67.9 24 67.9 24s0-11-1.4-16.3z" fill="#e33"/><path d="M45 24 27 14v20z" fill="#fff"/></svg></span>
+    <span class="yt-len">{v['len']}</span>
+  </a>
+  <div class="bd"><span class="hp-lbl">{esc(v['label'])}</span><h3>{esc(v['title'])}</h3><p>{esc(v['desc'])}</p></div>
+</article>""" for v in VIDEOS)
+    return f"""<section class="hp-sec hp-videos" id="videos"><div class="wrap">
+  <div class="hp-head"><span class="eyebrow">Watch and learn</span><h2>Short videos that explain your loan options</h2><p>Quick, plain-English answers from our Ocala team about buying a home in Florida, down payment help and reverse mortgages. Watch them here, or subscribe on YouTube to see new videos as they come out.</p></div>
+  <div class="hp-vgrid">{cards}</div>
+  <div class="btns" style="margin-top:26px"><a class="btn btn-teal" href="{YT_SUB}" target="_blank" rel="noopener">{ICON['yt'].replace('fill="#fff"', 'fill="currentColor" aria-hidden="true"')} Subscribe on YouTube</a><a class="btn btn-ghost" href="{YOUTUBE}/videos" target="_blank" rel="noopener">See all our videos</a></div>
+</div></section>"""
+
+def video_jsonld():
+    return json.dumps({"@context": "https://schema.org", "@graph": [
+        {"@type": "VideoObject", "@id": f"{DOMAIN}/#video-{v['id']}", "name": v["title"], "description": v["desc"],
+         "thumbnailUrl": [yt_thumb(v)], "uploadDate": v["date"], "duration": v["dur"],
+         "contentUrl": f"https://www.youtube.com/watch?v={v['id']}", "embedUrl": f"https://www.youtube-nocookie.com/embed/{v['id']}",
+         "inLanguage": "en-US", "isPartOf": {"@id": DOMAIN + "/#webpage"},
+         "publisher": {"@type": "Organization", "name": LEGAL_NAME, "url": DOMAIN + "/"}}
+        for v in VIDEOS]}, separators=(",", ":"))
+
 def render_home(p):
+    p = dict(p, jsonld=list(p.get("jsonld", [])) + [video_jsonld()])
     faq = ""
     if p.get("faqs"):
         faq = '<div class="faq">' + "".join(
@@ -710,6 +765,7 @@ def render_home(p):
     <li><h3>Close with confidence</h3><p>We stay in touch from contract to closing and coordinate with your agent, builder and title company.</p></li>
   </ol>
 </div></section>
+{video_section()}
 <section class="hp-sec hp-lum"><div class="wrap">
   <div class="hp-head"><span class="eyebrow">Reviews</span><h2>What our borrowers say</h2></div>
   <div class="reviews">{review_cards("/", 6)}</div>

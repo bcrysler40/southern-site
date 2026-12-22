@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="/wp-content/uploads/2023/09/cropped-Favicon-Compass-180x180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap">
-<link rel="stylesheet" href="/assets/styles.css?v=41a01dae">
+<link rel="stylesheet" href="/assets/styles.css?v=9f07049a">
 <script defer src="/_vercel/insights/script.js"></script>
 
 </head>
@@ -111,6 +111,19 @@ document.addEventListener('click',function(e){
     if(d.type==='hsFormCallback'&&d.eventName==='onFormSubmitted')lead(d.id);
   });
 })();
+document.addEventListener('click',function(e){
+  var a=e.target&&e.target.closest?e.target.closest('a[data-yt]'):null;
+  if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;
+  e.preventDefault();
+  var f=document.createElement('iframe');
+  f.src='https://www.youtube-nocookie.com/embed/'+a.getAttribute('data-yt')+'?autoplay=1&rel=0&playsinline=1';
+  f.title=(a.getAttribute('aria-label')||'Video').replace(/^Play video: /,'');
+  f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+  f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';
+  var w=document.createElement('div');w.className='yt-lite yt-on';w.appendChild(f);
+  a.parentNode.replaceChild(w,a);
+  if(window.gtag)gtag('event','video_play',{video_id:a.getAttribute('data-yt')});
+});
 function goQuote(){var q=document.getElementById('quote');if(q){q.scrollIntoView({behavior:'smooth',block:'start'});return false}location.href='/contact/#quote';return false}
 (function(){
   var loaded=false;
