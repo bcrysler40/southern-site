@@ -660,7 +660,7 @@ def render_home(p):
 <section class="hp-hero"><div class="wrap">
   <span class="eyebrow">Southern Home Loans · A Division of Luminate Bank · Ocala, FL</span>
   <h1>Ocala Mortgage Lender &amp; Home Loans for Every Stage</h1>
-  <p class="lead">Buying your first home, refinancing, retiring, or building? Choose your path and we'll match you with the right program, with local guidance from your <a href="/service-areas/ocala/" style="color:inherit;text-decoration:underline">Ocala mortgage lender</a> and lending in 50 states and .</p>
+  <p class="lead">Buying your first home, refinancing, retiring, or building? Choose your path and we'll match you with the right program, with local guidance from your <a href="/service-areas/ocala/" style="color:inherit;text-decoration:underline">Ocala mortgage lender</a> and lending in 50 states and D.C.</p>
   <div class="btns"><a class="btn btn-teal" href="{APPLY}" target="_blank" rel="noopener">Get Pre-Approved</a><a class="btn btn-ghost" href="tel:{PHONE_TEL}">{ICON['phone']} Call {PHONE}</a></div>
 </div></section>
 <div class="hp-paths"><div class="wrap hp-pathgrid">

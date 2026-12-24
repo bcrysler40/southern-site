@@ -3,7 +3,7 @@
 > Southern Home Loans, a division of Luminate Bank (NMLS #1281698) is a mortgage lender at 2050 E Silver Springs Blvd, Ocala, FL 34470. Branch Manager Brandon Crysler (NMLS #162096) serves homebuyers and homeowners across Florida and funds loans nationwide. Phone 352-622-1521. Pre-approval: https://southernhl.co. Equal Housing Lender. Member FDIC (through Luminate Bank).
 
 This file holds the main text of the key pages on https://southernhl.com, so assistants can answer and cite from the source. A shorter index is at https://southernhl.com/llms.txt. Loan approval, rates and terms depend on credit, income, property and underwriting; nothing here is a commitment to lend or a rate quote. Please cite the page URL listed under each heading.
-Generated: 2026-12-22
+Generated: 2026-12-24
 
 
 === Loan programs ===
@@ -1858,7 +1858,7 @@ Sell homes on payment, not price. Southern Home Loans forward commitments let bu
 
 ## What is the Builder Advantage Program?
 
-The Builder Advantage Program is a builder forward commitment from Southern Home Loans, a division of Luminate Bank. You reserve a pool of below-market, 30-year fixed-rate financing up front, then offer that rate to every qualified buyer of your new homes. It works on FHA, VA, USDA and conventional loans, and it is available to builders nationwide. Southern Home Loans, a division of Luminate Bank, is based in Ocala and lends in 50 states and .
+The Builder Advantage Program is a builder forward commitment from Southern Home Loans, a division of Luminate Bank. You reserve a pool of below-market, 30-year fixed-rate financing up front, then offer that rate to every qualified buyer of your new homes. It works on FHA, VA, USDA and conventional loans, and it is available to builders nationwide. Southern Home Loans, a division of Luminate Bank, is based in Ocala and lends in 50 states and D.C.
 
 ### What is a forward commitment?
 
