@@ -1,7 +1,7 @@
 {
-  "name": "Anne · SHL AI Assistant",
+  "name": "Anne · AI Loan Officer Assistant",
   "short_name": "Ask Anne",
-  "description": "Ask Anne, the Southern Home Loans AI assistant, about home loans.",
+  "description": "Ask Anne, the Southern Home Loans AI Loan Officer Assistant, about home loans.",
   "start_url": "/anne/?source=homescreen",
   "scope": "/anne/",
   "display": "standalone",

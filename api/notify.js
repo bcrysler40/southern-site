@@ -3,6 +3,7 @@
 // (see api/_alert.js). It is a request he follows up on, never a booked appointment.
 // If the visitor ticks "email me a confirmation", they get one fixed email (sendConfirmation).
 const { sendAlert, sendConfirmation, confirmAllowed, alertsEnabled } = require("./_alert.js");
+const { sendLead, leadPayload, hubspotEnabled } = require("./_hubspot.js");
 
 const TZ = "America/New_York";
 const HOURS = [9, 10, 11, 12, 13, 14, 15, 16, 17]; // call times offered, Eastern (assumed business hours)
@@ -53,7 +54,14 @@ module.exports = async (req, res) => {
   const allowed = wantsConfirm && confirmAllowed(email);
   const note = !wantsConfirm ? "" : allowed ? `visitor asked for one at ${email}; sent right after this alert unless a daily limit stops it` : `visitor asked for one at ${email}; not sent (client confirmation emails are off for now)`;
   const messages = Array.isArray(b?.messages) ? b.messages.filter((m) => m && typeof m.content === "string") : [];
-  const r = await sendAlert({ kind: "lead", messages, page: String(b?.page || "").slice(0, 200), lead: { name, phone, email, consent: true, when, confirm: note } });
+  const page = String(b?.page || "").slice(0, 200), lang = b?.lang === "es" ? "es" : "en";
+  // Preview-only test mode (the chat's #anne-test): nothing is emailed or sent to HubSpot.
+  // The answer shows what the HubSpot lead would have been, so it can be checked first.
+  if (b?.test === true && process.env.VERCEL_ENV !== "production")
+    return res.status(200).json({ ok: true, test: true, when, hubspot: { on: hubspotEnabled(), ...leadPayload({ name, phone, email, when, page, lang, messages }) } });
+  const r = await sendAlert({ kind: "lead", messages, page, lead: { name, phone, email, consent: true, when, confirm: note } });
+  // the same request goes into HubSpot when that is switched on (api/_hubspot.js); the visitor's answer doesn't wait on it failing
+  if (r.ok) await sendLead({ name, phone, email, when, page, lang, messages }).catch(() => {});
   let confirm = "none";
   if (r.ok && wantsConfirm) {
     const c = allowed ? await sendConfirmation({ to: email, day: dayLabel(day), time: timeLabel(hour), phone, ip }).catch(() => ({ ok: false, reason: "provider" })) : { ok: false, reason: "blocked" };

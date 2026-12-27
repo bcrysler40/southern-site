@@ -59,9 +59,9 @@
   // ---------------------------------------------------------------- words (English / Spanish)
   var W = {
     en: {
-      launcher: "Questions? Ask Anne", panel: "Anne, the SHL AI assistant", title: "Anne · SHL AI Assistant", sub: "Southern Home Loans · answers come from southernhl.com",
-      note: "Anne is an AI assistant, not a person or a loan officer. She can't quote rates or approve loans. Please don't type Social Security, account or other sensitive numbers. Financing questions may be shared with Brandon Crysler so he can follow up.",
-      hi: "Hi, I'm Anne, the SHL AI assistant. ", generic: "I can answer general questions about home loans and our programs. What can I help you with?",
+      launcher: "Questions? Ask Anne", panel: "Anne, AI Loan Officer Assistant", title: "Anne · AI Loan Officer Assistant", sub: "Southern Home Loans · answers come from southernhl.com",
+      note: "Anne is an AI Loan Officer Assistant, not a person or a licensed loan officer. She can't quote rates or approve loans. Please don't type Social Security, account or other sensitive numbers. Financing questions may be shared with Brandon Crysler so he can follow up.",
+      hi: "Hi, I'm Anne, your AI Loan Officer Assistant. ", generic: "I can answer general questions about home loans and our programs. What can I help you with?",
       ph: "Ask about FHA, VA, down payment help...", ask: "Your question", send: "Send", call: "Call ", apply: "Apply online", other: "Español", otherLabel: "Cambiar a español", close: "Close",
       notified: "I've let Brandon know you have a financing question.", wrong: "Sorry, something went wrong. Please call ", noconn: "Sorry, I couldn't connect. Please call ",
       yesCall: "Yes, have Brandon call me", noThanks: "No thanks", noProblem: "No problem. Ask me anything else, or call ",
@@ -71,15 +71,15 @@
       cfBad: "Please enter your first name and a 10-digit US phone number, and tick the box.",
       ctTitle: "When is a good time for Brandon to call you?", ctNote: "Pick a day and time (Eastern). This is a request, and Brandon will follow up to confirm.", dayL: "Pick a day", timeL: "Pick a time (Eastern)", email: "Email (optional, for a confirmation)",
       ctConsent: "I agree that Southern Home Loans may call me at this number about my question. This is not required to get a loan.", ctMail: "Email me a confirmation of this request.", sendB: "Request a call", sending: "Sending...",
-      ctOk: "Thanks! I've sent Brandon your request for a call on ", ctOk2: ". He'll follow up to confirm. You can also call ", ctMailSent: " I also emailed you a confirmation.", ctMailOff: " Confirmation emails aren't switched on yet, so I didn't send one.", ctMailNo: " I couldn't send a confirmation email this time, but Brandon has your request.",
+      ctTest: "Test mode: nothing was sent to Brandon or HubSpot.", ctOk: "Thanks! I've sent Brandon your request for a call on ", ctOk2: ". He'll follow up to confirm. You can also call ", ctMailSent: " I also emailed you a confirmation.", ctMailOff: " Confirmation emails aren't switched on yet, so I didn't send one.", ctMailNo: " I couldn't send a confirmation email this time, but Brandon has your request.",
       liveChip: "Chat with Brandon live", liveIntro: "I can invite Brandon to join this chat. He's a real person, not AI. He may not be available right now; if he can't join within 5 minutes, you can request a call instead. Please don't send Social Security or account numbers.", liveGo: "Invite Brandon", liveWait: "I've invited Brandon. Please keep this window open; I'll tell you when he joins.", liveJoined: "Brandon joined the chat. You're now talking with him, not Anne.", liveJoinedTr: "Brandon joined the chat. You're now talking with him, not Anne. His messages are translated by AI and may contain mistakes.", liveNoJoin: "Brandon hasn't been able to join yet.", liveKeep: "Keep waiting", liveBack: "Back to Anne", liveEnded: "The live chat has ended. You're back with Anne.", liveFail: "I couldn't reach Brandon for a live chat right now.", liveLabel: "Brandon", liveTrLabel: "Brandon · translated by AI", liveOrig: "Original: ", liveEnd: "End live chat", liveNum: "A number may not have translated exactly. Check the original.", ctBad: "Please add your first name, a 10-digit US phone number, a day and a time, and tick the box.",
       noLive: "Brandon can't take a live call right now. ", leadMsg: "Leave your details on our quick form and Brandon will call you back, or call ", openForm: "Open the call-back form",
       match: "Find loans that may fit", docs: "What documents do I need?", reach: "Have Brandon reach out", startOver: "Start over"
     },
     es: {
-      launcher: "¿Preguntas? Hable con Anne", panel: "Anne, la asistente de IA de SHL", title: "Anne · Asistente de IA de SHL", sub: "Southern Home Loans · respuestas de southernhl.com",
-      note: "Anne es una asistente de inteligencia artificial, no una persona ni una oficial de préstamos. No puede dar tasas ni aprobar préstamos. Por favor no escriba su número de Seguro Social, de cuenta ni otros números privados. Las preguntas sobre financiamiento pueden compartirse con Brandon Crysler para que le dé seguimiento.",
-      hi: "Hola, soy Anne, la asistente de IA de SHL. ", generic: "Puedo responder preguntas generales sobre préstamos hipotecarios y nuestros programas. ¿En qué le puedo ayudar?",
+      launcher: "¿Preguntas? Hable con Anne", panel: "Anne, asistente de oficial de préstamos con IA", title: "Anne · Asistente de oficial de préstamos con IA", sub: "Southern Home Loans · respuestas de southernhl.com",
+      note: "Anne es una asistente de oficial de préstamos con inteligencia artificial, no una persona ni una oficial de préstamos con licencia. No puede dar tasas ni aprobar préstamos. Por favor no escriba su número de Seguro Social, de cuenta ni otros números privados. Las preguntas sobre financiamiento pueden compartirse con Brandon Crysler para que le dé seguimiento.",
+      hi: "Hola, soy Anne, su asistente de oficial de préstamos con IA. ", generic: "Puedo responder preguntas generales sobre préstamos hipotecarios y nuestros programas. ¿En qué le puedo ayudar?",
       ph: "Pregunte sobre FHA, VA, ayuda para el pago inicial...", ask: "Su pregunta", send: "Enviar", call: "Llamar al ", apply: "Solicitar en línea", other: "English", otherLabel: "Switch to English", close: "Cerrar",
       notified: "Le avisé a Brandon que tiene una pregunta sobre financiamiento.", wrong: "Lo siento, algo salió mal. Por favor llame al ", noconn: "Lo siento, no pude conectarme. Por favor llame al ",
       yesCall: "Sí, que Brandon me llame", noThanks: "No, gracias", noProblem: "Con gusto. Pregúnteme lo que quiera, o llame al ",
@@ -89,7 +89,7 @@
       cfBad: "Escriba su nombre y un número de teléfono de EE. UU. de 10 dígitos, y marque la casilla.",
       ctTitle: "¿Cuándo le conviene que Brandon le llame?", ctNote: "Elija un día y una hora (hora del Este). Es una solicitud, y Brandon le contactará para confirmarla.", dayL: "Elija un día", timeL: "Elija una hora (hora del Este)", email: "Correo electrónico (opcional, para una confirmación)",
       ctConsent: "Acepto que Southern Home Loans me llame a este número sobre mi pregunta. No es un requisito para obtener un préstamo.", ctMail: "Envíenme por correo una confirmación de esta solicitud (en inglés).", sendB: "Solicitar una llamada", sending: "Enviando...",
-      ctOk: "¡Gracias! Le envié a Brandon su solicitud de una llamada el ", ctOk2: ". Él le contactará para confirmarla. También puede llamar al ", ctMailSent: " También le envié una confirmación por correo.", ctMailOff: " Los correos de confirmación aún no están activados, así que no le envié uno.", ctMailNo: " No pude enviarle una confirmación por correo esta vez, pero Brandon ya tiene su solicitud.",
+      ctTest: "Modo de prueba: no se envió nada a Brandon ni a HubSpot.", ctOk: "¡Gracias! Le envié a Brandon su solicitud de una llamada el ", ctOk2: ". Él le contactará para confirmarla. También puede llamar al ", ctMailSent: " También le envié una confirmación por correo.", ctMailOff: " Los correos de confirmación aún no están activados, así que no le envié uno.", ctMailNo: " No pude enviarle una confirmación por correo esta vez, pero Brandon ya tiene su solicitud.",
       liveChip: "Chatear con Brandon en vivo", liveIntro: "Puedo invitar a Brandon a este chat. Él es una persona real, no IA, y no habla español: sus mensajes y los suyos se traducirán con inteligencia artificial y pueden tener errores. Puede que no esté disponible ahora; si no se une en 5 minutos, puede solicitar una llamada. No envíe su número de Seguro Social ni números de cuenta.", liveGo: "Invitar a Brandon", liveWait: "Invité a Brandon. Mantenga esta ventana abierta; le avisaré cuando se una.", liveJoined: "Brandon se unió al chat. Ahora habla con él, no con Anne.", liveJoinedTr: "Brandon se unió al chat. Ahora habla con él, no con Anne. Sus mensajes se traducen con IA y pueden tener errores.", liveNoJoin: "Brandon todavía no ha podido unirse.", liveKeep: "Seguir esperando", liveBack: "Volver con Anne", liveEnded: "El chat en vivo terminó. Está de nuevo con Anne.", liveFail: "No pude comunicarme con Brandon para un chat en vivo en este momento.", liveLabel: "Brandon", liveTrLabel: "Brandon · traducido por IA", liveOrig: "Original: ", liveEnd: "Terminar chat en vivo", liveNum: "Es posible que un número no se haya traducido exactamente. Revise el original.", ctBad: "Escriba su nombre, un número de teléfono de EE. UU. de 10 dígitos, un día y una hora, y marque la casilla.",
       noLive: "Brandon no puede atender una llamada en este momento. ", leadMsg: "Deje sus datos en nuestro formulario rápido y Brandon le devolverá la llamada, o llame al ", openForm: "Abrir el formulario",
       match: "Buscar préstamos que podrían servirle", docs: "¿Qué documentos necesito?", reach: "Que Brandon me contacte", startOver: "Empezar de nuevo"
@@ -306,7 +306,8 @@
         state.msgs.push({ role: "assistant", content: reply }); save();
         bubble("assistant", reply);
         if (j.notified) { state.alerted = true; save(); bubble("assistant", t("notified")); }
-        if (j.offerCall) offerCall(text);
+        if (j.status) callForm(text);
+        else if (j.offerCall) offerCall(text);
       })
       .catch(function () { gone(); bubble("assistant", t("noconn") + PHONE + " / " + APPLY); })
       .then(function () { busy = false; });
@@ -432,9 +433,13 @@
       f.onsubmit = function (e) {
         e.preventDefault(); var b = f.querySelector("button"); b.disabled = true; b.textContent = t("sending");
         var day = f.day.value, hour = Number(f.hour.value);
-        fetch("/api/notify/", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: f.name.value, phone: f.phone.value, email: f.email.value, day: day, hour: f.hour.value === "" ? null : hour, consent: f.consent.checked, confirmEmail: f.confirmEmail.checked, website: f.website.value, messages: state.msgs.slice(-12), page: location.pathname, lang: state.lang }) })
+        fetch("/api/notify/", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ test: TEST, name: f.name.value, phone: f.phone.value, email: f.email.value, day: day, hour: f.hour.value === "" ? null : hour, consent: f.consent.checked, confirmEmail: f.confirmEmail.checked, website: f.website.value, messages: state.msgs.slice(-12), page: location.pathname, lang: state.lang }) })
           .then(function (r) { return r.json(); }).then(function (j) {
-            if (j.ok) {
+            if (j.ok && j.test) {
+              f.remove(); say(t("ctTest"));
+              if (j.hubspot) bubble("assistant", (j.hubspot.on ? "HubSpot is on. " : "HubSpot is off. ") + "It would get this contact: " + JSON.stringify(j.hubspot.contact) + "\n\nand this note:\n" + j.hubspot.note);
+            }
+            else if (j.ok) {
               f.remove(); track("chat_call_request", { confirm: j.confirm });
               var when = dayName(day) + (state.lang === "es" ? " a las " : " at ") + hourName(hour) + (state.lang === "es" ? " (hora del Este)" : " Eastern");
               say(t("ctOk") + when + t("ctOk2") + PHONE + "." + (j.confirm === "sent" ? t("ctMailSent") : j.confirm === "none" ? "" : j.confirm === "blocked" ? t("ctMailOff") : t("ctMailNo")));

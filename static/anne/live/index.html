@@ -74,7 +74,7 @@ form button:disabled{opacity:.5}
     if (j.anne && j.anne.length && !document.getElementById("anne")) {
       var dt = document.createElement("details"); dt.id = "anne";
       dt.innerHTML = "<summary>Their chat with Anne before you joined (" + j.anne.length + " messages" + (lang === "es" ? ", in Spanish" : "") + ")</summary>" +
-        j.anne.map(function (m) { return "<p><b>" + (m.from === "visitor" ? "Visitor" : "Anne (AI)") + ":</b> " + esc(m.text) + "</p>"; }).join("");
+        j.anne.map(function (m) { return "<p><b>" + (m.from === "visitor" ? "Visitor" : "Anne (AI Loan Officer Assistant)") + ":</b> " + esc(m.text) + "</p>"; }).join("");
       log.insertBefore(dt, log.firstChild);
     }
     (j.msgs || []).forEach(function (m) { if (m.n > after) after = m.n; add(m); });

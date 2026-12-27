@@ -20,7 +20,7 @@ function capped(key) {
 
 function transcriptHtml(messages) {
   return (messages || []).slice(-12).map((m) =>
-    `<p style="margin:0 0 10px"><b>${m.role === "user" ? "Visitor" : "Anne (AI)"}:</b> ${esc(redact(String(m.content || "").slice(0, 1200))).replace(/\n/g, "<br>")}</p>`).join("");
+    `<p style="margin:0 0 10px"><b>${m.role === "user" ? "Visitor" : "Anne (AI Loan Officer Assistant)"}:</b> ${esc(redact(String(m.content || "").slice(0, 1200))).replace(/\n/g, "<br>")}</p>`).join("");
 }
 
 // kind: "question" (financing question, visitor gave no contact) or "lead" (visitor left contact details)
@@ -30,7 +30,7 @@ async function sendAlert({ kind, messages, page, lead, key }) {
   const who = lead ? `${lead.name || "Visitor"}${lead.phone ? " · " + lead.phone : ""}${lead.email ? " · " + lead.email : ""}` : "anonymous visitor";
   const subject = kind === "lead" ? `Website chat lead: ${lead && lead.name ? lead.name : "visitor"} wants a call${lead && lead.when ? " " + lead.when : ""}` : "Website chat: a visitor is asking about financing";
   const html = `<div style="font:15px/1.5 Arial,sans-serif;color:#0c173d">
-<p style="margin:0 0 12px">${kind === "lead" ? "A visitor asked Anne, your website chat assistant, for a call back." : "A visitor is asking Anne, your website chat assistant, a financing question. They have not left contact details yet."}</p>
+<p style="margin:0 0 12px">${kind === "lead" ? "A visitor asked Anne, your AI Loan Officer Assistant on the website, for a call back." : "A visitor is asking Anne, your AI Loan Officer Assistant on the website, a financing question. They have not left contact details yet."}</p>
 <p style="margin:0 0 12px"><b>Visitor:</b> ${esc(who)}${lead && lead.consent ? "<br><b>Consent to be called:</b> yes, ticked in the chat" : ""}${lead && lead.when ? "<br><b>Asked for a call:</b> " + esc(lead.when) + " (a request to confirm, not a booked time)" : ""}${lead && lead.confirm ? "<br><b>Confirmation email to visitor:</b> " + esc(lead.confirm) : ""}<br><b>Page:</b> ${esc(page || "")}<br><b>Time:</b> ${esc(new Date().toLocaleString("en-US", { timeZone: "America/New_York" }))} ET</p>
 <div style="border-top:1px solid #dde3ee;padding-top:12px">${transcriptHtml(messages)}</div></div>`;
   const r = await fetch("https://api.resend.com/emails", {
