@@ -3342,7 +3342,9 @@
    ]
   },
   "h1": "Southern Home Loans Privacy Policy",
-  "sections": []
+  "sections": [
+   "<h2>Our website chat assistant</h2><p>Anne, the AI assistant on our website, is not a person. What you type is sent to our AI service provider so she can answer. If you ask for a call or live chat, your name, phone number, call time and chat are emailed to your loan officer. Please don't type Social Security, account or other sensitive numbers.</p>"
+  ]
  },
  {
   "url": "/purchase-process/",
