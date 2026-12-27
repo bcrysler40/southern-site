@@ -149,7 +149,14 @@ function addPageLinks(text, asked, lang) {
   for (const [re, path] of PAGES) if (re.test(asked) && !want.includes(path)) want.push(path);
   const missing = want.filter((p) => !text.includes("southernhl.com" + p)).slice(0, 2);
   if (!missing.length) return text;
-  return text + "\n\n" + missing.map((p) => LINK_LINE[lang] + "https://southernhl.com" + p).join("\n");
+  const links = missing.map((p) => LINK_LINE[lang] + "https://southernhl.com" + p).join("\n");
+  // keep a closing question (the call offer) last
+  const paras = text.split(/\n\s*\n/);
+  if (paras.length > 1 && /\?\s*$/.test(paras[paras.length - 1])) {
+    paras.splice(paras.length - 1, 0, links);
+    return paras.join("\n\n");
+  }
+  return text + "\n\n" + links;
 }
 
 // ------------------------------------------------------------------ "where do I stand?"
