@@ -109,4 +109,27 @@ async function sendConfirmation({ to, day, time, phone, ip }) {
   return { ok: true, id };
 }
 
-module.exports = { sendAlert, sendConfirmation, confirmAllowed: (to) => confirmAllowed(String(to || "").trim().toLowerCase()), alertsEnabled: enabled };
+// Live chat invite: a visitor asked to talk with Brandon now. The link opens that one chat for him.
+async function sendLiveInvite({ link, lang, messages, page }) {
+  if (!enabled()) return { ok: false, reason: "off" };
+  if (capped(null)) return { ok: false, reason: "limit" };
+  const langName = lang === "es" ? "Spanish" : "English";
+  const subject = `Live chat: a website visitor wants to talk now (${langName})`;
+  const html = `<div style="font:15px/1.5 Arial,sans-serif;color:#0c173d">
+<p style="margin:0 0 12px">A visitor asked to chat with you live on your website. They write in ${langName}${lang === "es" ? "; you'll see their messages in English, and your replies reach them in Spanish (translated by AI)" : ""}.</p>
+<p style="margin:0 0 16px"><a href="${esc(link)}" style="background:#17c7c4;color:#0c173d;padding:10px 16px;border-radius:8px;font-weight:bold;text-decoration:none">Open the live chat</a></p>
+<p style="margin:0 0 12px;font-size:13px;color:#4a5675">This link opens only this chat and stops working after 24 hours. Don't forward it. The visitor was told you may not be available, and can request a call instead.</p>
+<p style="margin:0 0 12px"><b>Page:</b> ${esc(page || "")}<br><b>Time:</b> ${esc(new Date().toLocaleString("en-US", { timeZone: "America/New_York" }))} ET</p>
+<div style="border-top:1px solid #dde3ee;padding-top:12px"><p style="margin:0 0 8px"><b>Their chat with Anne so far:</b></p>${transcriptHtml(messages)}</div></div>`;
+  const r = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ from: env.ALERT_FROM || "Anne at southernhl.com <onboarding@resend.dev>", to: [env.ALERT_TO || "bc@southernhl.co"], subject, html }),
+  }).catch((e) => ({ ok: false, status: 0, text: async () => e.message }));
+  if (!r.ok) { console.error("live invite refused", r.status, (await r.text()).slice(0, 300)); return { ok: false, reason: "provider" }; }
+  let id = ""; try { id = (await r.json()).id || ""; } catch (e) {}
+  console.log("live invite accepted", r.status, id);
+  return { ok: true, id };
+}
+
+module.exports = { redact, sendLiveInvite, sendAlert, sendConfirmation, confirmAllowed: (to) => confirmAllowed(String(to || "").trim().toLowerCase()), alertsEnabled: enabled };
