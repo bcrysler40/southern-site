@@ -69,7 +69,7 @@
       cfBad: "Please enter your first name and a 10-digit US phone number, and tick the box.",
       ctTitle: "When is a good time for Brandon to call you?", ctNote: "Pick a day and time (Eastern). This is a request, and Brandon will follow up to confirm.", dayL: "Pick a day", timeL: "Pick a time (Eastern)", email: "Email (optional, for a confirmation)",
       ctConsent: "I agree that Southern Home Loans may call me at this number about my question. This is not required to get a loan.", ctMail: "Email me a confirmation of this request.", sendB: "Request a call", sending: "Sending...",
-      ctOk: "Thanks! I've sent Brandon your request for a call on ", ctOk2: ". He'll follow up to confirm. You can also call ", ctMailSent: " I also emailed you a confirmation.", ctMailOff: " Confirmation emails aren't switched on yet, so I didn't send one.", ctBad: "Please add your first name, a 10-digit US phone number, a day and a time, and tick the box.",
+      ctOk: "Thanks! I've sent Brandon your request for a call on ", ctOk2: ". He'll follow up to confirm. You can also call ", ctMailSent: " I also emailed you a confirmation.", ctMailOff: " Confirmation emails aren't switched on yet, so I didn't send one.", ctMailNo: " I couldn't send a confirmation email this time, but Brandon has your request.", ctBad: "Please add your first name, a 10-digit US phone number, a day and a time, and tick the box.",
       noLive: "Brandon can't take a live call right now. ", leadMsg: "Leave your details on our quick form and Brandon will call you back, or call ", openForm: "Open the call-back form",
       match: "Find loans that may fit", docs: "What documents do I need?", reach: "Have Brandon reach out", startOver: "Start over"
     },
@@ -86,7 +86,7 @@
       cfBad: "Escriba su nombre y un número de teléfono de EE. UU. de 10 dígitos, y marque la casilla.",
       ctTitle: "¿Cuándo le conviene que Brandon le llame?", ctNote: "Elija un día y una hora (hora del Este). Es una solicitud, y Brandon le contactará para confirmarla.", dayL: "Elija un día", timeL: "Elija una hora (hora del Este)", email: "Correo electrónico (opcional, para una confirmación)",
       ctConsent: "Acepto que Southern Home Loans me llame a este número sobre mi pregunta. No es un requisito para obtener un préstamo.", ctMail: "Envíenme por correo una confirmación de esta solicitud (en inglés).", sendB: "Solicitar una llamada", sending: "Enviando...",
-      ctOk: "¡Gracias! Le envié a Brandon su solicitud de una llamada el ", ctOk2: ". Él le contactará para confirmarla. También puede llamar al ", ctMailSent: " También le envié una confirmación por correo.", ctMailOff: " Los correos de confirmación aún no están activados, así que no le envié uno.", ctBad: "Escriba su nombre, un número de teléfono de EE. UU. de 10 dígitos, un día y una hora, y marque la casilla.",
+      ctOk: "¡Gracias! Le envié a Brandon su solicitud de una llamada el ", ctOk2: ". Él le contactará para confirmarla. También puede llamar al ", ctMailSent: " También le envié una confirmación por correo.", ctMailOff: " Los correos de confirmación aún no están activados, así que no le envié uno.", ctMailNo: " No pude enviarle una confirmación por correo esta vez, pero Brandon ya tiene su solicitud.", ctBad: "Escriba su nombre, un número de teléfono de EE. UU. de 10 dígitos, un día y una hora, y marque la casilla.",
       noLive: "Brandon no puede atender una llamada en este momento. ", leadMsg: "Deje sus datos en nuestro formulario rápido y Brandon le devolverá la llamada, o llame al ", openForm: "Abrir el formulario",
       match: "Buscar préstamos que podrían servirle", docs: "¿Qué documentos necesito?", reach: "Que Brandon me contacte", startOver: "Empezar de nuevo"
     }
@@ -352,7 +352,7 @@
             if (j.ok) {
               f.remove(); track("chat_call_request", { confirm: j.confirm });
               var when = dayName(day) + (state.lang === "es" ? " a las " : " at ") + hourName(hour) + (state.lang === "es" ? " (hora del Este)" : " Eastern");
-              say(t("ctOk") + when + t("ctOk2") + PHONE + "." + (j.confirm === "sent" ? t("ctMailSent") : j.confirm === "none" ? "" : t("ctMailOff")));
+              say(t("ctOk") + when + t("ctOk2") + PHONE + "." + (j.confirm === "sent" ? t("ctMailSent") : j.confirm === "none" ? "" : j.confirm === "blocked" ? t("ctMailOff") : t("ctMailNo")));
             }
             else if (j.reason === "input" || j.reason === "consent") { b.disabled = false; b.textContent = t("sendB"); bubble("assistant", t("ctBad")); }
             else { f.remove(); leadForm(false); }
