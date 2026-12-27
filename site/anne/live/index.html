@@ -94,7 +94,25 @@ form button:disabled{opacity:.5}
       .then(function (j) { var before = after; apply(j); if (after > before) last = Date.now(); }).catch(function () {})
       .then(function () { if (!ended) timer = setTimeout(poll, 3000); });
   }
-  post({ action: "join" }).then(function (j) { apply(j); poll(); }).catch(function () { fail("Couldn't open the chat. Check your connection and reload."); });
+  // Brandon joins with a tap, not on page load: mail scanners (Barracuda, Safe Links) open links on their own,
+  // and an automatic join would tell the visitor he joined when he hadn't.
+  var joinBox = null;
+  function setForm(on) { ta.disabled = !on; btn.disabled = !on; }
+  function offerJoin() {
+    if (joinBox || ended) return;
+    setForm(false);
+    joinBox = document.createElement("div"); joinBox.className = "sys";
+    joinBox.innerHTML = '<button type="button" id="join" style="background:#17c7c4;border:0;border-radius:10px;padding:10px 18px;font-weight:700;color:#0c173d;font-size:15px">Join this chat</button><br>The visitor sees that you joined only after you tap this.';
+    log.appendChild(joinBox);
+    document.getElementById("join").onclick = function () {
+      this.disabled = true; this.textContent = "Joining...";
+      post({ action: "join" }).then(function (j) { if (joinBox) { joinBox.remove(); joinBox = null; } apply(j); if (!ended) setForm(true); })
+        .catch(function () { sys("Couldn't join. Check your connection and try again."); var b = document.getElementById("join"); if (b) { b.disabled = false; b.textContent = "Join this chat"; } });
+    };
+  }
+  fetch("/api/live/?c=" + c + "&k=" + encodeURIComponent(k) + "&after=0", { cache: "no-store" }).then(function (r) { return r.json(); })
+    .then(function (j) { apply(j); if (j && j.ok && !j.ended) { if (j.joined) setForm(true); else offerJoin(); } poll(); })
+    .catch(function () { fail("Couldn't open the chat. Check your connection and reload."); });
   document.getElementById("f").onsubmit = function (e) {
     e.preventDefault(); var v = ta.value.trim(); if (!v || ended) return;
     btn.disabled = true; btn.textContent = lang === "es" ? "Translating..." : "Sending...";
