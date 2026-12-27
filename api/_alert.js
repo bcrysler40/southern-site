@@ -80,7 +80,8 @@ async function confirmCappedDurable(to) {
     before = list[list.length - 1].id;
     if (page === 4) return "check_failed"; // too many emails to count in one go: don't send
   }
-  if (mine >= 1 || total >= Number(env.CONFIRM_DAILY_MAX || 25)) return "limit";
+  // Brandon's own test address is exempt from the one-per-address limit (still counts toward the daily total)
+  if ((mine >= 1 && !CONFIRM_TEST_TO.includes(to)) || total >= Number(env.CONFIRM_DAILY_MAX || 25)) return "limit";
   return "";
 }
 function ipCapped(ip) {
@@ -92,7 +93,7 @@ async function sendConfirmation({ to, day, time, phone, ip }) {
   if (!enabled()) return { ok: false, reason: "off" };
   to = String(to || "").trim().toLowerCase();
   if (!confirmAllowed(to)) { console.log("confirm email blocked: client addresses off"); return { ok: false, reason: "blocked" }; }
-  if (ipCapped(ip || "anon")) return { ok: false, reason: "limit" };
+  if (!CONFIRM_TEST_TO.includes(to) && ipCapped(ip || "anon")) return { ok: false, reason: "limit" };
   const capped = await confirmCappedDurable(to);
   if (capped) return { ok: false, reason: capped };
   const text = `Thanks for reaching out to Southern Home Loans, a division of Luminate Bank. You asked for a call from Brandon Crysler (NMLS #162096) on ${day} at ${time}, at ${phone}. If anything needs to change, reply to this email or call 352-622-1521. Please don't send Social Security or account numbers by email.`;
