@@ -6,14 +6,15 @@
   // the /anne/ page (home screen app) shows the chat full screen
   var FULL = !!window.SHL_ANNE_FULL;
   var KEY = "shl-chat-v1", state = { open: false, msgs: [], sid: "", alerted: false, lang: "" };
-  try { var saved = JSON.parse((FULL ? localStorage : sessionStorage).getItem(KEY) || "{}"); if (Array.isArray(saved)) saved = { msgs: saved }; state.msgs = saved.msgs || []; state.sid = saved.sid || ""; state.alerted = !!saved.alerted; state.lang = saved.lang || ""; } catch (e) {}
+  try { var saved = JSON.parse((FULL ? localStorage : sessionStorage).getItem(KEY) || "{}"); if (Array.isArray(saved)) saved = { msgs: saved }; state.msgs = saved.msgs || []; state.sid = saved.sid || ""; state.alerted = !!saved.alerted; state.lang = saved.lang || ""; state.live = saved.live || null; } catch (e) {}
   // #anne-test in the address: a test chat that never emails Brandon
+  var TEST = /anne-test/.test(location.hash);
   if (/anne-test/.test(location.hash)) state.alerted = true;
   // Spanish when the visitor's browser prefers it, or ?lang=es / #es in the address; the header button switches
   if (/[?&#]lang=es\b|#es\b/.test(location.search + location.hash)) state.lang = "es";
   if (!state.lang) { var nl = (navigator.languages && navigator.languages[0]) || navigator.language || ""; state.lang = /^es\b/i.test(nl) ? "es" : "en"; }
   if (!state.sid) state.sid = Math.random().toString(36).slice(2) + Date.now().toString(36);
-  var save = function () { try { (FULL ? localStorage : sessionStorage).setItem(KEY, JSON.stringify({ msgs: state.msgs.slice(-30), sid: state.sid, alerted: state.alerted, lang: state.lang })); } catch (e) {} };
+  var save = function () { try { (FULL ? localStorage : sessionStorage).setItem(KEY, JSON.stringify({ msgs: state.msgs.slice(-60), sid: state.sid, alerted: state.alerted, lang: state.lang, live: state.live })); } catch (e) {} };
   var track = function (n, p) { try { window.gtag && gtag("event", n, p || {}); } catch (e) {} };
 
   var css = "\
@@ -22,6 +23,7 @@
 .shlc-btn img{width:38px;height:38px;border-radius:50%;border:2px solid #17c7c4;object-fit:cover;margin:-6px 2px -6px -6px}\
 .shlc-av{width:42px;height:42px;border-radius:50%;border:2px solid #17c7c4;object-fit:cover;flex:none}\
 .shlc-row{display:flex;gap:8px;align-items:flex-end;align-self:flex-start;max-width:94%}.shlc-row .shlc-m{max-width:none}\
+.shlc-ag{border:1px solid #17c7c4}.shlc-who{display:block;font-size:11px;font-weight:700;color:#0e8f8d;margin-bottom:2px}.shlc-orig{display:block;font-size:11px;color:#4a5675;margin-top:4px}.shlc-bav{width:28px;height:28px;border-radius:50%;background:#0c173d;color:#fff;font:700 13px/28px system-ui,sans-serif;text-align:center;flex:none;margin-bottom:2px}\
 .shlc-row img{width:28px;height:28px;border-radius:50%;object-fit:cover;flex:none;margin-bottom:2px}\
 .shlc-panel{position:fixed;right:18px;bottom:18px;z-index:90;width:380px;max-width:calc(100vw - 24px);height:600px;max-height:calc(100vh - 36px);background:#fff;border-radius:18px;box-shadow:0 20px 60px rgba(12,23,61,.35);display:none;flex-direction:column;overflow:hidden;font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#26304f}\
 .shlc-open .shlc-panel{display:flex}.shlc-open .shlc-btn{display:none}\
@@ -69,7 +71,8 @@
       cfBad: "Please enter your first name and a 10-digit US phone number, and tick the box.",
       ctTitle: "When is a good time for Brandon to call you?", ctNote: "Pick a day and time (Eastern). This is a request, and Brandon will follow up to confirm.", dayL: "Pick a day", timeL: "Pick a time (Eastern)", email: "Email (optional, for a confirmation)",
       ctConsent: "I agree that Southern Home Loans may call me at this number about my question. This is not required to get a loan.", ctMail: "Email me a confirmation of this request.", sendB: "Request a call", sending: "Sending...",
-      ctOk: "Thanks! I've sent Brandon your request for a call on ", ctOk2: ". He'll follow up to confirm. You can also call ", ctMailSent: " I also emailed you a confirmation.", ctMailOff: " Confirmation emails aren't switched on yet, so I didn't send one.", ctMailNo: " I couldn't send a confirmation email this time, but Brandon has your request.", ctBad: "Please add your first name, a 10-digit US phone number, a day and a time, and tick the box.",
+      ctOk: "Thanks! I've sent Brandon your request for a call on ", ctOk2: ". He'll follow up to confirm. You can also call ", ctMailSent: " I also emailed you a confirmation.", ctMailOff: " Confirmation emails aren't switched on yet, so I didn't send one.", ctMailNo: " I couldn't send a confirmation email this time, but Brandon has your request.",
+      liveChip: "Chat with Brandon live", liveIntro: "I can invite Brandon to join this chat. He's a real person, not AI. He may not be available right now; if he can't join within 5 minutes, you can request a call instead. Please don't send Social Security or account numbers.", liveGo: "Invite Brandon", liveWait: "I've invited Brandon. Please keep this window open; I'll tell you when he joins.", liveJoined: "Brandon joined the chat. You're now talking with him, not Anne.", liveJoinedTr: "Brandon joined the chat. You're now talking with him, not Anne. His messages are translated by AI and may contain mistakes.", liveNoJoin: "Brandon hasn't been able to join yet.", liveKeep: "Keep waiting", liveBack: "Back to Anne", liveEnded: "The live chat has ended. You're back with Anne.", liveFail: "I couldn't reach Brandon for a live chat right now.", liveLabel: "Brandon", liveTrLabel: "Brandon · translated by AI", liveOrig: "Original: ", liveEnd: "End live chat", liveNum: "A number may not have translated exactly. Check the original.", ctBad: "Please add your first name, a 10-digit US phone number, a day and a time, and tick the box.",
       noLive: "Brandon can't take a live call right now. ", leadMsg: "Leave your details on our quick form and Brandon will call you back, or call ", openForm: "Open the call-back form",
       match: "Find loans that may fit", docs: "What documents do I need?", reach: "Have Brandon reach out", startOver: "Start over"
     },
@@ -86,7 +89,8 @@
       cfBad: "Escriba su nombre y un número de teléfono de EE. UU. de 10 dígitos, y marque la casilla.",
       ctTitle: "¿Cuándo le conviene que Brandon le llame?", ctNote: "Elija un día y una hora (hora del Este). Es una solicitud, y Brandon le contactará para confirmarla.", dayL: "Elija un día", timeL: "Elija una hora (hora del Este)", email: "Correo electrónico (opcional, para una confirmación)",
       ctConsent: "Acepto que Southern Home Loans me llame a este número sobre mi pregunta. No es un requisito para obtener un préstamo.", ctMail: "Envíenme por correo una confirmación de esta solicitud (en inglés).", sendB: "Solicitar una llamada", sending: "Enviando...",
-      ctOk: "¡Gracias! Le envié a Brandon su solicitud de una llamada el ", ctOk2: ". Él le contactará para confirmarla. También puede llamar al ", ctMailSent: " También le envié una confirmación por correo.", ctMailOff: " Los correos de confirmación aún no están activados, así que no le envié uno.", ctMailNo: " No pude enviarle una confirmación por correo esta vez, pero Brandon ya tiene su solicitud.", ctBad: "Escriba su nombre, un número de teléfono de EE. UU. de 10 dígitos, un día y una hora, y marque la casilla.",
+      ctOk: "¡Gracias! Le envié a Brandon su solicitud de una llamada el ", ctOk2: ". Él le contactará para confirmarla. También puede llamar al ", ctMailSent: " También le envié una confirmación por correo.", ctMailOff: " Los correos de confirmación aún no están activados, así que no le envié uno.", ctMailNo: " No pude enviarle una confirmación por correo esta vez, pero Brandon ya tiene su solicitud.",
+      liveChip: "Chatear con Brandon en vivo", liveIntro: "Puedo invitar a Brandon a este chat. Él es una persona real, no IA, y no habla español: sus mensajes y los suyos se traducirán con inteligencia artificial y pueden tener errores. Puede que no esté disponible ahora; si no se une en 5 minutos, puede solicitar una llamada. No envíe su número de Seguro Social ni números de cuenta.", liveGo: "Invitar a Brandon", liveWait: "Invité a Brandon. Mantenga esta ventana abierta; le avisaré cuando se una.", liveJoined: "Brandon se unió al chat. Ahora habla con él, no con Anne.", liveJoinedTr: "Brandon se unió al chat. Ahora habla con él, no con Anne. Sus mensajes se traducen con IA y pueden tener errores.", liveNoJoin: "Brandon todavía no ha podido unirse.", liveKeep: "Seguir esperando", liveBack: "Volver con Anne", liveEnded: "El chat en vivo terminó. Está de nuevo con Anne.", liveFail: "No pude comunicarme con Brandon para un chat en vivo en este momento.", liveLabel: "Brandon", liveTrLabel: "Brandon · traducido por IA", liveOrig: "Original: ", liveEnd: "Terminar chat en vivo", liveNum: "Es posible que un número no se haya traducido exactamente. Revise el original.", ctBad: "Escriba su nombre, un número de teléfono de EE. UU. de 10 dígitos, un día y una hora, y marque la casilla.",
       noLive: "Brandon no puede atender una llamada en este momento. ", leadMsg: "Deje sus datos en nuestro formulario rápido y Brandon le devolverá la llamada, o llame al ", openForm: "Abrir el formulario",
       match: "Buscar préstamos que podrían servirle", docs: "¿Qué documentos necesito?", reach: "Que Brandon me contacte", startOver: "Empezar de nuevo"
     }
@@ -182,7 +186,7 @@
       : "This isn't an approval, a rate quote or a decision on what you qualify for. Brandon can look at your full situation.";
     var extra = a.where === "out" ? (L === "es" ? "\nPrestamos en los 50 estados y D.C. Los programas de ayuda para el pago inicial de Florida solo aplican en Florida." : "\nWe lend in 50 states and D.C. Florida down payment programs only apply in Florida.") : "";
     say([head].concat(lines).join("\n") + extra + "\n\n" + tail);
-    chips([{ label: t("reach"), pri: true, go: function () { callForm(""); } }, { label: t("docs"), go: docsPicker }, { label: t("startOver"), go: loanMatch }]);
+    chips([{ label: t("reach"), pri: true, go: function () { callForm(""); } }, { label: t("liveChip"), go: liveOffer }, { label: t("docs"), go: docsPicker }, { label: t("startOver"), go: loanMatch }]);
   }
 
   // ---------------------------------------------------------------- document checklists (from the site's Mortgage Process page and VA.gov)
@@ -222,7 +226,7 @@
     else list = d.wage.concat(d.common);
     var head = state.lang === "es" ? d.head + d.names[k] : d.head + (k === "self" ? "self-employed borrower" : k === "general" ? "home loan" : d.names[k]);
     say(head + ":\n" + list.map(function (x) { return "• " + x; }).join("\n") + "\n\n" + (k === "reverse" ? d.revFoot + " " : "") + d.foot);
-    chips([{ label: t("reach"), pri: true, go: function () { callForm(""); } }, { label: t("match"), go: loanMatch }]);
+    chips([{ label: t("reach"), pri: true, go: function () { callForm(""); } }, { label: t("liveChip"), go: liveOffer }, { label: t("match"), go: loanMatch }]);
   }
 
   // ---------------------------------------------------------------- the panel
@@ -253,7 +257,15 @@
       return '<a href="' + clean + '"' + (/southernhl\.co(\/|$)/.test(clean) && !/southernhl\.com/.test(clean) ? ' target="_blank" rel="noopener"' : "") + ">" + clean.replace(/^https:\/\//, "") + "</a>" + rest;
     }).replace(/\(352\) 622-1521|352-622-1521/g, '<a href="' + TEL + '">$&</a>').replace(/bc@southernhl\.co\b/g, '<a href="mailto:bc@southernhl.co">bc@southernhl.co</a>');
   }
-  function bubble(role, text) {
+  function bubble(role, text, extra) {
+    if (role === "agent") {
+      var a = document.createElement("div"); a.className = "shlc-m shlc-a shlc-ag";
+      a.innerHTML = '<span class="shlc-who">' + esc(extra && extra.translated ? t("liveTrLabel") : t("liveLabel")) + '</span>' + linkify(text) +
+        (extra && extra.translated ? '<span class="shlc-orig">' + esc(t("liveOrig") + extra.orig) + '</span>' : "") +
+        (extra && extra.numbersOk === false ? '<span class="shlc-orig">' + esc(t("liveNum")) + '</span>' : "");
+      var ar = document.createElement("div"); ar.className = "shlc-row"; ar.innerHTML = '<span class="shlc-bav">B</span>'; ar.appendChild(a); log.appendChild(ar);
+      log.scrollTop = log.scrollHeight; return a;
+    }
     var d = document.createElement("div"); d.className = "shlc-m " + (role === "user" ? "shlc-u" : "shlc-a");
     d.innerHTML = role === "user" ? esc(text) : linkify(text);
     if (role === "user") { log.appendChild(d); }
@@ -277,16 +289,17 @@
       return { label: c, go: function () { send(c); } };
     }));
   }
-  function render() { log.innerHTML = ""; if (!state.msgs.length) return greet(); state.msgs.forEach(function (m) { bubble(m.role, m.content); }); }
+  function render() { log.innerHTML = ""; if (!state.msgs.length) return greet(); state.msgs.forEach(function (m) { bubble(m.role, m.content, m.x); }); if (state.live && !state.live.done) liveResume(); }
 
   var busy = false;
   function send(text) {
     text = (text || "").trim(); if (!text || busy) return;
     text = text.replace(/\b\d{3}[- ]?\d{2}[- ]?\d{4}\b/g, "[number removed]").replace(/\b(?:\d[ -]?){13,19}\b/g, "[number removed]");
+    if (state.live && !state.live.done) return liveSay(text);
     busy = true; state.msgs.push({ role: "user", content: text }); save(); bubble("user", text);
     var wait = bubble("assistant", ""); wait.innerHTML = '<span class="shlc-dots"><span></span><span></span><span></span></span>';
     var gone = function () { (wait.parentNode.className === "shlc-row" ? wait.parentNode : wait).remove(); };
-    fetch("/api/chat/", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messages: state.msgs.slice(-12), page: location.pathname, sid: state.sid, alerted: state.alerted, lang: state.lang }) })
+    fetch("/api/chat/", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messages: anneHistory().slice(-12), page: location.pathname, sid: state.sid, alerted: state.alerted, lang: state.lang }) })
       .then(function (r) { return r.json(); })
       .then(function (j) {
         gone(); var reply = j.reply || t("wrong") + PHONE + ".";
@@ -298,9 +311,81 @@
       .catch(function () { gone(); bubble("assistant", t("noconn") + PHONE + " / " + APPLY); })
       .then(function () { busy = false; });
   }
+  function anneHistory() { return state.msgs.filter(function (m) { return m.role === "user" || m.role === "assistant"; }); }
   function offerCall(topic) {
     track("chat_call_offer");
-    chips([{ label: t("yesCall"), pri: true, go: function () { callForm(topic); } }, { label: t("noThanks"), go: function () { bubble("assistant", t("noProblem") + PHONE + "."); } }]);
+    chips([{ label: t("yesCall"), pri: true, go: function () { callForm(topic); } }, { label: t("liveChip"), go: liveOffer }, { label: t("noThanks"), go: function () { bubble("assistant", t("noProblem") + PHONE + "."); } }]);
+  }
+  // ---- live chat with Brandon (translated by AI when the visitor writes Spanish) ----
+  var liveTimer = null, liveStart = 0;
+  function liveOffer() {
+    track("chat_live_offer");
+    say(t("liveIntro"));
+    chips([{ label: t("liveGo"), pri: true, go: liveBegin }, { label: t("noThanks"), go: function () { bubble("assistant", t("noProblem") + PHONE + "."); } }]);
+  }
+  function liveBegin() {
+    fetch("/api/live/", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "start", test: TEST, consent: true, lang: state.lang === "es" ? "es" : "en", messages: anneHistory().slice(-12), page: location.pathname }) })
+      .then(function (r) { return r.json(); }).catch(function () { return {}; }).then(function (j) {
+        if (!j.ok) { say(t("liveFail")); return callForm(""); }
+        track("chat_live_start");
+        state.live = { c: j.c, k: j.k, after: 0, created: j.created, joined: false, done: false, nudged: false }; save();
+        say(t("liveWait")); if (j.testLink) bubble("assistant", "Test mode, no email sent. Brandon\u2019s side: " + j.testLink); livePoll();
+      });
+  }
+  function liveResume() { if (!liveTimer) livePoll(); }
+  function liveStop(msg) {
+    if (liveTimer) { clearTimeout(liveTimer); liveTimer = null; }
+    if (state.live) { state.live.done = true; save(); }
+    if (msg) say(msg);
+    state.live = null; save(); try { ta.placeholder = t("ph"); } catch (e) {}
+  }
+  function liveApply(j) {
+    var L = state.live; if (!L || !j || !j.ok) return;
+    (j.msgs || []).forEach(function (m) {
+      if (m.n <= L.after) return; L.after = m.n;
+      if (m.from === "system") {
+        if (m.sys === "joined") { L.joined = true; say(j.lang === "es" ? t("liveJoinedTr") : t("liveJoined")); showEnd(); }
+        else if (/^ended/.test(m.sys)) { liveStop(t("liveEnded")); }
+      } else if (m.from === "agent") {
+        var translated = j.lang !== "en";
+        var x = { translated: translated, orig: m.text, numbersOk: m.numbersOk };
+        state.msgs.push({ role: "agent", content: translated ? m.tr : m.text, x: x }); bubble("agent", translated ? m.tr : m.text, x);
+      }
+    });
+    save();
+  }
+  function showEnd() { chips([{ label: t("liveEnd"), go: function () { liveCall({ action: "end" }); } }]); }
+  function liveCall(body) {
+    var L = state.live; if (!L) return Promise.resolve();
+    body.c = L.c; body.k = L.k; body.after = L.after;
+    return fetch("/api/live/", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json(); }).then(liveApply).catch(function () {});
+  }
+  function liveSay(text) {
+    state.msgs.push({ role: "user", content: text }); save(); bubble("user", text);
+    busy = true; liveCall({ action: "say", text: text }).then(function () { busy = false; });
+  }
+  function livePoll() {
+    var L = state.live; if (!L || L.done) return;
+    if (!liveStart) liveStart = Date.now();
+    if (Date.now() - liveStart > 45 * 60000) return liveStop(t("liveEnded")); // stop polling after 45 minutes
+    var go = function () {
+      if (document.hidden || !state.open) { liveTimer = setTimeout(livePoll, 4000); return; }
+      fetch("/api/live/?c=" + encodeURIComponent(L.c) + "&k=" + encodeURIComponent(L.k) + "&after=" + L.after, { cache: "no-store" })
+        .then(function (r) { return r.status === 404 || r.status === 410 ? { gone: true } : r.json(); })
+        .then(function (j) {
+          if (j.gone) return liveStop(t("liveEnded"));
+          liveApply(j);
+          if (state.live && !state.live.joined && !state.live.nudged && Date.now() - state.live.created > 5 * 60000) {
+            state.live.nudged = true; save(); say(t("liveNoJoin"));
+            chips([{ label: t("yesCall"), pri: true, go: function () { liveCall({ action: "end" }).then(function () { liveStop(""); callForm(""); }); } },
+              { label: t("liveKeep"), go: function () {} },
+              { label: t("liveBack"), go: function () { liveCall({ action: "end" }); } }]);
+          }
+        }).catch(function () {})
+        .then(function () { if (state.live && !state.live.done) liveTimer = setTimeout(livePoll, 3000); });
+    };
+    go();
   }
   function callForm(topic) {
     track("chat_call_yes");
