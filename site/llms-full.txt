@@ -5654,9 +5654,7 @@ Thank you for considering us as your mortgage lender! Below is a typical documen
 
 - Copy of Social Security card
 
-### Self-employed Borrowers
-
-*Own at least 25% of a business, corporation, and/or partnership
+### Salaried Borrowers
 
 - Most recent 30 days of pay stubs for each income source for each applicant
 
@@ -5664,7 +5662,9 @@ Thank you for considering us as your mortgage lender! Below is a typical documen
 
 - Most recent two (2) years of personal federal income tax returns with ALL schedules for each applicant, if filed separately
 
-### Salaried Borrowers
+### Self-employed Borrowers
+
+*Own at least 25% of a business, corporation, and/or partnership
 
 - Most recent two (2) years of business federal income tax returns with ALL schedules for each applicant, if applicable
 
