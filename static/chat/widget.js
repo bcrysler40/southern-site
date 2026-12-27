@@ -5,6 +5,8 @@
   var PHONE = "(352) 622-1521", TEL = "tel:+13526221521", APPLY = "https://southernhl.co";
   var KEY = "shl-chat-v1", state = { open: false, msgs: [], sid: "", alerted: false };
   try { var saved = JSON.parse(sessionStorage.getItem(KEY) || "{}"); if (Array.isArray(saved)) saved = { msgs: saved }; state.msgs = saved.msgs || []; state.sid = saved.sid || ""; state.alerted = !!saved.alerted; } catch (e) {}
+  // #anne-test in the address: a test chat that never emails Brandon
+  if (/anne-test/.test(location.hash)) state.alerted = true;
   if (!state.sid) state.sid = Math.random().toString(36).slice(2) + Date.now().toString(36);
   var save = function () { try { sessionStorage.setItem(KEY, JSON.stringify({ msgs: state.msgs.slice(-30), sid: state.sid, alerted: state.alerted })); } catch (e) {} };
   var track = function (n, p) { try { window.gtag && gtag("event", n, p || {}); } catch (e) {} };
