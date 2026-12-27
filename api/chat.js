@@ -107,8 +107,14 @@ function scrub(text, lang) {
     return line.trim() && !t ? null : t; // a line that was only a removed sentence goes away
   }).filter((x) => x !== null);
   let out = lines.join("\n").replace(/\n{3,}/g, "\n\n").trim();
-  if (dropped)
-    out += (out ? "\n\n" : "") + SCRUB_NOTE[lang === "es" ? "es" : "en"];
+  if (dropped) {
+    const note = SCRUB_NOTE[lang === "es" ? "es" : "en"];
+    const paras = out ? out.split(/\n\s*\n/) : [];
+    // keep a closing question (the call offer) last
+    if (paras.length > 1 && /\?\s*$/.test(paras[paras.length - 1])) paras.splice(paras.length - 1, 0, note);
+    else paras.push(note);
+    out = paras.join("\n\n");
+  }
   return out;
 }
 
