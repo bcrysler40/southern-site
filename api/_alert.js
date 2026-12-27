@@ -38,8 +38,11 @@ async function sendAlert({ kind, messages, page, lead, key }) {
     headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },
     body: JSON.stringify({ from: env.ALERT_FROM || "Anne at southernhl.com <onboarding@resend.dev>", to: [env.ALERT_TO || "bc@southernhl.co"], subject, html }),
   }).catch((e) => ({ ok: false, status: 0, text: async () => e.message }));
-  if (!r.ok) { console.error("alert email", r.status, (await r.text()).slice(0, 300)); return { ok: false, reason: "provider" }; }
-  return { ok: true };
+  if (!r.ok) { console.error("alert email refused", kind, r.status, (await r.text()).slice(0, 300)); return { ok: false, reason: "provider" }; }
+  let id = ""; try { id = (await r.json()).id || ""; } catch (e) {}
+  // status and Resend message ID only, so a missing email can be traced in Resend
+  console.log("alert email accepted", kind, r.status, id);
+  return { ok: true, id };
 }
 
 module.exports = { sendAlert, alertsEnabled: enabled };
