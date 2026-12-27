@@ -50,30 +50,57 @@ async function sendAlert({ kind, messages, page, lead, key }) {
 // Anyone can type any address into a public chat, so real client addresses are refused unless
 // this is the production site AND CLIENT_CONFIRM_ENABLED=true. Everywhere else only bc@southernhl.co.
 const CONFIRM_TEST_TO = ["bc@southernhl.co"];
-let confirmLog = [], confirmTo = new Map(), confirmIp = new Map();
 function confirmAllowed(to) {
   if (CONFIRM_TEST_TO.includes(to)) return true;
   return env.VERCEL_ENV === "production" && env.CLIENT_CONFIRM_ENABLED === "true";
 }
-function confirmCapped(to, ip) {
-  const now = Date.now(), day = 86400_000;
-  confirmLog = confirmLog.filter((t) => now - t < day);
-  const a = (confirmTo.get(to) || []).filter((t) => now - t < day), b = (confirmIp.get(ip) || []).filter((t) => now - t < day);
-  if (a.length >= 1 || b.length >= 2 || confirmLog.length >= Number(env.CONFIRM_DAILY_MAX || 25)) return true;
-  a.push(now); b.push(now); confirmLog.push(now); confirmTo.set(to, a); confirmIp.set(ip, b);
-  return false;
+const CONFIRM_SUBJECT = "Your call request with Southern Home Loans";
+// Daily limits are checked against Resend's own list of sent emails, so they hold across
+// server restarts and instances (no extra storage service). Per visitor IP is in memory only.
+// If the list can't be read, the confirmation is NOT sent (fails closed).
+let confirmIp = new Map();
+async function confirmCappedDurable(to) {
+  const since = Date.now() - 86400_000;
+  let total = 0, mine = 0, before = "";
+  for (let page = 0; page < 5; page++) {
+    const r = await fetch(`https://api.resend.com/emails?limit=100${before ? "&before=" + encodeURIComponent(before) : ""}`, {
+      headers: { Authorization: `Bearer ${env.RESEND_API_KEY}` },
+    }).catch(() => null);
+    if (!r || !r.ok) { console.error("confirm email limit check failed", r ? r.status : 0); return "check_failed"; }
+    const j = await r.json().catch(() => ({}));
+    const list = Array.isArray(j.data) ? j.data : [];
+    let older = false;
+    for (const e of list) {
+      if (new Date(e.created_at).getTime() < since) { older = true; break; }
+      if (e.subject !== CONFIRM_SUBJECT) continue;
+      total++;
+      if ((Array.isArray(e.to) ? e.to : [e.to]).some((a) => String(a).toLowerCase().includes(to))) mine++;
+    }
+    if (older || list.length < 100 || !j.has_more) break;
+    before = list[list.length - 1].id;
+    if (page === 4) return "check_failed"; // too many emails to count in one go: don't send
+  }
+  if (mine >= 1 || total >= Number(env.CONFIRM_DAILY_MAX || 25)) return "limit";
+  return "";
+}
+function ipCapped(ip) {
+  const now = Date.now(), b = (confirmIp.get(ip) || []).filter((t) => now - t < 86400_000);
+  if (b.length >= 2) return true;
+  b.push(now); confirmIp.set(ip, b); return false;
 }
 async function sendConfirmation({ to, day, time, phone, ip }) {
   if (!enabled()) return { ok: false, reason: "off" };
   to = String(to || "").trim().toLowerCase();
   if (!confirmAllowed(to)) { console.log("confirm email blocked: client addresses off"); return { ok: false, reason: "blocked" }; }
-  if (confirmCapped(to, ip || "anon")) return { ok: false, reason: "limit" };
+  if (ipCapped(ip || "anon")) return { ok: false, reason: "limit" };
+  const capped = await confirmCappedDurable(to);
+  if (capped) return { ok: false, reason: capped };
   const text = `Thanks for reaching out to Southern Home Loans, a division of Luminate Bank. You asked for a call from Brandon Crysler (NMLS #162096) on ${day} at ${time}, at ${phone}. If anything needs to change, reply to this email or call 352-622-1521. Please don't send Social Security or account numbers by email.`;
   const html = `<div style="font:15px/1.5 Arial,sans-serif;color:#0c173d"><p style="margin:0">${esc(text)}</p></div>`;
   const r = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ from: env.ALERT_FROM || "Anne at southernhl.com <onboarding@resend.dev>", to: [to], reply_to: "bc@southernhl.co", subject: "Your call request with Southern Home Loans", text, html }),
+    body: JSON.stringify({ from: env.ALERT_FROM || "Anne at southernhl.com <onboarding@resend.dev>", to: [to], reply_to: "bc@southernhl.co", subject: CONFIRM_SUBJECT, text, html }),
   }).catch((e) => ({ ok: false, status: 0, text: async () => e.message }));
   if (!r.ok) { console.error("confirm email refused", r.status, (await r.text()).slice(0, 300)); return { ok: false, reason: "provider" }; }
   let id = ""; try { id = (await r.json()).id || ""; } catch (e) {}
