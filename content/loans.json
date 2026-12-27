@@ -54,6 +54,12 @@
   "img": "/wp-content/uploads/2022/05/FHA-Loans.jpg"
  },
  {
+  "title": "Refinance Loans",
+  "href": "/loans/refinance/",
+  "desc": "Rate-and-term, cash-out, FHA streamline, and VA IRRRL options for homeowners who already have a mortgage.",
+  "img": "/wp-content/uploads/2024/08/couple-sitting-on-couch-reviewing-home-refinance-paperwork.jpg"
+ },
+ {
   "title": "VA Loans",
   "href": "/loans/va-loans/",
   "desc": "Get a FREE quote on a VA Loan & save thousands of dollars per year.",
@@ -106,5 +112,11 @@
   "href": "/loans/pilot-mortgage-loans/",
   "desc": "No mortgage insurance up to $2 million, and qualify on guaranteed hours times your current contract rate.",
   "img": "/wp-content/uploads/2025/03/newly-builthome.jpg"
+ },
+ {
+  "title": "Hard Money & Private Money Loans",
+  "href": "/loans/hard-money-loans/",
+  "desc": "Fast, asset-based financing for real estate investors. All property types considered, no minimum credit score, and closings in 2 to 3 weeks.",
+  "img": "/wp-content/uploads/2023/12/fix-and-flip.jpg"
  }
 ]
