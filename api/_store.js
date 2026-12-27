@@ -34,15 +34,19 @@ async function putJSON(pathname, data, { ifMatch, ttlDays } = {}) {
   return { ok: true };
 }
 
-// Read, change and write back, retrying if someone else wrote in between.
+// Read, change and write back. Tries a conditional write first so two people writing at once
+// don't overwrite each other; if Blob won't match the read's version tag, writes anyway (last attempt).
 async function update(pathname, fn) {
-  for (let i = 0; i < 4; i++) {
+  const tags = (e) => [e, e.replace(/^W\//, "").replace(/"/g, "")];
+  for (let i = 0; i < 5; i++) {
     const cur = await getJSON(pathname);
     if (!cur) return null;
     const next = await fn(cur.data);
     if (next === undefined) return cur.data;
-    const w = await putJSON(pathname, next, { ifMatch: cur.etag });
+    const tag = i < 4 ? tags(cur.etag)[i % 2] : "";
+    const w = await putJSON(pathname, next, tag ? { ifMatch: tag } : {});
     if (!w.conflict) return next;
+    if (i === 0) console.log("blob write conflict, retrying");
   }
   throw new Error("blob busy");
 }
