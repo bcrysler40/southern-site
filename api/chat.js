@@ -123,10 +123,10 @@ module.exports = async (req, res) => {
   const userText = history.filter((m) => m.role === "user").slice(-2).map((m) => m.content).join(" ");
   // search each question in the latest message on its own, then the conversation as a whole
   const last = history[history.length - 1].content;
-  const parts = last.split(/[?.!\n]+/).map((x) => x.trim()).filter((x) => tok(x).length);
+  const parts = last.split(/[?.!\n]+|,\s*(?:and|or|also|plus)\s+/i).map((x) => x.trim()).filter((x) => tok(x).length);
   const seen = new Set(), found = [];
   const add = (list, n) => { for (const d of list) { if (found.length >= 8 || n <= 0) break; if (!seen.has(d)) { seen.add(d); found.push(d); n--; } } };
-  if (parts.length > 1) for (const q of parts.slice(0, 3)) add(search(q, page), 2);
+  if (parts.length > 1) for (const q of parts.slice(0, 4)) add(search(q, page), 2);
   add(search(userText, page), 8);
   const site = KB.core + "\n\n" + found.map((d, i) => `[${i + 1}] ${d.title} (${d.url})\n${d.text}`).join("\n\n");
   const messages = [{ role: "system", content: `${RULES}\n\nSITE INFORMATION (from southernhl.com):\n${site}` }, ...history];
