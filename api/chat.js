@@ -92,8 +92,8 @@ const SCORE_NUM = /\b(scores?|puntajes?|puntuaci[oó]n|puntuaciones)\b[^.!?\n]{0
 const MONEY_NEAR = /\$\s?\d[\d,.]*\s*(k|m|million|thousand)?[^.!?\n]{0,40}(per month|a month|\/mo|monthly|payment|down|closing cost|fee|al mes|mensual|pago|enganche|cuota|costos? de cierre|tarifa)/i;
 const BAD = (s) => NUM_PCT.test(s) || MONEY_NEAR.test(s) || NO_DOWN.test(s) || NO_DOWN_ES.test(s) || OWN_NUMBERS.test(s) || OWN_NUMBERS_ES.test(s) || SCORE_NUM.test(s);
 const SCRUB_NOTE = {
-  en: "I can't quote rates, payments, down payment amounts or credit score cutoffs, or say whether your own numbers are enough. Brandon can look at your full situation and give you real answers.",
-  es: "No puedo dar tasas, pagos, montos de pago inicial ni puntajes de crédito mínimos, ni decir si sus números son suficientes. Brandon puede revisar su situación completa y darle respuestas reales.",
+  en: "I can't give figures like amounts, rates, payments or minimum credit scores, or say whether your own numbers are enough. The program pages on southernhl.com have the details, and it's always best to check with Brandon, because he has the up-to-date guidelines.",
+  es: "No puedo dar cifras como montos, tasas, pagos o puntajes de crédito mínimos, ni decir si sus números son suficientes. Las páginas de los programas en southernhl.com tienen los detalles, y siempre es mejor consultar con Brandon, porque él tiene las pautas más actualizadas.",
 };
 function scrub(text, lang) {
   let dropped = false;
