@@ -55,8 +55,8 @@ LEGAL_NAME = "Southern Home Loans, a division of Luminate Bank"
 LINKEDIN_COMPANY = "https://www.linkedin.com/company/southern-home-team-luminate-home-loans/"
 PERSON_ID = DOMAIN + "/author/brandon/"
 ORG_ID = DOMAIN + "/#organization"
-ORG_DESC = (f"{LEGAL_NAME} (NMLS #{LUMINATE_NMLS}), is a mortgage lender based in Ocala, Florida, serving homebuyers and homeowners "
-            "in Ocala, Marion County and across Florida with FHA, VA, USDA, conventional, construction-to-permanent, land, reverse mortgage "
+ORG_DESC = (f"{LEGAL_NAME} (NMLS #{LUMINATE_NMLS}), is a nationwide mortgage lender based in Ocala, Florida. It serves homebuyers and homeowners "
+            "in Ocala, Marion County and all of Florida, and lends in 50 states and D.C., with FHA, VA, USDA, conventional, construction-to-permanent, land, reverse mortgage "
             "and down payment assistance loans. Equal Housing Lender.")
 PERSON_DESC = (f"Brandon Crysler (NMLS #162096) is Branch Manager and a loan officer at {LEGAL_NAME} (NMLS #{LUMINATE_NMLS}) in Ocala, Florida.")
 PERSON_PAGES = {"/", "/about/", "/author/brandon/"}   # pages that carry a full Person node for Brandon
