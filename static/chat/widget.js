@@ -296,7 +296,10 @@
     text = (text || "").trim(); if (!text || busy) return;
     text = text.replace(/\b\d{3}[- ]?\d{2}[- ]?\d{4}\b/g, "[number removed]").replace(/\b(?:\d[ -]?){13,19}\b/g, "[number removed]");
     if (state.live && !state.live.done) return liveSay(text);
-    busy = true; state.offer = null; state.msgs.push({ role: "user", content: text }); save(); bubble("user", text);
+    busy = true; state.offer = null; state.msgs.push({ role: "user", content: text }); save();
+    // buttons under earlier answers no longer apply once the visitor asks something new
+    Array.prototype.forEach.call(log.querySelectorAll(".shlc-chips"), function (el) { el.remove(); });
+    bubble("user", text);
     var wait = bubble("assistant", ""); wait.innerHTML = '<span class="shlc-dots"><span></span><span></span><span></span></span>';
     var gone = function () { (wait.parentNode.className === "shlc-row" ? wait.parentNode : wait).remove(); };
     fetch("/api/chat/", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messages: anneHistory().slice(-12), page: location.pathname, sid: state.sid, alerted: state.alerted, lang: state.lang }) })
