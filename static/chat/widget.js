@@ -45,7 +45,7 @@
 
   var root = document.createElement("div"); root.className = "shlc";
   root.innerHTML = '<button class="shlc-btn" type="button" aria-label="Chat with Anne, the AI home loan assistant"><img src="' + AVATAR + '" alt="" width="38" height="38">Questions? Ask Anne</button>' +
-    '<div class="shlc-panel" role="dialog" aria-label="Anne, the Southern Home Loans AI assistant"><div class="shlc-hd"><img class="shlc-av" src="' + AVATAR + '" alt="Anne, AI assistant" width="42" height="42"><div><b>Anne · AI Assistant</b><small>Southern Home Loans · answers come from southernhl.com</small></div><button class="shlc-x" type="button" aria-label="Close">×</button></div>' +
+    '<div class="shlc-panel" role="dialog" aria-label="Anne, the Southern Home Loans AI assistant"><div class="shlc-hd"><img class="shlc-av" src="' + AVATAR + '" alt="Anne, AI assistant" width="42" height="42"><div><b>Anne · SHL AI Assistant</b><small>Southern Home Loans · answers come from southernhl.com</small></div><button class="shlc-x" type="button" aria-label="Close">×</button></div>' +
     '<div class="shlc-note">Anne is an AI assistant, not a person or a loan officer. She can\'t quote rates or approve loans. Please don\'t type Social Security, account or other sensitive numbers. Financing questions may be shared with Brandon Crysler so he can follow up.</div>' +
     '<div class="shlc-log" aria-live="polite"></div>' +
     '<form class="shlc-in"><textarea rows="1" maxlength="1000" placeholder="Ask about FHA, VA, down payment help..." aria-label="Your question"></textarea><button type="submit">Send</button></form>' +
@@ -74,7 +74,7 @@
     log.appendChild(w); log.scrollTop = log.scrollHeight; return w;
   }
   function greet() {
-    bubble("assistant", "Hi, I'm Anne, the Southern Home Loans AI assistant. I can answer general questions about home loans and our programs. What can I help you with?");
+    bubble("assistant", "Hi, I'm Anne, the SHL AI assistant. I can answer general questions about home loans and our programs. What can I help you with?");
     chips(["What loans do you offer?", "Do you offer down payment help?", "How do VA loans work?", "Do you do reverse mortgages?"].map(function (q) { return { label: q, go: function () { send(q); } }; }));
   }
   function render() { log.innerHTML = ""; if (!state.msgs.length) return greet(); state.msgs.forEach(function (m) { bubble(m.role, m.content); }); }

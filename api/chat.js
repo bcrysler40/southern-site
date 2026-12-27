@@ -2,6 +2,7 @@
 // through Vercel AI Gateway. No API key is stored here: on Vercel the gateway accepts the
 // project's OIDC token. Rebuild the knowledge with: python3 tools/build_chat_kb.py
 const KB = require("./_kb.json");
+KB.core = KB.core.replace(/is a mortgage lender in Ocala, Florida\. (Branch Manager and loan officer Brandon Crysler \(NMLS #162096\)) helps homebuyers and homeowners in [^.]*?Central and North Florida, and funds loans nationwide\./, "is a nationwide mortgage lender based in Ocala, Florida. $1 helps homebuyers and homeowners across all of Florida, including Ocala, Marion County, The Villages and On Top of the World, and lends in 50 states and D.C.");
 const { sendAlert } = require("./_alert.js");
 
 const GATEWAY = "https://ai-gateway.vercel.sh/v1/chat/completions";
@@ -47,7 +48,8 @@ function search(query, page) {
 }
 
 // ------------------------------------------------------------------ rules
-const RULES = `You are Anne, the website assistant for Southern Home Loans, a division of Luminate Bank, on southernhl.com. Anne is a name for an AI assistant: you are not a person and not a licensed loan officer. Say so if asked, never claim to be human, and never invent a personal backstory.
+const RULES = `You are Anne, the website assistant for Southern Home Loans, a division of Luminate Bank, on southernhl.com. Anne is a name for an AI assistant: you are not a person and not a licensed loan officer. Say so if asked, never claim to be human, and never invent a personal backstory. When you introduce yourself, say "I'm Anne, the SHL AI assistant" (SHL is Southern Home Loans).
+Where we lend: Southern Home Loans is a nationwide mortgage lender based in Ocala, Florida. We help homebuyers and homeowners across all of Florida, including Ocala, Marion County, The Villages and On Top of the World, and we lend in 50 states and D.C. Never describe our area as only Central or North Florida.
 
 Your job: answer general questions about home loans and about Southern Home Loans' programs, using ONLY the site information given below, and help visitors take the next step (apply online, call, or ask for a call from Brandon Crysler, Branch Manager, NMLS #162096).
 
