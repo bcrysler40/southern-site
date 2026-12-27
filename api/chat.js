@@ -90,7 +90,9 @@ const OWN_NUMBERS = /\byour\b[^.!?\n]{0,40}\b(score|income|debt|credit|salary|pa
 const OWN_NUMBERS_ES = /\b(su|tu|sus|tus)\b[^.!?\n]{0,40}\b(puntaje|puntuaci[oó]n|ingresos?|deudas?|cr[eé]dito|salario|sueldo)\b[^.!?\n]{0,60}\b(cumple|califica\w*|suficiente|alcanza|por encima|por debajo|elegible|bueno|buena|aceptable|promedio|t[ií]pic\w*|m[ií]nimo|requisito)\b/i;
 const SCORE_NUM = /\b(scores?|puntajes?|puntuaci[oó]n|puntuaciones)\b[^.!?\n]{0,30}\b[3-8]\d{2}\b|\b[3-8]\d{2}\b[^.!?\n]{0,25}\b(scores?|puntajes?|puntuaci[oó]n)\b/i;
 const MONEY_NEAR = /\$\s?\d[\d,.]*\s*(k|m|million|thousand)?[^.!?\n]{0,40}(per month|a month|\/mo|monthly|payment|down|closing cost|fee|al mes|mensual|pago|enganche|cuota|costos? de cierre|tarifa)/i;
-const BAD = (s) => NUM_PCT.test(s) || MONEY_NEAR.test(s) || NO_DOWN.test(s) || NO_DOWN_ES.test(s) || OWN_NUMBERS.test(s) || OWN_NUMBERS_ES.test(s) || SCORE_NUM.test(s);
+// any dollar amount, or "N million / thousand", is a figure (Brandon: "No figures")
+const MONEY_ANY = /\$\s?\d|\b\d[\d,.]*\s?(k\b|million|mill[oó]n(es)?|thousand|mil d[oó]lares)/i;
+const BAD = (s) => NUM_PCT.test(s) || MONEY_ANY.test(s) || MONEY_NEAR.test(s) || NO_DOWN.test(s) || NO_DOWN_ES.test(s) || OWN_NUMBERS.test(s) || OWN_NUMBERS_ES.test(s) || SCORE_NUM.test(s);
 const SCRUB_NOTE = {
   en: "I can't give figures like amounts, rates, payments or minimum credit scores, or say whether your own numbers are enough. The program pages on southernhl.com have the details, and it's always best to check with Brandon, because he has the up-to-date guidelines.",
   es: "No puedo dar cifras como montos, tasas, pagos o puntajes de crédito mínimos, ni decir si sus números son suficientes. Las páginas de los programas en southernhl.com tienen los detalles, y siempre es mejor consultar con Brandon, porque él tiene las pautas más actualizadas.",
@@ -108,6 +110,46 @@ function scrub(text, lang) {
   if (dropped)
     out += (out ? "\n\n" : "") + SCRUB_NOTE[lang === "es" ? "es" : "en"];
   return out;
+}
+
+// ------------------------------------------------------------------ language of a message
+const ES_W = /[¿¡ñ]|\b(hola|gracias|pr[eé]stamos?|casas?|quiero|puedo|c[oó]mo|necesito|cr[eé]dito|tengo|tienen|ustedes|usted|para|los|las|del|qu[eé]|cu[aá]nto|d[oó]nde|hipoteca|comprar|vivienda|ayuda|pago|estados?|cuenta|bancarios?|soy|es|con|una?|el)\b/gi;
+const EN_W = /\b(the|what|how|can|do|does|is|are|my|i|you|your|loan|loans|for|with|have|need|want|about|tell|me|a|an|of|to)\b/gi;
+function langOf(t, fallback) {
+  const es = (String(t).match(ES_W) || []).length, en = (String(t).match(EN_W) || []).length;
+  return es > en ? "es" : en > es ? "en" : fallback;
+}
+
+// ------------------------------------------------------------------ link the loan's own page
+// Brandon: no figures, "direct them to the page that has the information". If Anne talks about a loan
+// and didn't link its page, add the link.
+const PAGES = [
+  [/\bpilots?\b|\bpilotos?\b/i, "/loans/pilot-mortgage-loans/"],
+  [/\battorneys?\b|\blawyers?\b|\babogad/i, "/loans/attorney-mortgage-loans/"],
+  [/\bVA\b/, "/loans/va-loans/"],
+  [/\bveterans?\b|\bveteranos?\b|\bmilitar/i, "/loans/va-loans/"],
+  [/\bFHA\b/, "/loans/fha-loans/"],
+  [/\bUSDA\b|\bRHS\b|\brural\b/i, "/loans/usda-loans/"],
+  [/\bDSCR\b|\brental (property|properties|investor|investment)|\binvestors?\b|\binvestment propert|\binversionistas?\b|\binversi[oó]n\b|\balquiler/i, "/dscr-loan-florida/"],
+  [/\bbank[- ]statements?\b|\bestados? de cuenta|\bself[- ]employed\b|\btrabaj\w+ por cuenta propia|\baut[oó]nomo/i, "/portfolio-products/"],
+  [/\breverse mortgage|\bhipoteca inversa|\bHECM\b/i, "/loans/reverse-mortgage/"],
+  [/\bjumbo\b/i, "/loans/jumbo-loans/"],
+  [/\b203\s?\(?k\)?/i, "/loans/203k-loans/"],
+  [/\bconstruction loans?\b|\bbuild(ing)? (a|my|our) (home|house)\b|\bconstrucci[oó]n\b/i, "/loans/construction-loans/"],
+  [/\b(lot|land) loans?\b|\bterrenos?\b/i, "/loans/lot-and-land-loans/"],
+  [/\bhard money\b|\bprivate money\b/i, "/loans/hard-money-loans/"],
+  [/\bmanufactured\b|\bmobile home\b|\bcasa m[oó]vil|\bprefabricad/i, "/loans/manufactured-home-financing/"],
+  [/\bhobby farm|\bacreage\b|\bgranja/i, "/loans/hobby-farm-loans/"],
+  [/\bdown payment (help|assistance)\b|\bHometown Heroes\b|\bLuminate Path\b|\bayuda para el pago inicial|\bpago inicial/i, "/loans/down-payment-assistance/"],
+  [/\brefinanc|\brefi\b|\brefinanciar/i, "/loans/refinance/"],
+];
+const LINK_LINE = { en: "You'll find the details on this page: ", es: "Encontrará los detalles en esta página: " };
+function addPageLinks(text, asked, lang) {
+  const want = [];
+  for (const [re, path] of PAGES) if (re.test(asked) && !want.includes(path)) want.push(path);
+  const missing = want.filter((p) => !text.includes("southernhl.com" + p)).slice(0, 2);
+  if (!missing.length) return text;
+  return text + "\n\n" + missing.map((p) => LINK_LINE[lang] + "https://southernhl.com" + p).join("\n");
 }
 
 // ------------------------------------------------------------------ "where do I stand?"
@@ -155,7 +197,7 @@ module.exports = async (req, res) => {
     return res.status(400).json({ error: "messages must end with a user message" });
   const page = typeof body.page === "string" ? body.page.slice(0, 200) : "";
   const lastText = String(history[history.length - 1].content || "");
-  const lang = body.lang === "es" || /[¿¡ñ]|\b(hola|gracias|préstamo|prestamo|casa|quiero|puedo|cómo|como|necesito|crédito|tengo)\b/i.test(lastText) && !/\b(the|what|how|can|do|is)\b/i.test(lastText) ? "es" : "en";
+  const lang = langOf(lastText, body.lang === "es" ? "es" : "en");
 
   const userText = history.filter((m) => m.role === "user").slice(-2).map((m) => m.content).join(" ");
   // search each question in the latest message on its own, then the conversation as a whole
@@ -172,7 +214,7 @@ module.exports = async (req, res) => {
   // "Where do I stand?" Anne can't see loan files: no assessment, she asks for name, phone and a good
   // time, and the request goes to Brandon only when the visitor sends that form (api/notify.js).
   if (STATUS.test(lastText) || STATUS_ES.test(lastText))
-    return res.status(200).json({ reply: STATUS_REPLY[lang], offerCall: true, status: true, notified: false });
+    return res.status(200).json({ reply: STATUS_REPLY[lang], offerCall: true, status: true, notified: false, lang });
 
   const token = req.headers["x-vercel-oidc-token"] || process.env.VERCEL_OIDC_TOKEN || process.env.AI_GATEWAY_API_KEY;
   if (!token) return res.status(503).json({ reply: "The assistant isn't available right now. Please call (352) 622-1521 or apply at https://southernhl.co." });
@@ -190,6 +232,7 @@ module.exports = async (req, res) => {
     const cut = text.split("[[OFFER_CALL]]");
     text = (cut[0].trim() || cut.slice(1).join(" ")).replace(/\[\[OFFER_CALL\]\]/g, "").trim();
     text = scrub(text, lang);
+    text = addPageLinks(text, lastText, lang);
     // Brandon asked to be told when someone asks about financing: email him once per chat (if alerts are on)
     let notified = false;
     if (offerCall && !body.alerted) {
@@ -197,7 +240,7 @@ module.exports = async (req, res) => {
       const a = await sendAlert({ kind: "question", key: sid || null, page, messages: [...history, { role: "assistant", content: text }] }).catch(() => ({ ok: false }));
       notified = !!a.ok;
     }
-    return res.status(200).json({ reply: text, offerCall, notified });
+    return res.status(200).json({ reply: text, offerCall, notified, lang });
   } catch (e) {
     console.error("chat error", e.message);
     return res.status(502).json({ reply: "Sorry, I couldn't answer just now. Please try again, call (352) 622-1521, or apply at https://southernhl.co." });

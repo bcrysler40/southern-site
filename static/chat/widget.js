@@ -6,7 +6,7 @@
   // the /anne/ page (home screen app) shows the chat full screen
   var FULL = !!window.SHL_ANNE_FULL;
   var KEY = "shl-chat-v1", state = { open: false, msgs: [], sid: "", alerted: false, lang: "" };
-  try { var saved = JSON.parse((FULL ? localStorage : sessionStorage).getItem(KEY) || "{}"); if (Array.isArray(saved)) saved = { msgs: saved }; state.msgs = saved.msgs || []; state.sid = saved.sid || ""; state.alerted = !!saved.alerted; state.lang = saved.lang || ""; state.live = saved.live || null; } catch (e) {}
+  try { var saved = JSON.parse((FULL ? localStorage : sessionStorage).getItem(KEY) || "{}"); if (Array.isArray(saved)) saved = { msgs: saved }; state.msgs = saved.msgs || []; state.sid = saved.sid || ""; state.alerted = !!saved.alerted; state.lang = saved.lang || ""; state.live = saved.live || null; state.offer = saved.offer || null; } catch (e) {}
   // #anne-test in the address: a test chat that never emails Brandon
   var TEST = /anne-test/.test(location.hash);
   if (/anne-test/.test(location.hash)) state.alerted = true;
@@ -14,7 +14,7 @@
   if (/[?&#]lang=es\b|#es\b/.test(location.search + location.hash)) state.lang = "es";
   if (!state.lang) { var nl = (navigator.languages && navigator.languages[0]) || navigator.language || ""; state.lang = /^es\b/i.test(nl) ? "es" : "en"; }
   if (!state.sid) state.sid = Math.random().toString(36).slice(2) + Date.now().toString(36);
-  var save = function () { try { (FULL ? localStorage : sessionStorage).setItem(KEY, JSON.stringify({ msgs: state.msgs.slice(-60), sid: state.sid, alerted: state.alerted, lang: state.lang, live: state.live })); } catch (e) {} };
+  var save = function () { try { (FULL ? localStorage : sessionStorage).setItem(KEY, JSON.stringify({ msgs: state.msgs.slice(-60), sid: state.sid, alerted: state.alerted, lang: state.lang, live: state.live, offer: state.offer })); } catch (e) {} };
   var track = function (n, p) { try { window.gtag && gtag("event", n, p || {}); } catch (e) {} };
 
   var css = "\
@@ -52,7 +52,7 @@
 .shlc-lang{margin-left:auto;background:none;border:1px solid #3c4a7a;color:#fff;border-radius:999px;padding:3px 9px;font:600 12px system-ui,sans-serif;cursor:pointer}.shlc-lang+.shlc-x{margin-left:4px}\
 .shlc-full .shlc-btn{display:none}.shlc-full .shlc-panel{display:flex;inset:0;right:0;bottom:0;width:100%;max-width:100%;height:100%;max-height:100%;border-radius:0}.shlc-full .shlc-x{display:none}\
 .shlc-full .shlc-panel{top:var(--anne-bar,0px);height:calc(100dvh - var(--anne-bar,0px));max-height:calc(100dvh - var(--anne-bar,0px))}\
-@media (max-width:720px){.shlc-btn{bottom:84px;right:12px;padding:11px 14px 11px 12px}.shlc-panel{right:0;bottom:0;width:100vw;max-width:100vw;height:100%;max-height:100%;border-radius:0}}";
+@media (max-width:720px){.shlc-btn{bottom:84px;right:12px;padding:11px 14px 11px 12px}.shlc-panel{left:0;right:0;bottom:0;width:auto;max-width:none;height:100%;max-height:100%;border-radius:0}}";
 
   var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
@@ -276,7 +276,7 @@
   function say(text) { state.msgs.push({ role: "assistant", content: text }); save(); bubble("assistant", text); }
   function chips(list) {
     var w = document.createElement("div"); w.className = "shlc-chips";
-    list.forEach(function (c) { var b = document.createElement("button"); b.type = "button"; b.className = "shlc-chip" + (c.pri ? " pri" : ""); b.textContent = c.label; b.onclick = function () { w.remove(); c.go(); }; w.appendChild(b); });
+    list.forEach(function (c) { var b = document.createElement("button"); b.type = "button"; b.className = "shlc-chip" + (c.pri ? " pri" : ""); b.textContent = c.label; b.onclick = function () { w.remove(); if (state.offer) { state.offer = null; save(); } c.go(); }; w.appendChild(b); });
     log.appendChild(w); log.scrollTop = log.scrollHeight; return w;
   }
   function greet() {
@@ -289,14 +289,14 @@
       return { label: c, go: function () { send(c); } };
     }));
   }
-  function render() { log.innerHTML = ""; if (!state.msgs.length) return greet(); state.msgs.forEach(function (m) { bubble(m.role, m.content, m.x); }); if (state.live && !state.live.done) liveResume(); }
+  function render() { log.innerHTML = ""; if (!state.msgs.length) return greet(); state.msgs.forEach(function (m) { bubble(m.role, m.content, m.x); }); if (state.live && !state.live.done) liveResume(); else if (state.offer) offerCall(state.offer.topic); }
 
   var busy = false;
   function send(text) {
     text = (text || "").trim(); if (!text || busy) return;
     text = text.replace(/\b\d{3}[- ]?\d{2}[- ]?\d{4}\b/g, "[number removed]").replace(/\b(?:\d[ -]?){13,19}\b/g, "[number removed]");
     if (state.live && !state.live.done) return liveSay(text);
-    busy = true; state.msgs.push({ role: "user", content: text }); save(); bubble("user", text);
+    busy = true; state.offer = null; state.msgs.push({ role: "user", content: text }); save(); bubble("user", text);
     var wait = bubble("assistant", ""); wait.innerHTML = '<span class="shlc-dots"><span></span><span></span><span></span></span>';
     var gone = function () { (wait.parentNode.className === "shlc-row" ? wait.parentNode : wait).remove(); };
     fetch("/api/chat/", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messages: anneHistory().slice(-12), page: location.pathname, sid: state.sid, alerted: state.alerted, lang: state.lang }) })
@@ -304,7 +304,8 @@
       .then(function (j) {
         gone(); var reply = j.reply || t("wrong") + PHONE + ".";
         state.msgs.push({ role: "assistant", content: reply }); save();
-        bubble("assistant", reply);
+        if ((j.lang === "es" || j.lang === "en") && j.lang !== state.lang) { state.lang = j.lang; save(); build(); render(); } // a Spanish question gets Spanish buttons
+        else bubble("assistant", reply);
         if (j.notified) { state.alerted = true; save(); bubble("assistant", t("notified")); }
         if (j.status) callForm(text);
         else if (j.offerCall) offerCall(text);
@@ -315,6 +316,7 @@
   function anneHistory() { return state.msgs.filter(function (m) { return m.role === "user" || m.role === "assistant"; }); }
   function offerCall(topic) {
     track("chat_call_offer");
+    state.offer = { topic: String(topic || "").slice(0, 300) }; save();
     chips([{ label: t("yesCall"), pri: true, go: function () { callForm(topic); } }, { label: t("liveChip"), go: liveOffer }, { label: t("noThanks"), go: function () { bubble("assistant", t("noProblem") + PHONE + "."); } }]);
   }
   // ---- live chat with Brandon (translated by AI when the visitor writes Spanish) ----
