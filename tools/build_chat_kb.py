@@ -10,7 +10,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.path.join(ROOT, "site")
 OUT = os.path.join(ROOT, "api", "_kb.json")
 DOMAIN = "https://southernhl.com"
-SKIP = re.compile(r"^/(404|author|category|blog/?$|privacy-policy|cip-disclosure|wp-content|downloads|assets)")
+SKIP = re.compile(r"^/(404|author|category|blog/?$|privacy-policy|cip-disclosure|wp-content|downloads|assets|anne)")
 MAX = 1400
 
 def text_of(fragment):
