@@ -512,6 +512,7 @@ function goQuote(){{var q=document.getElementById('quote');if(q){{q.scrollIntoVi
   setTimeout(go,3500);
 }})();
 </script>
+<script defer src="/chat/widget.js"></script>
 </body></html>"""
 
 # per-page quote form heading: url -> (title, subtitle)
@@ -928,6 +929,10 @@ def build():
     import llms_full
     llms_full.write_llms_full(OUT, LEGAL_NAME, LUMINATE_NMLS, NMLS, PHONE, ", ".join(ADDRESS), APPLY)
     print(f"built {len(PAGES)} pages, {len(used)} images ({missing} missing)")
+    # Website chat assistant: refresh its knowledge (api/_kb.json) from the pages just built
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("build_chat_kb", os.path.join(ROOT, "tools", "build_chat_kb.py"))
+    kb = importlib.util.module_from_spec(spec); spec.loader.exec_module(kb); kb.main()
 
 def optimize_images(used, max_w=1600, max_bytes=300_000):
     """Make web-sized copies of heavy photos and point <img src> / backgrounds at them.

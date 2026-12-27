@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0c173d">
+<title>Live chat · Southern Home Loans</title>
+<link rel="icon" type="image/png" href="/anne/icon-192.png">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#0c173d;background:#f5f7fb}
+.app{display:flex;flex-direction:column;height:100dvh}
+header{background:#0c173d;color:#fff;padding:10px 14px;padding-top:max(10px,env(safe-area-inset-top));display:flex;align-items:center;gap:10px}
+header b{display:block;font-size:16px}header small{color:#b9c3dd;font-size:12px}
+header button{margin-left:auto;background:none;border:1px solid #5b6a92;color:#fff;border-radius:8px;padding:6px 10px;font-size:13px}
+.note{background:#fff7e0;border-bottom:1px solid #f0dfa6;font-size:12px;padding:8px 14px}
+.log{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+.m{max-width:86%;padding:8px 11px;border-radius:14px;background:#fff;border:1px solid #e3e8f2;white-space:pre-wrap;word-wrap:break-word}
+.m.me{align-self:flex-end;background:#0c173d;color:#fff;border-color:#0c173d}
+.m.v{align-self:flex-start}
+.m .who{display:block;font-size:11px;font-weight:700;color:#0e8f8d;margin-bottom:2px}.m.me .who{color:#8fe3e1}
+.m .orig{display:block;font-size:12px;color:#4a5675;margin-top:5px;border-top:1px dashed #d7deea;padding-top:4px}.m.me .orig{color:#c9d2ea;border-color:#3b4a75}
+.m .warn{display:block;font-size:12px;color:#9a5b00;margin-top:4px}
+.sys{align-self:center;font-size:12px;color:#4a5675;text-align:center;padding:2px 8px}
+details{background:#fff;border:1px solid #e3e8f2;border-radius:12px;padding:8px 11px;font-size:13px}details p{margin:6px 0}
+form{display:flex;gap:8px;padding:10px;padding-bottom:max(10px,env(safe-area-inset-bottom));background:#fff;border-top:1px solid #e3e8f2}
+textarea{flex:1;resize:none;border:1px solid #cfd6e6;border-radius:10px;padding:9px 10px;font:16px system-ui,sans-serif;max-height:110px}
+form button{background:#17c7c4;border:0;border-radius:10px;padding:0 16px;font-weight:700;color:#0c173d;font-size:15px}
+form button:disabled{opacity:.5}
+.err{padding:30px 20px;text-align:center}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header><div><b>Live chat with a website visitor</b><small id="sub">Connecting...</small></div><button id="end" type="button" hidden>End chat</button></header>
+  <div class="note" id="note">Messages are translated by AI and can contain mistakes. Check the original under each message. For rates, terms or disclosures, use a bilingual person or an interpreter.</div>
+  <div class="log" id="log"></div>
+  <form id="f"><textarea id="t" rows="1" placeholder="Type your reply in English" aria-label="Your reply"></textarea><button id="b" type="submit">Send</button></form>
+</div>
+<script>
+(function () {
+  var p = new URLSearchParams(location.hash.slice(1)), c = p.get("c") || "", k = p.get("k") || "";
+  var log = document.getElementById("log"), ta = document.getElementById("t"), btn = document.getElementById("b"), sub = document.getElementById("sub");
+  var after = 0, lang = "en", ended = false, timer = null, last = Date.now(), seen = {};
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (x) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[x]; }); }
+  function fail(msg) { document.getElementById("app").innerHTML = '<div class="err"><b>' + esc(msg) + '</b><p>Call the visitor back, or check your email for a newer chat.</p></div>'; }
+  if (!/^[a-f0-9]{32}$/.test(c) || k.length < 20) return fail("This chat link isn't complete.");
+  var langName = function () { return lang === "es" ? "Spanish" : "English"; };
+  function sys(text) { var d = document.createElement("div"); d.className = "sys"; d.textContent = text; log.appendChild(d); }
+  function add(m) {
+    if (seen[m.n]) return; seen[m.n] = 1;
+    if (m.from === "system") {
+      if (m.sys === "joined") sys("You joined. The visitor sees that you're here.");
+      else if (m.sys === "ended_agent") { sys("You ended the chat."); endUI(); }
+      else if (m.sys === "ended_visitor") { sys("The visitor ended the chat."); endUI(); }
+      return;
+    }
+    var mine = m.from === "agent", d = document.createElement("div");
+    d.className = "m " + (mine ? "me" : "v");
+    var translated = lang !== "en";
+    if (mine) d.innerHTML = '<span class="who">You</span>' + esc(m.text) + (translated ? '<span class="orig">Sent in Spanish: ' + esc(m.tr) + '</span>' : "");
+    else d.innerHTML = '<span class="who">Visitor' + (translated ? " · translated from Spanish" : "") + '</span>' + esc(translated ? m.tr : m.text) + (translated ? '<span class="orig">Spanish original: ' + esc(m.text) + '</span>' : "");
+    if (m.numbersOk === false) d.innerHTML += '<span class="warn">A number may not have come through exactly. Check the original.</span>';
+    log.appendChild(d);
+  }
+  function apply(j) {
+    if (!j || !j.ok) {
+      if (j && j.reason === "expired") return fail("This chat link has expired.");
+      return fail("This chat link isn't valid.");
+    }
+    lang = j.lang; sub.textContent = "Visitor writes in " + langName() + (lang === "es" ? " · you type English" : "");
+    if (lang !== "es") document.getElementById("note").textContent = "The visitor writes in English, so nothing is translated. For rates, terms or disclosures, follow your usual process.";
+    if (j.anne && j.anne.length && !document.getElementById("anne")) {
+      var dt = document.createElement("details"); dt.id = "anne";
+      dt.innerHTML = "<summary>Their chat with Anne before you joined (" + j.anne.length + " messages" + (lang === "es" ? ", in Spanish" : "") + ")</summary>" +
+        j.anne.map(function (m) { return "<p><b>" + (m.from === "visitor" ? "Visitor" : "Anne (AI Loan Officer Assistant)") + ":</b> " + esc(m.text) + "</p>"; }).join("");
+      log.insertBefore(dt, log.firstChild);
+    }
+    (j.msgs || []).forEach(function (m) { if (m.n > after) after = m.n; add(m); });
+    if (j.ended) endUI(); else document.getElementById("end").hidden = false;
+    log.scrollTop = log.scrollHeight;
+  }
+  function endUI() { ended = true; ta.disabled = true; btn.disabled = true; ta.placeholder = "This chat has ended"; document.getElementById("end").hidden = true; if (timer) clearTimeout(timer); }
+  function post(body) {
+    body.c = c; body.k = k; body.after = after;
+    return fetch("/api/live/", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }).then(function (r) { return r.json(); });
+  }
+  function poll() {
+    if (ended) return;
+    if (Date.now() - last > 30 * 60000) { sys("Updates paused after 30 minutes with no messages. Reload the page to check again."); return; }
+    if (document.hidden) { timer = setTimeout(poll, 4000); return; }
+    fetch("/api/live/?c=" + c + "&k=" + encodeURIComponent(k) + "&after=" + after, { cache: "no-store" }).then(function (r) { return r.json(); })
+      .then(function (j) { var before = after; apply(j); if (after > before) last = Date.now(); }).catch(function () {})
+      .then(function () { if (!ended) timer = setTimeout(poll, 3000); });
+  }
+  post({ action: "join" }).then(function (j) { apply(j); poll(); }).catch(function () { fail("Couldn't open the chat. Check your connection and reload."); });
+  document.getElementById("f").onsubmit = function (e) {
+    e.preventDefault(); var v = ta.value.trim(); if (!v || ended) return;
+    btn.disabled = true; btn.textContent = lang === "es" ? "Translating..." : "Sending...";
+    post({ action: "say", text: v }).then(function (j) { ta.value = ""; last = Date.now(); apply(j); })
+      .catch(function () { sys("That message didn't send. Try again."); })
+      .then(function () { btn.disabled = ended; btn.textContent = "Send"; });
+  };
+  ta.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); document.getElementById("f").requestSubmit(); } });
+  document.getElementById("end").onclick = function () { if (confirm("End this chat for both of you?")) post({ action: "end" }).then(apply); };
+})();
+</script>
+</body>
+</html>
