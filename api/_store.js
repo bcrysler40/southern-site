@@ -34,21 +34,15 @@ async function putJSON(pathname, data, { ifMatch, ttlDays } = {}) {
   return { ok: true };
 }
 
-// Read, change and write back. Tries a conditional write first so two people writing at once
-// don't overwrite each other; if Blob won't match the read's version tag, writes anyway (last attempt).
+// Read, change and write back. Blob's version check never matched the version tag its reads return,
+// so this writes without it: if both people send in the same instant, one message could be lost.
 async function update(pathname, fn) {
-  const tags = (e) => [e, e.replace(/^W\//, "").replace(/"/g, "")];
-  for (let i = 0; i < 5; i++) {
-    const cur = await getJSON(pathname);
-    if (!cur) return null;
-    const next = await fn(cur.data);
-    if (next === undefined) return cur.data;
-    const tag = i < 4 ? tags(cur.etag)[i % 2] : "";
-    const w = await putJSON(pathname, next, tag ? { ifMatch: tag } : {});
-    if (!w.conflict) return next;
-    if (i === 0) console.log("blob write conflict, retrying");
-  }
-  throw new Error("blob busy");
+  const cur = await getJSON(pathname);
+  if (!cur) return null;
+  const next = await fn(cur.data);
+  if (next === undefined) return cur.data;
+  await putJSON(pathname, next);
+  return next;
 }
 
 module.exports = { getJSON, putJSON, update, storeEnabled: enabled };
