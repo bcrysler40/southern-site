@@ -4,6 +4,8 @@
 // delivers to the email that owns the Resend account, so verify southernhl.com in Resend to send from it).
 const env = process.env;
 const enabled = () => !!env.RESEND_API_KEY;
+// ALERT_TO may list more than one address, separated by commas (for example his work and Gmail)
+const alertTo = () => String(env.ALERT_TO || "bc@southernhl.co").split(",").map((x) => x.trim()).filter(Boolean).slice(0, 3);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const redact = (t) => String(t).replace(/\b\d{3}[- ]?\d{2}[- ]?\d{4}\b/g, "[number removed]").replace(/\b(?:\d[ -]?){13,19}\b/g, "[number removed]");
 
@@ -36,7 +38,7 @@ async function sendAlert({ kind, messages, page, lead, key }) {
   const r = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ from: env.ALERT_FROM || "Anne at southernhl.com <onboarding@resend.dev>", to: [env.ALERT_TO || "bc@southernhl.co"], subject, html }),
+    body: JSON.stringify({ from: env.ALERT_FROM || "Anne at southernhl.com <onboarding@resend.dev>", to: alertTo(), subject, html }),
   }).catch((e) => ({ ok: false, status: 0, text: async () => e.message }));
   if (!r.ok) { console.error("alert email refused", kind, r.status, (await r.text()).slice(0, 300)); return { ok: false, reason: "provider" }; }
   let id = ""; try { id = (await r.json()).id || ""; } catch (e) {}
@@ -124,7 +126,7 @@ async function sendLiveInvite({ link, lang, messages, page }) {
   const r = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ from: env.ALERT_FROM || "Anne at southernhl.com <onboarding@resend.dev>", to: [env.ALERT_TO || "bc@southernhl.co"], subject, html }),
+    body: JSON.stringify({ from: env.ALERT_FROM || "Anne at southernhl.com <onboarding@resend.dev>", to: alertTo(), subject, html }),
   }).catch((e) => ({ ok: false, status: 0, text: async () => e.message }));
   if (!r.ok) { console.error("live invite refused", r.status, (await r.text()).slice(0, 300)); return { ok: false, reason: "provider" }; }
   let id = ""; try { id = (await r.json()).id || ""; } catch (e) {}
