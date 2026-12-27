@@ -172,7 +172,10 @@ module.exports = async (req, res) => {
         { role: "user", content: "(System check: your last reply included a rate, percent, payment or down payment figure, a credit score number, a no-down-payment claim, or compared the visitor's own numbers with a requirement or an average. You must not do any of these. Rewrite it without those, and still cover every loan type and question the visitor asked about.)" }]).catch(() => first);
     }
     const offerCall = /\[\[OFFER_CALL\]\]/.test(text) || (/\bBrandon\b/.test(text) && (/\b(him|Brandon)\b[^.?!]{0,60}\bcall you\b[^.!]*\?/i.test(text) || /\b(Brandon|él)\b[^.?!]{0,60}\b(le|lo|la|te) (llame|llamara|contacte)\b[^.!]*\?/i.test(text)));
-    text = scrub(text.replace(/\[\[OFFER_CALL\]\]/g, "").trim(), lang);
+    // the call token belongs at the end; drop anything the model wrote after it
+    const cut = text.split("[[OFFER_CALL]]");
+    text = (cut[0].trim() || cut.slice(1).join(" ")).replace(/\[\[OFFER_CALL\]\]/g, "").trim();
+    text = scrub(text, lang);
     // Brandon asked to be told when someone asks about financing: email him once per chat (if alerts are on)
     let notified = false;
     if (offerCall && !body.alerted) {
