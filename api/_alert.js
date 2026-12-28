@@ -26,15 +26,21 @@ function transcriptHtml(messages) {
 }
 
 // kind: "question" (financing question, visitor gave no contact) or "lead" (visitor left contact details)
+// the alert email itself, also shown (not sent) in the preview test mode
+function buildAlert({ kind, messages, page, lead }) {
+  const who = lead ? `${lead.name || "Visitor"}${lead.phone ? " · " + lead.phone : ""}${lead.email ? " · " + lead.email : ""}` : "anonymous visitor";
+  const subject = kind === "lead" ? `Website chat lead: ${lead && lead.name ? lead.name : "visitor"} wants a call${lead && lead.when ? " " + lead.when : ""}${lead && lead.loanType ? " (" + lead.loanType + ")" : ""}` : "Website chat: a visitor is asking about financing";
+  const html = `<div style="font:15px/1.5 Arial,sans-serif;color:#0c173d">
+<p style="margin:0 0 12px">${kind === "lead" ? "A visitor asked Anne, your AI Loan Officer Assistant on the website, for a call back." : "A visitor is asking Anne, your AI Loan Officer Assistant on the website, a financing question. They have not left contact details yet."}</p>
+<p style="margin:0 0 12px"><b>Visitor:</b> ${esc(who)}${lead && lead.loanType ? "<br><b>Loan type:</b> " + esc(lead.loanType) : ""}${lead && lead.consent ? "<br><b>Consent to be called:</b> yes, ticked in the chat" : ""}${lead && lead.when ? "<br><b>Asked for a call:</b> " + esc(lead.when) + " (a request to confirm, not a booked time)" : ""}${lead && lead.confirm ? "<br><b>Confirmation email to visitor:</b> " + esc(lead.confirm) : ""}<br><b>Page:</b> ${esc(page || "")}<br><b>Time:</b> ${esc(new Date().toLocaleString("en-US", { timeZone: "America/New_York" }))} ET</p>
+<div style="border-top:1px solid #dde3ee;padding-top:12px">${transcriptHtml(messages)}</div></div>`;
+  return { subject, html };
+}
+
 async function sendAlert({ kind, messages, page, lead, key }) {
   if (!enabled()) return { ok: false, reason: "off" };
   if (capped(key)) return { ok: false, reason: "limit" };
-  const who = lead ? `${lead.name || "Visitor"}${lead.phone ? " · " + lead.phone : ""}${lead.email ? " · " + lead.email : ""}` : "anonymous visitor";
-  const subject = kind === "lead" ? `Website chat lead: ${lead && lead.name ? lead.name : "visitor"} wants a call${lead && lead.when ? " " + lead.when : ""}` : "Website chat: a visitor is asking about financing";
-  const html = `<div style="font:15px/1.5 Arial,sans-serif;color:#0c173d">
-<p style="margin:0 0 12px">${kind === "lead" ? "A visitor asked Anne, your AI Loan Officer Assistant on the website, for a call back." : "A visitor is asking Anne, your AI Loan Officer Assistant on the website, a financing question. They have not left contact details yet."}</p>
-<p style="margin:0 0 12px"><b>Visitor:</b> ${esc(who)}${lead && lead.consent ? "<br><b>Consent to be called:</b> yes, ticked in the chat" : ""}${lead && lead.when ? "<br><b>Asked for a call:</b> " + esc(lead.when) + " (a request to confirm, not a booked time)" : ""}${lead && lead.confirm ? "<br><b>Confirmation email to visitor:</b> " + esc(lead.confirm) : ""}<br><b>Page:</b> ${esc(page || "")}<br><b>Time:</b> ${esc(new Date().toLocaleString("en-US", { timeZone: "America/New_York" }))} ET</p>
-<div style="border-top:1px solid #dde3ee;padding-top:12px">${transcriptHtml(messages)}</div></div>`;
+  const { subject, html } = buildAlert({ kind, messages, page, lead });
   const r = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },
@@ -134,4 +140,4 @@ async function sendLiveInvite({ link, lang, messages, page }) {
   return { ok: true, id };
 }
 
-module.exports = { redact, sendLiveInvite, sendAlert, sendConfirmation, confirmAllowed: (to) => confirmAllowed(String(to || "").trim().toLowerCase()), alertsEnabled: enabled };
+module.exports = { buildAlert, redact, sendLiveInvite, sendAlert, sendConfirmation, confirmAllowed: (to) => confirmAllowed(String(to || "").trim().toLowerCase()), alertsEnabled: enabled };
