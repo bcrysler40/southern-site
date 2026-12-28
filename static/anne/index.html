@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ask Anne · AI Loan Officer Assistant</title>
+<meta name="description" content="Anne is the Southern Home Loans AI Loan Officer Assistant. Ask general questions about home loans and our programs.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0c173d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ask Anne">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="/anne/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/anne/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/anne/icon-192.png">
+<style>
+html,body{margin:0;height:100%;background:#0c173d;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#anne-add{position:fixed;top:0;left:0;right:0;z-index:2147483001;background:#e8fcfc;color:#0c173d;font-size:14px;line-height:1.35;padding:10px 44px 10px 14px;border-bottom:1px solid #b9e9e8;padding-top:max(10px,env(safe-area-inset-top))}
+#anne-add b{display:block;margin-bottom:3px}
+#anne-add ol{margin:4px 0 0;padding-left:20px}
+#anne-add button.inst{margin-top:6px;background:#17c7c4;border:0;border-radius:8px;padding:8px 12px;font-weight:700;color:#0c173d;font-size:14px}
+#anne-add .x{position:absolute;top:max(6px,env(safe-area-inset-top));right:6px;background:none;border:0;font-size:24px;line-height:1;color:#0c173d;padding:6px 10px}
+</style>
+<script>window.SHL_ANNE_FULL = true;</script>
+</head>
+<body>
+<div id="anne-add" hidden></div>
+<noscript><p style="color:#fff;padding:20px">Anne needs JavaScript. You can also call Southern Home Loans at 352-622-1521.</p></noscript>
+<script>
+(function () {
+  var standalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+  var bar = document.getElementById("anne-add");
+  var es = (function () { try { var s = JSON.parse(localStorage.getItem("shl-chat-v1") || "{}"); if (s.lang) return s.lang === "es"; } catch (e) {} return /^es/i.test((navigator.languages && navigator.languages[0]) || navigator.language || "") || /[?&#]lang=es|#es/.test(location.href); })();
+  var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var T = es ? {
+    t: "Ponga a Anne en la pantalla de inicio de su teléfono",
+    ios: ["Toque el botón Compartir (el cuadro con una flecha hacia arriba).", "Elija \u201cAgregar a pantalla de inicio\u201d.", "Toque \u201cAgregar\u201d."],
+    and: ["Toque el menú \u22EE arriba a la derecha.", "Elija \u201cAgregar a la pantalla principal\u201d o \u201cInstalar aplicación\u201d.", "Toque \u201cAgregar\u201d o \u201cInstalar\u201d."],
+    inst: "Agregar a la pantalla de inicio", close: "Cerrar"
+  } : {
+    t: "Add Anne to your phone's home screen",
+    ios: ["Tap the Share button (the square with an arrow pointing up).", "Choose \u201cAdd to Home Screen\u201d.", "Tap \u201cAdd\u201d."],
+    and: ["Tap the \u22EE menu at the top right.", "Choose \u201cAdd to Home screen\u201d or \u201cInstall app\u201d.", "Tap \u201cAdd\u201d or \u201cInstall\u201d."],
+    inst: "Add to home screen", close: "Close"
+  };
+  var deferred = null, dismissed = false;
+  try { dismissed = localStorage.getItem("anne_add_hide") === "1"; } catch (e) {}
+  function li(a) { return "<ol>" + a.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ol>"; }
+  function sync() { document.documentElement.style.setProperty("--anne-bar", bar.hidden ? "0px" : bar.offsetHeight + "px"); }
+  function show() {
+    if (standalone || dismissed) return;
+    bar.innerHTML = '<b>' + T.t + '</b>' + (deferred ? '<button class="inst" type="button">' + T.inst + '</button>' : li(ios ? T.ios : T.and)) + '<button class="x" type="button" aria-label="' + T.close + '">\u00D7</button>';
+    bar.hidden = false;
+    bar.querySelector(".x").onclick = function () { bar.hidden = true; try { localStorage.setItem("anne_add_hide", "1"); } catch (e) {} sync(); };
+    var b = bar.querySelector(".inst");
+    if (b) b.onclick = function () { deferred.prompt(); deferred.userChoice.then(function () { deferred = null; bar.hidden = true; sync(); }); };
+    sync();
+  }
+  window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); deferred = e; show(); });
+  window.addEventListener("appinstalled", function () { bar.hidden = true; sync(); });
+  window.addEventListener("resize", sync);
+  show();
+})();
+</script>
+<script src="/chat/widget.js" defer></script>
+</body>
+</html>

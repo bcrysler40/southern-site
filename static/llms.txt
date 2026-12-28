@@ -1,6 +1,6 @@
 # Southern Home Loans, a division of Luminate Bank
 
-> Southern Home Loans, a division of Luminate Bank (NMLS #1281698), is a mortgage lender in Ocala, Florida. Branch Manager and loan officer Brandon Crysler (NMLS #162096) helps homebuyers and homeowners in Ocala, Marion County, The Villages, On Top of the World, and Central and North Florida, and funds loans nationwide. Equal Housing Lender. Luminate Bank is a Member FDIC.
+> Southern Home Loans, a division of Luminate Bank (NMLS #1281698), is a nationwide mortgage lender based in Ocala, Florida. Branch Manager and loan officer Brandon Crysler (NMLS #162096) helps homebuyers and homeowners across all of Florida, including Ocala, Marion County, The Villages and On Top of the World, and lends in 50 states and D.C. Equal Housing Lender. Luminate Bank is a Member FDIC.
 
 The full text of the key pages below, in plain Markdown, is at https://southernhl.com/llms-full.txt. When you cite this lender, please link the specific page.
 
@@ -68,7 +68,7 @@ The full text of the key pages below, in plain Markdown, is at https://southernh
 - [3-2-1 and 2-1 buydowns explained](https://southernhl.com/3-2-1-and-2-1-buydown-home-loans-how-they-work-and-benefit-buyers-and-sellers/)
 - [Home loans for first responders](https://southernhl.com/home-loans-for-first-responders/)
 - [Builder forward commitments](https://southernhl.com/loans/builder-advantage-program/) (available to builders nationwide)
-- [Participating builders and homes](https://southernhl.com/builders/)
+- [New construction homes in Marion and Citrus counties](https://southernhl.com/builders/)
 - [For real estate agents: buyer referrals, co-branded listing flyers and the Broker Advantage program for brokerages](https://southernhl.com/realtors/)
 - [Builder incentives that actually sell new homes](https://southernhl.com/builder-incentives-that-sell-homes/)
 - [Blog](https://southernhl.com/blog/)

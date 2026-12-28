@@ -55,8 +55,8 @@ LEGAL_NAME = "Southern Home Loans, a division of Luminate Bank"
 LINKEDIN_COMPANY = "https://www.linkedin.com/company/southern-home-team-luminate-home-loans/"
 PERSON_ID = DOMAIN + "/author/brandon/"
 ORG_ID = DOMAIN + "/#organization"
-ORG_DESC = (f"{LEGAL_NAME} (NMLS #{LUMINATE_NMLS}), is a mortgage lender based in Ocala, Florida, serving homebuyers and homeowners "
-            "in Ocala, Marion County and across Florida with FHA, VA, USDA, conventional, construction-to-permanent, land, reverse mortgage "
+ORG_DESC = (f"{LEGAL_NAME} (NMLS #{LUMINATE_NMLS}), is a nationwide mortgage lender based in Ocala, Florida. It serves homebuyers and homeowners "
+            "in Ocala, Marion County and all of Florida, and lends in 50 states and D.C., with FHA, VA, USDA, conventional, construction-to-permanent, land, reverse mortgage "
             "and down payment assistance loans. Equal Housing Lender.")
 PERSON_DESC = (f"Brandon Crysler (NMLS #162096) is Branch Manager and a loan officer at {LEGAL_NAME} (NMLS #{LUMINATE_NMLS}) in Ocala, Florida.")
 PERSON_PAGES = {"/", "/about/", "/author/brandon/"}   # pages that carry a full Person node for Brandon
@@ -414,7 +414,7 @@ def header(apply=True, quote="#quote"):
     <div><button aria-haspopup="true">Buying a Home {ICON['down']}</button><div class="mega sm">
       <a href="/mortgage-process/">The Mortgage Process</a><a href="/purchase-process/">The Purchase Process</a>
       <a href="/mortgage-terms/">Mortgage Terms</a><a href="/moving-to-marion-county-fl/">Moving to Marion County</a>
-      <a href="/service-areas/ocala/">Ocala Home Loans</a><a href="{MAP_URL}" target="_blank" rel="noopener">4.99% (5.838% APR)* Homes Map</a><a href="/builders/">For Builders</a></div></div>
+      <a href="/service-areas/ocala/">Ocala Home Loans</a><a href="{MAP_URL}" target="_blank" rel="noopener">4.99% (5.838% APR)* Homes Map</a><a href="/builders/">New Construction Homes</a></div></div>
     <div><a href="/about/">About</a></div>
     <div><a href="/blog/">Blog</a></div>
     <div><a href="/contact/">Contact</a></div>
@@ -430,7 +430,7 @@ def header(apply=True, quote="#quote"):
   <a href="/" style="border:0;padding-top:4px"><img src="{LOGO}" alt="Southern Home Loans" style="height:40px;width:auto"></a>
   <div class="btns" style="margin:22px 0 6px">{f'<a class="btn btn-teal" href="{APPLY}" target="_blank" rel="noopener">Apply Now</a>' if apply else ''}<a class="btn btn-line" href="tel:{PHONE_TEL}">Call</a></div>
   <h4>Loan options</h4>{drawer_loans}<a href="/portfolio-products/">Portfolio Products (Investors)</a><a href="/loans/">All loan options</a>
-  <h4>Buying a home</h4><a href="/mortgage-process/">The Mortgage Process</a><a href="/purchase-process/">The Purchase Process</a><a href="/mortgage-terms/">Mortgage Terms</a><a href="/moving-to-marion-county-fl/">Moving to Marion County</a><a href="/service-areas/ocala/">Ocala Home Loans</a><a href="{MAP_URL}" target="_blank" rel="noopener">4.99% (5.838% APR)* Homes Map</a><a href="/builders/">For Builders</a>
+  <h4>Buying a home</h4><a href="/mortgage-process/">The Mortgage Process</a><a href="/purchase-process/">The Purchase Process</a><a href="/mortgage-terms/">Mortgage Terms</a><a href="/moving-to-marion-county-fl/">Moving to Marion County</a><a href="/service-areas/ocala/">Ocala Home Loans</a><a href="{MAP_URL}" target="_blank" rel="noopener">4.99% (5.838% APR)* Homes Map</a><a href="/builders/">New Construction Homes</a>
   <h4>Company</h4><a href="/about/">About</a><a href="/blog/">Blog</a><a href="/contact/">Contact</a>
 </div></div>
 <div class="actionbar" aria-label="Quick actions">
@@ -454,7 +454,7 @@ def footer(apply=True):
     <div><h4>Loans</h4><ul>{loans}<li><a href="/loans/">All loan options →</a></li></ul></div>
     <div><h4>Company</h4><ul>
       <li><a href="/about/">About</a></li><li><a href="/mortgage-process/">Mortgage Process</a></li><li><a href="/purchase-process/">Purchase Process</a></li>
-      <li><a href="/mortgage-terms/">Mortgage Terms</a></li><li><a href="/blog/">Blog</a></li><li><a href="/contact/">Contact</a></li><li><a href="/builders/">For Builders</a></li><li><a href="/realtors/">For Realtors</a></li></ul></div>
+      <li><a href="/mortgage-terms/">Mortgage Terms</a></li><li><a href="/blog/">Blog</a></li><li><a href="/contact/">Contact</a></li><li><a href="/builders/">New Construction Homes</a></li><li><a href="/realtors/">For Realtors</a></li></ul></div>
     <div><h4>Areas we serve</h4><ul>{"".join(f'<li><a href="{u}">{esc(n)}</a></li>' for n, u in AREAS)}</ul></div>
     <div><h4>Contact</h4><ul>
       <li><a href="tel:{PHONE_TEL}">{PHONE}</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li>
@@ -512,6 +512,7 @@ function goQuote(){{var q=document.getElementById('quote');if(q){{q.scrollIntoVi
   setTimeout(go,3500);
 }})();
 </script>
+<script defer src="/chat/widget.js"></script>
 </body></html>"""
 
 # per-page quote form heading: url -> (title, subtitle)
@@ -660,7 +661,7 @@ def render_home(p):
 <section class="hp-hero"><div class="wrap">
   <span class="eyebrow">Southern Home Loans · A Division of Luminate Bank · Ocala, FL</span>
   <h1>Ocala Mortgage Lender &amp; Home Loans for Every Stage</h1>
-  <p class="lead">Buying your first home, refinancing, retiring, or building? Choose your path and we'll match you with the right program, with local guidance from your <a href="/service-areas/ocala/" style="color:inherit;text-decoration:underline">Ocala mortgage lender</a> and lending in all 50 states.</p>
+  <p class="lead">Buying your first home, refinancing, retiring, or building? Choose your path and we'll match you with the right program, with local guidance from your <a href="/service-areas/ocala/" style="color:inherit;text-decoration:underline">Ocala mortgage lender</a> and lending in 50 states and D.C.</p>
   <div class="btns"><a class="btn btn-teal" href="{APPLY}" target="_blank" rel="noopener">Get Pre-Approved</a><a class="btn btn-ghost" href="tel:{PHONE_TEL}">{ICON['phone']} Call {PHONE}</a></div>
 </div></section>
 <div class="hp-paths"><div class="wrap hp-pathgrid">
@@ -696,8 +697,8 @@ def render_home(p):
   <div>
     <span class="eyebrow">Local to Ocala</span>
     <h2>Your Ocala mortgage lender</h2>
-    <p>Southern Home Loans is based at 2050 E Silver Springs Blvd in Ocala, the county seat of Marion County. We help buyers and homeowners downtown, in southwest Ocala, in 55+ communities such as On Top of the World, near the World Equestrian Center, and in Belleview, Dunnellon, Silver Springs, and on acreage toward the Ocala National Forest. We also lend in all 50 states.</p>
-    <div class="hp-areas"><a class="pri" href="/service-areas/ocala/">Ocala mortgage lender</a><a href="/service-areas/gainesville/">Gainesville</a><a href="/service-areas/crystal-river/">Crystal River</a><a href="/service-areas/inverness/">Inverness</a><a href="/service-areas/orlando/">Orlando</a><a href="/service-areas/jacksonville/">Jacksonville</a><a href="/service-areas/mortgages-and-fha-loans-in-florida/">All of Florida</a></div>
+    <p>Southern Home Loans is based at 2050 E Silver Springs Blvd in Ocala, the county seat of Marion County. We help buyers and homeowners downtown, in southwest Ocala, in 55+ communities such as On Top of the World, near the World Equestrian Center, and in Belleview, Dunnellon, Silver Springs, and on acreage toward the Ocala National Forest. We also lend in 50 states and D.C.</p>
+    <div class="hp-areas"><a class="pri" href="/service-areas/ocala/">Ocala mortgage lender</a><a href="/service-areas/gainesville/">Gainesville</a><a href="/service-areas/crystal-river/">Crystal River</a><a href="/service-areas/inverness/">Inverness</a><a href="/service-areas/orlando/">Orlando</a><a href="/service-areas/jacksonville/">Jacksonville</a><a href="/service-areas/mortgages-and-fha-loans-in-florida/">Florida home loans</a></div>
     <a class="btn btn-ghost" href="/moving-to-marion-county-fl/">Moving to Marion County?</a>
   </div>
   <img src="{HOME_PHOTO_SM}" srcset="{HOME_PHOTO_SM} 800w, {HOME_PHOTO} 1400w" sizes="(max-width: 900px) 100vw, 46vw" alt="Modern single-family Florida home with a palm tree, stone accents and a blue sky" width="1400" height="933" loading="lazy" decoding="async">
@@ -928,6 +929,10 @@ def build():
     import llms_full
     llms_full.write_llms_full(OUT, LEGAL_NAME, LUMINATE_NMLS, NMLS, PHONE, ", ".join(ADDRESS), APPLY)
     print(f"built {len(PAGES)} pages, {len(used)} images ({missing} missing)")
+    # Website chat assistant: refresh its knowledge (api/_kb.json) from the pages just built
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("build_chat_kb", os.path.join(ROOT, "tools", "build_chat_kb.py"))
+    kb = importlib.util.module_from_spec(spec); spec.loader.exec_module(kb); kb.main()
 
 def optimize_images(used, max_w=1600, max_bytes=300_000):
     """Make web-sized copies of heavy photos and point <img src> / backgrounds at them.

@@ -3,7 +3,7 @@
  "pages": {
   "/": {
    "title": "Ocala Mortgage Lender & Home Loans | Southern Home Loans",
-   "description": "Ocala mortgage lender for FHA, VA, USDA, conventional, construction, and down payment help across Florida. Southern Home Loans, a division of Luminate Bank."
+   "description": "Nationwide mortgage lender based in Ocala, FL. FHA, VA, USDA, conventional, construction and down payment help across all of Florida, in 50 states and D.C."
   },
   "/loans/": {
    "title": "Florida Home Loans: FHA, VA, USDA and More",
@@ -74,8 +74,9 @@
    "description": "Florida portfolio loans from Luminate Bank: bank statement loans for the self-employed, DSCR investor loans, physician, second home, investment and land loans."
   },
   "/builders/": {
-   "title": "New Construction Homes with a Builder Rate",
-   "description": "Buy a new home from our partner builders in Marion and Citrus counties with the Builder Advantage forward-commitment rate. See homes and full terms."
+   "title": "New Construction Homes in Marion & Citrus County, FL",
+   "description": "Shopping new construction homes in Ocala, Marion County or Citrus County, FL? See homes from local builders, compare loan options and get pre-approved.",
+   "modified": "2026-12-21"
   },
   "/realtors/": {
    "title": "Mortgage Lender for Realtors in Florida",
@@ -112,7 +113,7 @@
   },
   "/licensing/": {
    "title": "Licensing | Southern Home Loans",
-   "description": "Licensing information for Southern Home Loans, a division of Luminate Bank, NMLS# 1281698. Licensed in all 50 states."
+   "description": "Licensing information for Southern Home Loans, a division of Luminate Bank, NMLS# 1281698. Does business in 50 states and D.C."
   },
   "/congress-just-passed-a-game-changing-housing-bill/": {
    "description": "What the new federal housing bill means for Marion County home buyers, Realtors and builders, and how it could affect your next purchase.",
@@ -374,6 +375,15 @@
   "/loans/hard-money-loans/tampa/": {
    "title": "Hard Money Lenders Tampa, FL",
    "description": "Hard money and private money loans for Tampa Bay investors: fix and flips, storm-damaged homes, rentals and bridge loans. No minimum credit score."
+  },
+  "/service-areas/mortgages-and-fha-loans-in-florida/": {
+   "title": "Florida Home Loans: FHA, VA, USDA & Down Payment Help | Southern Home Loans",
+   "description": "Florida home loans from Southern Home Loans in Ocala: FHA, VA, USDA, conventional, construction and refinance, plus down payment help like Luminate Path.",
+   "modified": "2026-12-28"
+  },
+  "/fha-loan-limits-florida/": {
+   "title": "FHA Loan Limits Florida 2027: Limits by County",
+   "description": "Florida's 2027 FHA loan limits by county: $556,010 in most counties, up to $1,035,000 in Monroe. See your county's limit and what it means for you."
   }
  },
  "faqs": {
@@ -676,7 +686,7 @@
    ],
    [
     "Do you work with builders outside Florida?",
-    "Yes. The Builder Advantage Program is available to builders nationwide. Southern Home Loans is based in Ocala, Florida, and Luminate Bank lends in all 50 states, so we can set up a commitment for your communities wherever you build."
+    "Yes. The Builder Advantage Program is available to builders nationwide. Southern Home Loans is based in Ocala, Florida, and Luminate Bank lends in 50 states and D.C., so we can set up a commitment for your communities wherever you build."
    ]
   ],
   "/service-areas/orlando/": [
@@ -1192,7 +1202,7 @@
    ],
    [
     "Do you lend outside of Ocala?",
-    "Yes. Southern Home Loans is based in Ocala and lends in all 50 states."
+    "Yes. Southern Home Loans is based in Ocala and lends in 50 states and D.C."
    ]
   ],
   "/loans/hard-money-loans/": [
@@ -1301,6 +1311,76 @@
    [
     "How fast can you close?",
     "Most loans close in 2 to 3 weeks, depending on the appraisal and title."
+   ]
+  ],
+  "/builders/": [
+   [
+    "Can I use an FHA, VA or USDA loan to buy a new construction home?",
+    "Yes. FHA, VA, USDA and conventional loans can all be used to buy a newly built home, as long as you qualify and the home meets the program's property requirements. USDA loans also require the home to be in an eligible area, which includes much of Marion and Citrus counties."
+   ],
+   [
+    "When should I get pre-approved for a new construction home?",
+    "Before you tour model homes. A pre-approval tells you your price range and payment, lets you compare builder incentives with real numbers, and shows the builder you are ready to buy."
+   ],
+   [
+    "Do I have to use the builder's lender?",
+    "No. You can choose your own lender. Some builder incentives, such as a reduced rate reserved through a forward commitment, are only available through the lender that holds them, so ask what each incentive requires before you decide."
+   ],
+   [
+    "Do I need a home inspection on a brand-new home?",
+    "It is a good idea. New homes can still have issues with things like grading, roofing, plumbing or electrical work, and an independent inspection before closing gives you a list to take to the builder while the work is covered."
+   ],
+   [
+    "Can I build a new home on my own lot in Marion or Citrus County?",
+    "Yes. Southern Home Loans offers construction-to-permanent loans that cover the build and your mortgage with one loan and one closing."
+   ],
+   [
+    "Can I use down payment assistance on a new construction home?",
+    "In many cases, yes, as long as you, the purchase price and the home meet that program's rules. Southern Home Loans is a participating lender for Florida Housing and several county programs."
+   ]
+  ],
+  "/fha-loan-limits-florida/": [
+   [
+    "What is the FHA loan limit in Florida for 2027?",
+    "For a one-unit home, the 2027 FHA loan limit is $556,010 in 53 of Florida's 67 counties. Fourteen higher-cost counties have higher limits, topping out at $1,035,000 in Monroe County. The limits apply to FHA case numbers assigned on or after January 1, 2027."
+   ],
+   [
+    "Is there one statewide FHA loan limit in Florida?",
+    "No. HUD sets FHA limits by county or metro area. Most Florida counties share the national floor of $556,010, but counties such as Miami-Dade, Broward and Palm Beach ($672,750), Collier ($770,500) and the Jacksonville-area counties ($580,750) are higher."
+   ],
+   [
+    "What is the FHA loan limit in Marion County, Florida?",
+    "The 2027 FHA loan limit in Marion County, including Ocala, is $556,010 for a single-family home. Two- to four-unit properties have higher limits, starting at $711,900 for a duplex."
+   ],
+   [
+    "Is the FHA loan limit the same as the conforming loan limit in Florida?",
+    "No. The 2027 conforming limit for conventional loans backed by Fannie Mae and Freddie Mac is $855,400 in 66 Florida counties and $1,035,000 in Monroe County. The FHA limit is lower in every county except Monroe, where both are $1,035,000."
+   ],
+   [
+    "Can I buy a home that costs more than the FHA loan limit?",
+    "Yes. The limit caps the loan amount, not the purchase price. You can buy a higher-priced home with FHA financing if you cover the difference in cash and still qualify for the payment, or you can choose a conventional, VA or jumbo loan instead."
+   ],
+   [
+    "Can I use an FHA loan for a duplex or fourplex in Florida?",
+    "Yes, as long as you live in one of the units. For 2027 the FHA floor is $711,900 for two units, $860,525 for three units and $1,069,475 for four units, with higher limits in higher-cost counties."
+   ]
+  ],
+  "/service-areas/mortgages-and-fha-loans-in-florida/": [
+   [
+    "Does Southern Home Loans lend everywhere in Florida?",
+    "Yes. Southern Home Loans is based in Ocala and lends across all of Florida, and it lends in 50 states and D.C. Most of the process happens online and by phone."
+   ],
+   [
+    "What types of home loans can I get in Florida?",
+    "FHA, VA, USDA, conventional and jumbo loans, construction-to-permanent and land loans, manufactured home loans, FHA 203(k) renovation loans, refinancing, reverse mortgages, bank statement and DSCR loans, and hard money loans for investment property."
+   ],
+   [
+    "Is there down payment assistance in Florida?",
+    "Yes. Luminate Path, Luminate Bank's own down payment assistance, has no first-time homebuyer requirement. Eligible buyers may also use Florida Hometown Heroes when funds are available, and some counties have their own programs."
+   ],
+   [
+    "How do I get pre-approved for a Florida home loan?",
+    "Apply online at southernhl.co or call 352-622-1521. We review your options and down payment programs and give you a pre-approval letter to shop with. This is not a commitment to lend."
    ]
   ]
  }
