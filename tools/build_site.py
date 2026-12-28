@@ -350,6 +350,15 @@ ICON = {
 # ---------------------------------------------------------------- shared pieces
 CSS_VER = hashlib.md5(open(os.path.join(ROOT, "src", "styles.css"), "rb").read()).hexdigest()[:8]
 
+# Error watcher (Sentry): notes a script error, or one of our own files or /api/ answers coming back broken,
+# and only then downloads static/assets/error-report.js, which cleans it and sends it. A visit with no
+# errors downloads nothing extra. Source and privacy rules: src/error-report.js.
+ERR_VER = hashlib.md5(open(os.path.join(ROOT, "static", "assets", "error-report.js"), "rb").read()).hexdigest()[:8]
+ERROR_WATCH = """<script>(function(w,d,o){var q=w.__shlErr=[],n=0;function a(x){if(n++>20)return;w.__shlErr.push(x);if(n<2){var s=d.createElement('script');s.src='/assets/error-report.js?v=%s';s.async=true;d.head.appendChild(s)}}
+w.addEventListener('error',function(e){if(e.error)a({e:e})});w.addEventListener('unhandledrejection',function(e){a({r:e.reason})});
+try{new PerformanceObserver(function(l){l.getEntries().forEach(function(r){var s=r.responseStatus,u=r.name;if(u.indexOf(o)===0&&(s>=500||(s===404||s===410)&&!/^\\/(api|cdn-cgi|_vercel)\\//.test(u.slice(o.length))))a({n:u,s:s})})}).observe({type:'resource',buffered:true})}catch(_){}
+})(window,document,location.origin)</script>""" % ERR_VER
+
 def head(p, title=None, desc=None):
     title = title or p.get("title") or "Southern Home Loans"
     desc = desc if desc is not None else p.get("description", "")
@@ -372,6 +381,7 @@ def head(p, title=None, desc=None):
 <link rel="icon" href="/wp-content/uploads/2023/09/cropped-Favicon-Compass-32x32.png" sizes="32x32">
 <link rel="icon" href="/wp-content/uploads/2023/09/cropped-Favicon-Compass-192x192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="/wp-content/uploads/2023/09/cropped-Favicon-Compass-180x180.png">
+{ERROR_WATCH}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap">
 <link rel="stylesheet" href="/assets/styles.css?v={CSS_VER}">
