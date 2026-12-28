@@ -436,7 +436,7 @@
         '<label class="shlc-mail" hidden><input type="checkbox" name="confirmEmail"> <span>' + esc(t("ctMail")) + '</span></label>' +
         '<button type="submit">' + esc(t("sendB")) + '</button>';
       var mailRow = f.querySelector(".shlc-mail");
-      f.email.oninput = function () { mailRow.hidden = !/\S+@\S+\.\S+/.test(f.email.value); if (mailRow.hidden) f.confirmEmail.checked = false; };
+      f.email.oninput = function () { mailRow.hidden = !o.confirm || !/\S+@\S+\.\S+/.test(f.email.value); if (mailRow.hidden) f.confirmEmail.checked = false; };
       f.onsubmit = function (e) {
         e.preventDefault(); var b = f.querySelector("button"); b.disabled = true; b.textContent = t("sending");
         var day = f.day.value, hour = Number(f.hour.value);

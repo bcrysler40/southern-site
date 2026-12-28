@@ -32,7 +32,7 @@ function limited(ip) {
 
 module.exports = async (req, res) => {
   res.setHeader("Cache-Control", "no-store");
-  if (req.method === "GET") return res.status(200).json({ days: days(), hours: HOURS, alerts: alertsEnabled() });
+  if (req.method === "GET") return res.status(200).json({ days: days(), hours: HOURS, alerts: alertsEnabled(), confirm: process.env.VERCEL_ENV === "production" && process.env.CLIENT_CONFIRM_ENABLED === "true" });
   if (req.method !== "POST") return res.status(405).json({ error: "GET or POST" });
   if (!alertsEnabled()) return res.status(200).json({ ok: false, reason: "off" });
   let b = req.body;
