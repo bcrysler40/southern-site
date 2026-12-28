@@ -386,8 +386,8 @@ LOAN_GROUPS = [
     ("Buying", ["/loans/fha-loans/", "/loans/va-loans/", "/loans/usda-loans/", "/loans/30-year-fixed-mortgage/", "/loans/15-year-fixed-mortgage/",
                 "/loans/adjustable-rate-mortgage/", "/loans/jumbo-loans/", "/loans/down-payment-assistance/", "/loans/ship/",
                 "/loans/manufactured-home-financing/", "/loans/hobby-farm-loans/", "/loans/attorney-mortgage-loans/", "/loans/pilot-mortgage-loans/"]),
-    ("Building or renovating", ["/loans/construction-loans/", "/loans/lot-and-land-loans/", "/loans/builder-advantage-program/", "/loans/203k-loans/"]),
-    ("Refinancing and equity", ["/loans/refinance/", "/loans/reverse-mortgage/"]),
+    ("Building", ["/loans/construction-loans/", "/loans/lot-and-land-loans/", "/loans/builder-advantage-program/", "/loans/203k-loans/"]),
+    ("Refinancing", ["/loans/refinance/", "/loans/reverse-mortgage/"]),
     ("Investing", ["/loans/hard-money-loans/", "/portfolio-products/"])]
 
 def loan_groups():
