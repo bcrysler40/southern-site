@@ -428,4 +428,5 @@ footer.site ul{list-style:none;padding:0;margin:0;display:grid;gap:9px}
  .hp-hero.has-form h1,.hp-hero.has-form .lead{margin-left:auto}
  .hp-hero.has-form .btns{justify-content:center}
 }
-@media(max-width:360px){.qf-row{grid-template-columns:1fr}}
+@media(max-width:420px){.qf-row{gap:0 10px}.qf input:not([type=checkbox]),.qf select{padding:10px 9px}}
+@media(max-width:320px){.qf-row{grid-template-columns:1fr}}

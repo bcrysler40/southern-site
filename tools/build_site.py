@@ -565,7 +565,7 @@ def callback_form():
     <label for="qf-phone">Phone<input id="qf-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" required></label></div>
     <label for="qf-goal">What can we help with?<select id="qf-goal" name="goal"><option value="">Choose one (optional)</option>{opts}</select></label>
     <div class="qf-row"><label for="qf-day">Good day to call<select id="qf-day" name="day"><option value="">Any day</option></select></label>
-    <label for="qf-time">Good time (Eastern)<select id="qf-time" name="time"><option value="">Any time</option><option value="am">Morning, 9 AM to noon</option><option value="pm">Afternoon, noon to 5 PM</option></select></label></div>
+    <label for="qf-time">Good time (Eastern)<select id="qf-time" name="time"><option value="">Any time</option><option value="am">Morning (9 to 12)</option><option value="pm">Afternoon (12 to 5)</option></select></label></div>
     <label class="qf-hp" aria-hidden="true">Website<input name="website" type="text" tabindex="-1" autocomplete="off"></label>
     <label class="qf-ok"><input type="checkbox" name="consent" required> <span>I agree that Southern Home Loans may call me at this number about my question. This is not required to get a loan.</span></label>
     <button class="btn btn-teal" type="submit">Request a call</button>
@@ -583,7 +583,7 @@ CALLBACK_JS = r"""<script>
   for(var i=1;i<=14;i++){
     var d=new Date(Date.now()+i*864e5),o={timeZone:'America/New_York'};
     if(d.toLocaleDateString('en-US',{timeZone:o.timeZone,weekday:'short'})==='Sun')continue;
-    day.add(new Option(d.toLocaleDateString('en-US',{timeZone:o.timeZone,weekday:'long',month:'long',day:'numeric'}),d.toLocaleDateString('en-CA',{timeZone:o.timeZone,year:'numeric',month:'2-digit',day:'2-digit'})));
+    day.add(new Option(d.toLocaleDateString('en-US',{timeZone:o.timeZone,weekday:'short',month:'short',day:'numeric'}),d.toLocaleDateString('en-CA',{timeZone:o.timeZone,year:'numeric',month:'2-digit',day:'2-digit'})));
   }
   function digits(){return f.elements.phone.value.replace(/\D/g,'').replace(/^1(?=\d{10}$)/,'')}
   function check(){f.elements.phone.setCustomValidity(/^[2-9]\d{2}[2-9]\d{6}$/.test(digits())?'':'Please enter a 10-digit phone number.')}
