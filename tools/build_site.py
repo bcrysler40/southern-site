@@ -381,10 +381,31 @@ def head(p, title=None, desc=None):
 <body>
 <a class="skip" href="#main">Skip to content</a>"""
 
+# Loan Options menu, grouped by what the visitor wants to do (order = order shown)
+LOAN_GROUPS = [
+    ("Buying", ["/loans/fha-loans/", "/loans/va-loans/", "/loans/usda-loans/", "/loans/30-year-fixed-mortgage/", "/loans/15-year-fixed-mortgage/",
+                "/loans/adjustable-rate-mortgage/", "/loans/jumbo-loans/", "/loans/down-payment-assistance/", "/loans/ship/",
+                "/loans/manufactured-home-financing/", "/loans/hobby-farm-loans/", "/loans/attorney-mortgage-loans/", "/loans/pilot-mortgage-loans/"]),
+    ("Building or renovating", ["/loans/construction-loans/", "/loans/lot-and-land-loans/", "/loans/builder-advantage-program/", "/loans/203k-loans/"]),
+    ("Refinancing and equity", ["/loans/refinance/", "/loans/reverse-mortgage/"]),
+    ("Investing", ["/loans/hard-money-loans/", "/portfolio-products/"])]
+
+def loan_groups():
+    """[(group name, [(title, href)])]. A loan added to loans.json but not listed above still shows, under Buying."""
+    titles = {l["href"]: l["title"] for l in LOANS}
+    titles["/portfolio-products/"] = "Portfolio Products (Investors)"
+    listed = {h for _, hs in LOAN_GROUPS for h in hs}
+    extra = [h for h in titles if h not in listed]
+    return [(g, [(titles[h], h) for h in hs + (extra if i == 0 else []) if h in titles]) for i, (g, hs) in enumerate(LOAN_GROUPS)]
+
 def loan_menu():
-    items = "".join(f'<a href="{l["href"]}">{esc(l["title"])}</a>' for l in LOANS)
-    items += '<a href="/portfolio-products/">Portfolio Products (Investors)</a>'
-    return items + '<a class="all" href="/loans/">View all loan options →</a>'
+    cols = "".join(f'<div class="mg mg-{i}"><b class="mg-h">{esc(g)}</b><div class="mg-l">'
+                   + "".join(f'<a href="{h}">{esc(t)}</a>' for t, h in links) + "</div></div>" for i, (g, links) in enumerate(loan_groups()))
+    return cols + '<a class="all" href="/loans/">View all loan options →</a>'
+
+def loan_drawer():
+    return "".join(f'<details class="dg"><summary>{esc(g)}</summary>' + "".join(f'<a href="{h}">{esc(t)}</a>' for t, h in links) + "</details>"
+                   for g, links in loan_groups())
 
 NO_APPLY = {"/loans/builder-advantage-program/"}   # pages with no Apply Now buttons
 # downloadable guides: page url -> (button label, file under uploads/)
@@ -400,7 +421,6 @@ ICON_DL = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="c
 
 def header(apply=True, quote="#quote"):
     social = "".join(f'<a href="{u}" target="_blank" rel="noopener" aria-label="{n}">{ICON[{"Facebook":"fb","Instagram":"ig","LinkedIn":"li","YouTube":"yt"}[n]]}</a>' for n, u in SOCIAL)
-    drawer_loans = "".join(f'<a href="{l["href"]}">{esc(l["title"])}</a>' for l in LOANS)
     return f"""
 <div class="topbar"><div class="wrap">
   <a href="tel:{PHONE_TEL}">{ICON['phone']} {PHONE}</a>
@@ -410,11 +430,12 @@ def header(apply=True, quote="#quote"):
 <header class="site"><div class="wrap">
   <a class="logo" href="/" aria-label="Southern Home Loans home"><img src="{LOGO}" alt="Southern Home Loans, a division of Luminate Bank" width="500" height="211"></a>
   <nav class="main" aria-label="Main">
-    <div><button aria-haspopup="true">Loan Options {ICON['down']}</button><div class="mega">{loan_menu()}</div></div>
+    <div><button aria-haspopup="true">Loan Options {ICON['down']}</button><div class="mega loans">{loan_menu()}</div></div>
     <div><button aria-haspopup="true">Buying a Home {ICON['down']}</button><div class="mega sm">
       <a href="/mortgage-process/">The Mortgage Process</a><a href="/purchase-process/">The Purchase Process</a>
       <a href="/mortgage-terms/">Mortgage Terms</a><a href="/moving-to-marion-county-fl/">Moving to Marion County</a>
       <a href="/service-areas/ocala/">Ocala Home Loans</a><a href="{MAP_URL}" target="_blank" rel="noopener">4.99% (5.838% APR)* Homes Map</a><a href="/builders/">New Construction Homes</a></div></div>
+    <div><a href="/realtors/">For Realtors</a></div>
     <div><a href="/about/">About</a></div>
     <div><a href="/blog/">Blog</a></div>
     <div><a href="/contact/">Contact</a></div>
@@ -429,9 +450,9 @@ def header(apply=True, quote="#quote"):
   <button class="x" aria-label="Close menu" onclick="document.getElementById('drawer').classList.remove('open')">×</button>
   <a href="/" style="border:0;padding-top:4px"><img src="{LOGO}" alt="Southern Home Loans" style="height:40px;width:auto"></a>
   <div class="btns" style="margin:22px 0 6px">{f'<a class="btn btn-teal" href="{APPLY}" target="_blank" rel="noopener">Apply Now</a>' if apply else ''}<a class="btn btn-line" href="tel:{PHONE_TEL}">Call</a></div>
-  <h4>Loan options</h4>{drawer_loans}<a href="/portfolio-products/">Portfolio Products (Investors)</a><a href="/loans/">All loan options</a>
+  <h4>Loan options</h4>{loan_drawer()}<a href="/loans/">All loan options</a>
   <h4>Buying a home</h4><a href="/mortgage-process/">The Mortgage Process</a><a href="/purchase-process/">The Purchase Process</a><a href="/mortgage-terms/">Mortgage Terms</a><a href="/moving-to-marion-county-fl/">Moving to Marion County</a><a href="/service-areas/ocala/">Ocala Home Loans</a><a href="{MAP_URL}" target="_blank" rel="noopener">4.99% (5.838% APR)* Homes Map</a><a href="/builders/">New Construction Homes</a>
-  <h4>Company</h4><a href="/about/">About</a><a href="/blog/">Blog</a><a href="/contact/">Contact</a>
+  <h4>Company</h4><a href="/realtors/">For Realtors</a><a href="/about/">About</a><a href="/blog/">Blog</a><a href="/contact/">Contact</a>
 </div></div>
 <div class="actionbar" aria-label="Quick actions">
   <a href="tel:{PHONE_TEL}">{ICON['phone']}Call</a>
@@ -489,7 +510,8 @@ document.addEventListener('click',function(e){{
 (function(){{
   var sent=0;
   function lead(id){{var now=Date.now();if(now-sent<1500)return;sent=now;gtag('event','generate_lead',{{form_id:id||'hubspot'}})}}
-  document.addEventListener('submit',function(e){{lead((e.target&&e.target.id)||'site_form')}},true);
+  window.shlLead=lead;
+  document.addEventListener('submit',function(e){{if(e.target&&e.target.hasAttribute&&e.target.hasAttribute('data-own-lead'))return;lead((e.target&&e.target.id)||'site_form')}},true);
   window.addEventListener('hs-form-event:on-submission:success',function(e){{lead(e.detail&&e.detail.formId)}});
   window.addEventListener('message',function(e){{
     var d=e.data;if(!d||typeof d!=='object')return;
@@ -530,6 +552,60 @@ def quote_form(title="Get your free quote", sub="Tell us a little about your pla
   <div class="hs-form-frame" data-region="{HS_REGION}" data-form-id="{HS_FORM}" data-portal-id="{HS_PORTAL}"></div>
   <p class="form-fallback">Prefer to talk? Call <a href="tel:{PHONE_TEL}">{PHONE}</a>{f' or <a href="{APPLY}" target="_blank" rel="noopener">apply online</a>' if apply else ''}.</p>
 </div>"""
+
+# Short call-back form on the homepage. It posts to api/quote.js, which emails the request to Brandon.
+# The consent sentence is the one already used by the chat's call request form (static/chat/widget.js).
+def callback_form():
+    goals = ["Buying a home", "Refinancing", "Building a home", "Investment property", "Reverse mortgage", "Something else"]
+    opts = "".join(f"<option>{g}</option>" for g in goals)
+    return f"""<div class="quote-card qf-card" id="quote">
+  <form class="qf" id="home_quote" data-own-lead action="/api/quote/" method="post">
+    <h2>Get your free quote</h2><p class="sub">Tell us a little about your plans and a loan officer will reach out with options and rates. No obligation.</p>
+    <div class="qf-row"><label for="qf-name">Your name<input id="qf-name" name="name" type="text" autocomplete="name" maxlength="40" required></label>
+    <label for="qf-phone">Phone<input id="qf-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" required></label></div>
+    <label for="qf-goal">What can we help with?<select id="qf-goal" name="goal"><option value="">Choose one (optional)</option>{opts}</select></label>
+    <div class="qf-row"><label for="qf-day">Good day to call<select id="qf-day" name="day"><option value="">Any day</option></select></label>
+    <label for="qf-time">Good time (Eastern)<select id="qf-time" name="time"><option value="">Any time</option><option value="am">Morning, 9 AM to noon</option><option value="pm">Afternoon, noon to 5 PM</option></select></label></div>
+    <label class="qf-hp" aria-hidden="true">Website<input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+    <label class="qf-ok"><input type="checkbox" name="consent" required> <span>I agree that Southern Home Loans may call me at this number about my question. This is not required to get a loan.</span></label>
+    <button class="btn btn-teal" type="submit">Request a call</button>
+    <p class="qf-msg" role="alert"></p>
+  </form>
+  <div class="qf-done" tabindex="-1" hidden></div>
+  <p class="form-fallback">Prefer to talk? Call <a href="tel:{PHONE_TEL}">{PHONE}</a>. See our <a href="/privacy-policy/">privacy policy</a>.</p>
+</div>""" + CALLBACK_JS
+
+CALLBACK_JS = r"""<script>
+(function(){
+  var f=document.getElementById('home_quote');if(!f)return;
+  var day=f.elements.day,msg=f.querySelector('.qf-msg'),btn=f.querySelector('button'),done=f.parentNode.querySelector('.qf-done');
+  // the next 14 days, Monday to Saturday, starting tomorrow (Eastern), like the chat's call request
+  for(var i=1;i<=14;i++){
+    var d=new Date(Date.now()+i*864e5),o={timeZone:'America/New_York'};
+    if(d.toLocaleDateString('en-US',{timeZone:o.timeZone,weekday:'short'})==='Sun')continue;
+    day.add(new Option(d.toLocaleDateString('en-US',{timeZone:o.timeZone,weekday:'long',month:'long',day:'numeric'}),d.toLocaleDateString('en-CA',{timeZone:o.timeZone,year:'numeric',month:'2-digit',day:'2-digit'})));
+  }
+  function digits(){return f.elements.phone.value.replace(/\D/g,'').replace(/^1(?=\d{10}$)/,'')}
+  function check(){f.elements.phone.setCustomValidity(/^[2-9]\d{2}[2-9]\d{6}$/.test(digits())?'':'Please enter a 10-digit phone number.')}
+  f.elements.phone.addEventListener('input',check);check();
+  f.addEventListener('submit',function(e){
+    e.preventDefault();if(btn.disabled)return;
+    btn.disabled=true;btn.textContent='Sending...';msg.textContent='';
+    fetch('/api/quote/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:f.elements.name.value,phone:f.elements.phone.value,goal:f.elements.goal.value,day:day.value,time:f.elements.time.value,consent:f.elements.consent.checked,website:f.elements.website.value,page:location.pathname})})
+    .then(function(r){return r.json()}).then(function(j){
+      if(!j.ok)throw j;
+      if(window.shlLead)shlLead('home_quote');
+      var h=document.createElement('h2'),p=document.createElement('p');
+      h.textContent='Thanks, we got your request';
+      p.textContent='A loan officer will call you at '+j.phone+(j.when?(/^in /.test(j.when)?' ':' on ')+j.when:'')+'. This is a request, not a booked time. If anything changes, call 352-622-1521.';
+      done.textContent='';done.appendChild(h);done.appendChild(p);f.hidden=true;done.hidden=false;done.focus();
+    }).catch(function(j){
+      btn.disabled=false;btn.textContent='Request a call';
+      msg.textContent=j&&j.reason==='input'?'Please check your name and phone number.':"Sorry, that didn't go through. Please call 352-622-1521.";
+    });
+  });
+})();
+</script>"""
 
 def loan_cards(items=None, limit=None):
     items = items or LOANS
@@ -658,11 +734,12 @@ def render_home(p):
             f"<details{' open' if i==0 else ''}><summary>{esc(q)}</summary><p>{esc(a)}</p></details>"
             for i, (q, a) in enumerate(p["faqs"])) + "</div>"
     return doc(p, f"""
-<section class="hp-hero"><div class="wrap">
-  <span class="eyebrow">Southern Home Loans · A Division of Luminate Bank · Ocala, FL</span>
+<section class="hp-hero has-form"><div class="wrap">
+  <div class="hp-lead"><span class="eyebrow">Southern Home Loans · A Division of Luminate Bank · Ocala, FL</span>
   <h1>Ocala Mortgage Lender &amp; Home Loans for Every Stage</h1>
   <p class="lead">Buying your first home, refinancing, retiring, or building? Choose your path and we'll match you with the right program, with local guidance from your <a href="/service-areas/ocala/" style="color:inherit;text-decoration:underline">Ocala mortgage lender</a> and lending in 50 states and D.C.</p>
-  <div class="btns"><a class="btn btn-teal" href="{APPLY}" target="_blank" rel="noopener">Get Pre-Approved</a><a class="btn btn-ghost" href="tel:{PHONE_TEL}">{ICON['phone']} Call {PHONE}</a></div>
+  <div class="btns"><a class="btn btn-teal" href="{APPLY}" target="_blank" rel="noopener">Get Pre-Approved</a><a class="btn btn-ghost" href="tel:{PHONE_TEL}">{ICON['phone']} Call {PHONE}</a></div></div>
+  {callback_form()}
 </div></section>
 <div class="hp-paths"><div class="wrap hp-pathgrid">
   <div class="hp-path" style="--c:#0b6f74;--cb:#e4f7f6"><div class="hp-ic" aria-hidden="true">🔑</div><h2>Buying</h2><p>Find the right purchase loan, including help for first-time buyers.</p><ul><li><a href="/first-time-home-buyer-florida/">First-time home buyers</a></li><li><a href="/loans/down-payment-assistance/">Down payment assistance</a></li><li><a href="/loans/fha-loans/">FHA, VA and USDA loans</a></li></ul><a class="hp-go" href="/purchase-process/">Start buying →</a></div>
@@ -723,7 +800,7 @@ def render_home(p):
 <section class="hp-sec" style="padding-top:0"><div class="wrap"><div class="hp-final">
   <div><h2>Ready to see what you qualify for?</h2><p>Get pre-approved online in minutes, or call the Southern Home Loans team in Ocala.</p></div>
   <div class="btns"><a class="btn btn-navy" href="{APPLY}" target="_blank" rel="noopener">Get Pre-Approved</a><a class="btn btn-line" href="tel:{PHONE_TEL}">{ICON['phone']} {PHONE}</a></div>
-</div></div></section>""", has_quote=False)
+</div></div></section>""")
 
 def render_content(p, crumbs=None, side_current="", show_grid_title="Explore loan options"):
     body, grid = render_sections(p.get("sections", []))

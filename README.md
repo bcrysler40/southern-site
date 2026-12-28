@@ -11,7 +11,7 @@ The Southern Home Loans website, redesigned and hosted on Vercel. It no longer c
 
 Build: `pip install pillow && python3 tools/build_site.py`, then commit `site/`.
 
-Forms use HubSpot (portal 242109586, form f7c9da26). Reviews use the Elfsight widget. Tracking: Google Ads AW-957845406 and Meta Pixel 1267196966680196.
+Forms use HubSpot (portal 242109586, form f7c9da26), except the homepage quote form (`callback_form()` in `tools/build_site.py`), which posts to `api/quote.js` and emails each request to bc@southernhl.co through Resend. Reviews use the Elfsight widget. Tracking: Google Ads AW-957845406 and Meta Pixel 1267196966680196.
 Homes for Heroes content was removed. `tools/wordpress-copy/` holds the old WordPress copy scripts for reference.
 
 ## Website chat assistant (AI)
