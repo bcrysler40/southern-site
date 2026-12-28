@@ -7,6 +7,8 @@ const enabled = () => !!env.RESEND_API_KEY;
 // ALERT_TO may list more than one address, separated by commas (for example his work and Gmail)
 const alertTo = () => String(env.ALERT_TO || "bc@southernhl.co").split(",").map((x) => x.trim()).filter(Boolean).slice(0, 3);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+// plain-text copy of an HTML email, sent alongside it
+const toText = (h) => String(h).replace(/<br>/g, "\n").replace(/<\/p>/g, "\n\n").replace(/<a [^>]*href="([^"]+)"[^>]*>([^<]*)<\/a>/g, "$2: $1").replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/\n{3,}/g, "\n\n").trim();
 const redact = (t) => String(t).replace(/\b\d{3}[- ]?\d{2}[- ]?\d{4}\b/g, "[number removed]").replace(/\b(?:\d[ -]?){13,19}\b/g, "[number removed]");
 
 let sentToday = [], seen = new Map();
@@ -44,7 +46,7 @@ async function sendAlert({ kind, messages, page, lead, key }) {
   const r = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ from: env.ALERT_FROM || "Anne at southernhl.com <onboarding@resend.dev>", to: alertTo(), subject, html }),
+    body: JSON.stringify({ from: env.ALERT_FROM || "Anne at southernhl.com <onboarding@resend.dev>", to: alertTo(), subject, html, text: toText(html) }),
   }).catch((e) => ({ ok: false, status: 0, text: async () => e.message }));
   if (!r.ok) { console.error("alert email refused", kind, r.status, (await r.text()).slice(0, 300)); return { ok: false, reason: "provider" }; }
   let id = ""; try { id = (await r.json()).id || ""; } catch (e) {}
@@ -122,7 +124,7 @@ async function sendLiveInvite({ link, lang, messages, page }) {
   if (!enabled()) return { ok: false, reason: "off" };
   if (capped(null)) return { ok: false, reason: "limit" };
   const langName = lang === "es" ? "Spanish" : "English";
-  const subject = `Live chat: a website visitor wants to talk now (${langName})`;
+  const subject = `Live chat: a website visitor wants to talk now (${langName}, ${new Date().toLocaleTimeString("en-US", { timeZone: "America/New_York", hour: "numeric", minute: "2-digit" })} ET)`;
   const html = `<div style="font:15px/1.5 Arial,sans-serif;color:#0c173d">
 <p style="margin:0 0 12px">A visitor asked to chat with you live on your website. They write in ${langName}${lang === "es" ? "; you'll see their messages in English, and your replies reach them in Spanish (translated by AI)" : ""}.</p>
 <p style="margin:0 0 16px"><a href="${esc(link)}" style="background:#17c7c4;color:#0c173d;padding:10px 16px;border-radius:8px;font-weight:bold;text-decoration:none">Open the live chat</a></p>
@@ -132,7 +134,7 @@ async function sendLiveInvite({ link, lang, messages, page }) {
   const r = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ from: env.ALERT_FROM || "Anne at southernhl.com <onboarding@resend.dev>", to: alertTo(), subject, html }),
+    body: JSON.stringify({ from: env.ALERT_FROM || "Anne at southernhl.com <onboarding@resend.dev>", to: alertTo(), subject, html, text: toText(html) }),
   }).catch((e) => ({ ok: false, status: 0, text: async () => e.message }));
   if (!r.ok) { console.error("live invite refused", r.status, (await r.text()).slice(0, 300)); return { ok: false, reason: "provider" }; }
   let id = ""; try { id = (await r.json()).id || ""; } catch (e) {}
