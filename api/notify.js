@@ -61,8 +61,8 @@ module.exports = async (req, res) => {
   // Preview-only test mode (the chat's #anne-test): nothing is emailed or sent to HubSpot.
   // The answer shows what the HubSpot lead would have been, so it can be checked first.
   if (b?.test === true && process.env.VERCEL_ENV !== "production")
-    return res.status(200).json({ ok: true, test: true, when, alert: buildAlert({ kind: "lead", messages, page, lead: { name, phone, email, loanType, consent: true, when, confirm: note } }) });
-  const r = await sendAlert({ kind: "lead", messages, page, lead: { name, phone, email, loanType, consent: true, when, confirm: note } });
+    return res.status(200).json({ ok: true, test: true, when, alert: buildAlert({ kind: "lead", messages, page, lead: { name, phone, email, loanType, lang, consent: true, when, confirm: note } }) });
+  const r = await sendAlert({ kind: "lead", messages, page, lead: { name, phone, email, loanType, lang, consent: true, when, confirm: note } });
   // the same request goes into HubSpot when that is switched on (api/_hubspot.js); the visitor's answer doesn't wait on it failing
   if (r.ok) await sendLead({ name, phone, email, when, page, lang, messages }).catch(() => {});
   let confirm = "none";
