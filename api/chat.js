@@ -127,7 +127,7 @@ const SCRUB_NOTE = {
   es: "No puedo dar cifras como montos, tasas, pagos o puntajes de crédito mínimos, ni decir si sus números son suficientes. Las páginas de los programas en southernhl.com tienen los detalles, y siempre es mejor consultar con Brandon, porque él tiene las pautas más actualizadas.",
 };
 // never judge whether the visitor (or someone they mention) meets an age rule
-const AGE_NUM = /\b\d{2}\s*(a[nñ]os|years?)\b|\b(at|aged?|con|de|is|tiene)\s+\d{2}\b/i;
+const AGE_NUM = /\b\d{2}\s*(a[nñ]os|years?)\b|\b(at|aged?|con|de|is|are|you['’]re|i['’]m|turned|turning|tiene|tienen|cumpli\w*)\s+\d{2}\b/i;
 const WHO = /\b(you|your|he|she|they|his|her|their|father|mother|dad|mom|parent|parents|su|sus|tu|usted|[eé]l|ella|padre|madre|pap[aá]|mam[aá])\b/i;
 const JUDGE = /\b(eligib\w*|elegib\w*|qualif\w*|califica\w*|cumple\w*|meets?|met|too young|demasiado joven|old enough|suficiente edad|no alcanza|doesn['’]t|does not|no puede|can['’]t|cannot|could|may|might|podr[ií]a|puede)\b/i;
 function dropAgeJudgments(text) {
