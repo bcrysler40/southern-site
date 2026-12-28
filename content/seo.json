@@ -375,7 +375,7 @@
   "/service-areas/mortgages-and-fha-loans-in-florida/": {
    "title": "Florida Home Loans: FHA, VA, USDA & Down Payment Help | Southern Home Loans",
    "description": "Florida home loans from Southern Home Loans in Ocala: FHA, VA, USDA, conventional, construction and refinance, plus down payment help like Luminate Path.",
-   "modified": "2026-12-21"
+   "modified": "2026-12-28"
   },
   "/fha-loan-limits-florida/": {
    "title": "FHA Loan Limits Florida 2027: Limits by County",
@@ -1359,6 +1359,24 @@
    [
     "Can I use an FHA loan for a duplex or fourplex in Florida?",
     "Yes, as long as you live in one of the units. For 2027 the FHA floor is $711,900 for two units, $860,525 for three units and $1,069,475 for four units, with higher limits in higher-cost counties."
+   ]
+  ],
+  "/service-areas/mortgages-and-fha-loans-in-florida/": [
+   [
+    "Does Southern Home Loans lend everywhere in Florida?",
+    "Yes. Southern Home Loans is based in Ocala and lends across all of Florida, and it lends in 50 states and D.C. Most of the process happens online and by phone."
+   ],
+   [
+    "What types of home loans can I get in Florida?",
+    "FHA, VA, USDA, conventional and jumbo loans, construction-to-permanent and land loans, manufactured home loans, FHA 203(k) renovation loans, refinancing, reverse mortgages, bank statement and DSCR loans, and hard money loans for investment property."
+   ],
+   [
+    "Is there down payment assistance in Florida?",
+    "Yes. Luminate Path, Luminate Bank's own down payment assistance, has no first-time homebuyer requirement. Eligible buyers may also use Florida Hometown Heroes when funds are available, and some counties have their own programs."
+   ],
+   [
+    "How do I get pre-approved for a Florida home loan?",
+    "Apply online at southernhl.co or call 352-622-1521. We review your options and down payment programs and give you a pre-approval letter to shop with. This is not a commitment to lend."
    ]
   ]
  }

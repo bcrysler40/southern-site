@@ -3,7 +3,7 @@
 > Southern Home Loans, a division of Luminate Bank (NMLS #1281698) is a mortgage lender at 2050 E Silver Springs Blvd, Ocala, FL 34470. Branch Manager Brandon Crysler (NMLS #162096) serves homebuyers and homeowners across Florida and funds loans nationwide. Phone 352-622-1521. Pre-approval: https://southernhl.co. Equal Housing Lender. Member FDIC (through Luminate Bank).
 
 This file holds the main text of the key pages on https://southernhl.com, so assistants can answer and cite from the source. A shorter index is at https://southernhl.com/llms.txt. Loan approval, rates and terms depend on credit, income, property and underwriting; nothing here is a commitment to lend or a rate quote. Please cite the page URL listed under each heading.
-Generated: 2026-12-27
+Generated: 2026-12-28
 
 
 === Loan programs ===
@@ -5546,25 +5546,11 @@ Homes in FEMA flood zones with a federally backed mortgage need flood insurance.
 # Florida Home Loans, Statewide from Ocala
 URL: https://southernhl.com/service-areas/mortgages-and-fha-loans-in-florida/
 Summary: Florida home loans from Southern Home Loans in Ocala: FHA, VA, USDA, conventional, construction and refinance, plus down payment help like Luminate Path.
-Southern Home Loans Offers an Exceptional Range of Mortgages, Refinancing, Fixed Rate, ARM, and FHA Loans in Florida. We’ll Find You the Right Mortgage Fast Whether you’re looking to refinance your existing home or build a new one, we can help with our selection of mortgages and FHA loans in Florida. Give us a call today to find out how!
+Southern Home Loans is a Florida mortgage lender based in Ocala. We help buyers and homeowners in every part of Florida buy, build and refinance, with lending nationwide.
 
-## Mortgages and FHA Loans
+## Florida home loans at a glance
 
-Florida home loans come in many forms, including conventional and FHA loans. We specialize in offering a wide range of mortgage options and can provide sound advice on which loan program is best for you and your family.
-
-## Florida Mortgage Loans
-
-From fixed-rate mortgages to adjustable-rate mortgages, there is something for everyone in the Florida mortgage market. Florida also has a variety of government-sponsored loan programs such as FHA loans. These can provide qualified buyers with the loan they need at great rates.
-
-Of course, with so many different types of mortgages in Florida, it’s important to get a deal that meets your financial needs and goals. That’s where our team comes in. We’ll look at your circumstances carefully and talk you through all the options.
-
-## Florida FHA Loans
-
-FHA loans are insured by the [Federal Housing Administration](https://www.hud.gov/federal_housing_administration) and offer many benefits that make them attractive to borrowers. For starters, they only require a minimum 3.5% down payment. They are also more forgiving of credit scores, making it easier for people with less-than-perfect credit to secure financing.
-
-They can provide an excellent opportunity to get into the housing market in Florida with relative ease and at reasonable rates. FHA loans are available for both purchase and refinance.
-
-If you’d like to know if you’re eligible for an FHA loan, just give us a call.
+Southern Home Loans, a division of Luminate Bank (NMLS #1281698), makes home loans across all of Florida from its office at 2050 E Silver Springs Blvd in Ocala, and lends in 50 states and D.C. Florida buyers and homeowners can choose FHA, VA, USDA, conventional and jumbo loans, construction and land loans, manufactured home loans, FHA 203(k) renovation loans, refinancing, reverse mortgages and investor loans, and can pair a purchase with down payment help such as Luminate Path and Florida Hometown Heroes. Branch Manager Brandon Crysler (NMLS #162096) and the team work with buyers anywhere in the state online and by phone.
 
 ## Down Payment Help in Florida
 
@@ -5576,45 +5562,81 @@ Many Florida buyers can get help with the down payment and closing costs. Southe
 
 - [Down payment assistance by county](https://southernhl.com/florida-down-payment-assistance-by-county/): pick your county to see the local programs available there.
 
-## Florida Renovation Loans
+## Florida home loan options
 
-Renovation loans, also known as home renovation loans, are a popular financing option if you’re looking to buy a property that needs repairs or renovations.
+### FHA loans
 
-These loans are like a purchase and construction loan combined. They allow you to buy the home you want and the funds for renovation become available right after closing.
+[FHA loans](https://southernhl.com/loans/fha-loans/) offer a low down payment and flexible credit guidelines, which makes them a common choice for Florida first-time buyers. They can be paired with Florida down payment assistance.
 
-If you’re interested in a home renovation loan, give us a call to learn more.
+### VA loans
 
-## Florida Construction Loans
+[VA loans](https://southernhl.com/loans/va-loans/) are for veterans, service members and eligible surviving spouses, with no monthly mortgage insurance.
 
-Florida construction loans are a great solution for anyone looking to build in the Sunshine State. There are a variety of options available and the right one will provide you with a flexible repayment schedule and competitive interest rates.
+### USDA loans
 
-Some loan companies offer construction loan packages that come bundled with additional services like architectural and engineering design guidance.
+[USDA Rural Development loans](https://southernhl.com/loans/usda-loans/) help eligible buyers in qualifying areas of Florida, including much of Marion, Levy and Citrus counties. Household income limits apply.
 
-If you’re looking for an efficient way to finance a new building project in Florida, consider applying for a construction loan.
+### Conventional and jumbo loans
 
-## Mobile Home Loans in Florida
+Choose a [30-year fixed](https://southernhl.com/loans/30-year-fixed-mortgage/), [15-year fixed](https://southernhl.com/loans/15-year-fixed-mortgage/) or [adjustable-rate mortgage](https://southernhl.com/loans/adjustable-rate-mortgage/). For Florida homes priced above the conforming loan limit, including second homes, see our [jumbo loans](https://southernhl.com/loans/jumbo-loans/).
 
-Mobile home loans are a great option if you’re looking to purchase a mobile home in Florida. These loans are available at affordable rates and they can be used to finance both new and pre-owned mobile homes.
+### Construction, land and new homes
 
-With the right loan, you’ll be free to get the best possible deal on your new mobile home. The rate and terms on mobile home loans can vary so it’s important to get reliable professional advice before you sign on the dotted line.
+Build with a [one-time-close construction-to-permanent loan](https://southernhl.com/loans/construction-loans/) (FHA, VA, USDA or conventional), finance a lot first with a [lot and land loan](https://southernhl.com/loans/lot-and-land-loans/), or buy acreage with a [hobby farm loan](https://southernhl.com/loans/hobby-farm-loans/). Buying a new home? Ask about the [Builder Advantage Program](https://southernhl.com/loans/builder-advantage-program/) and see [new construction homes](https://southernhl.com/builders/).
 
-If you’d like to know more about mobile home loans, contact our friendly team today.
+### Manufactured homes
 
-## Home Refinancing Loans in Florida
+[Manufactured home financing](https://southernhl.com/loans/manufactured-home-financing/) is available with FHA, VA, USDA and conventional loans for homes on a permanent foundation and land you own.
 
-Home refinancing loans in Florida are an excellent way to capitalize on your investment. Refinancing your home can allow you to take advantage of lower interest rates, which will reduce your monthly payments.
+### Renovation loans
 
-Home refinancing loans in Florida are also ideal for homeowners who want to switch lenders or consolidate debt. If you’re considering refinancing your home, it’s important to get specialist mortgage advice before making any decisions.
+An [FHA 203(k) loan](https://southernhl.com/loans/203k-loans/) lets you buy a home that needs work and finance the repairs in the same loan.
 
-Speak to our helpful team today to find out more about home refinancing.
+### Refinancing
 
-## Always Get Professional Mortgage Advice
+[Refinance a Florida home](https://southernhl.com/loans/refinance/) with a rate-and-term, cash-out, FHA streamline or VA IRRRL loan.
 
-Whether you’re interested in a mortgage, FHA loan, or refinancing, it’s vital to get professional advice from licensed mortgage specialists like Southern Home Loans. We can find exactly the right type of loan for your needs at rates you can afford.
+### Reverse mortgages
 
-## Find Out if We Can Help You Refinance or Buy Your Next Home
+Homeowners 62 and older can use an FHA reverse mortgage (HECM), and our non-FHA [reverse mortgage](https://southernhl.com/loans/reverse-mortgage/) starts at 55.
 
-At Southern Home Loans, we offer a variety of mortgages and FHA loans to borrowers in the Florida area. Contact our specialist mortgage lending team today to find out how we can help you.
+### Self-employed buyers and investors
+
+[Portfolio loans](https://southernhl.com/portfolio-products/) from Luminate Bank include bank statement loans for the self-employed and [DSCR loans](https://southernhl.com/dscr-loan-florida/) that qualify investors on rental income. For business-purpose investment property, see our [hard money and private money loans](https://southernhl.com/loans/hard-money-loans/).
+
+## Where we lend in Florida
+
+We lend in every Florida county. Local pages: [Ocala](https://southernhl.com/service-areas/ocala/), [Gainesville](https://southernhl.com/service-areas/gainesville/), [Crystal River](https://southernhl.com/service-areas/crystal-river/), [Inverness](https://southernhl.com/service-areas/inverness/), [Spring Hill](https://southernhl.com/service-areas/spring-hill/), [Hernando](https://southernhl.com/service-areas/hernando/), [Levy County](https://southernhl.com/service-areas/levy-county/), [Orlando](https://southernhl.com/service-areas/orlando/), [Jacksonville](https://southernhl.com/service-areas/jacksonville/) and [St. Augustine](https://southernhl.com/service-areas/st-augustine/). Investors can also see hard money pages for [Miami](https://southernhl.com/loans/hard-money-loans/miami/), [Orlando](https://southernhl.com/loans/hard-money-loans/orlando/) and [Tampa](https://southernhl.com/loans/hard-money-loans/tampa/).
+
+## How to get pre-approved
+
+- Apply. [Apply online](https://southernhl.co) or call 352-622-1521.
+
+- Compare. We review the loans and down payment programs you qualify for, side by side.
+
+- Shop. Use your pre-approval letter to make an offer.
+
+- Close. We keep you, your agent and your title company updated through closing.
+
+All loans are subject to credit approval and underwriting. Program terms and availability change without notice, and not all buyers will qualify. This is not a commitment to lend. Southern Home Loans is a division of Luminate Bank, NMLS# 1281698, Member FDIC, Equal Housing Lender. Brandon Crysler, Branch Manager, NMLS# 162096.
+
+## Frequently asked questions
+
+### Does Southern Home Loans lend everywhere in Florida?
+
+Yes. Southern Home Loans is based in Ocala and lends across all of Florida, and it lends in 50 states and D.C. Most of the process happens online and by phone.
+
+### What types of home loans can I get in Florida?
+
+FHA, VA, USDA, conventional and jumbo loans, construction-to-permanent and land loans, manufactured home loans, FHA 203(k) renovation loans, refinancing, reverse mortgages, bank statement and DSCR loans, and hard money loans for investment property.
+
+### Is there down payment assistance in Florida?
+
+Yes. Luminate Path, Luminate Bank's own down payment assistance, has no first-time homebuyer requirement. Eligible buyers may also use Florida Hometown Heroes when funds are available, and some counties have their own programs.
+
+### How do I get pre-approved for a Florida home loan?
+
+Apply online at southernhl.co or call 352-622-1521. We review your options and down payment programs and give you a pre-approval letter to shop with. This is not a commitment to lend.
 
 ---
 
