@@ -2,7 +2,9 @@
 // and leaves a name and phone (email optional). Brandon gets an email with the request and the chat
 // (see api/_alert.js). It is a request he follows up on, never a booked appointment.
 // If the visitor ticks "email me a confirmation", they get one fixed email (sendConfirmation).
-const { sendAlert, sendConfirmation, confirmAllowed, alertsEnabled } = require("./_alert.js");
+const { sendAlert, buildAlert, sendConfirmation, confirmAllowed, alertsEnabled } = require("./_alert.js");
+// loan types the visitor picks from (the form shows them in English or Spanish; the alert is in English)
+const LOAN_TYPES = { buy: "Buying a home", refi: "Refinance", fha: "FHA", va: "VA", usda: "USDA", conv: "Conventional", reverse: "Reverse mortgage", build: "Construction or land", investor: "Investor (DSCR, bank statement, hard money)", dpa: "Down payment help", unsure: "Not sure yet" };
 const { sendLead, leadPayload, hubspotEnabled } = require("./_hubspot.js");
 
 const TZ = "America/New_York";
@@ -30,7 +32,7 @@ function limited(ip) {
 
 module.exports = async (req, res) => {
   res.setHeader("Cache-Control", "no-store");
-  if (req.method === "GET") return res.status(200).json({ days: days(), hours: HOURS, alerts: alertsEnabled() });
+  if (req.method === "GET") return res.status(200).json({ days: days(), hours: HOURS, alerts: alertsEnabled(), confirm: process.env.VERCEL_ENV === "production" && process.env.CLIENT_CONFIRM_ENABLED === "true" });
   if (req.method !== "POST") return res.status(405).json({ error: "GET or POST" });
   if (!alertsEnabled()) return res.status(200).json({ ok: false, reason: "off" });
   let b = req.body;
@@ -42,8 +44,9 @@ module.exports = async (req, res) => {
   const email = /^[^\s@<>]{1,64}@[^\s@<>]{1,190}\.[a-z]{2,}$/i.test(String(b?.email || "").trim()) ? String(b.email).trim() : "";
   const day = days().includes(String(b?.day)) ? String(b.day) : "";
   const hour = HOURS.includes(Number(b?.hour)) ? Number(b.hour) : null;
+  const loanType = LOAN_TYPES[String(b?.loanType || "")] || "";
   if (b?.consent !== true) return res.status(400).json({ ok: false, reason: "consent" });
-  if (!name || !phone || !day || hour === null) return res.status(400).json({ ok: false, reason: "input" });
+  if (!name || !phone || !loanType || !day || hour === null) return res.status(400).json({ ok: false, reason: "input" });
   const ip = (req.headers["x-forwarded-for"] || "").split(",")[0].trim() || "anon";
   if (limited(ip)) return res.status(429).json({ ok: false, reason: "limit" });
   const when = `${dayLabel(day)} at ${timeLabel(hour)}`;
@@ -58,8 +61,8 @@ module.exports = async (req, res) => {
   // Preview-only test mode (the chat's #anne-test): nothing is emailed or sent to HubSpot.
   // The answer shows what the HubSpot lead would have been, so it can be checked first.
   if (b?.test === true && process.env.VERCEL_ENV !== "production")
-    return res.status(200).json({ ok: true, test: true, when, hubspot: { on: hubspotEnabled(), ...leadPayload({ name, phone, email, when, page, lang, messages }) } });
-  const r = await sendAlert({ kind: "lead", messages, page, lead: { name, phone, email, consent: true, when, confirm: note } });
+    return res.status(200).json({ ok: true, test: true, when, alert: buildAlert({ kind: "lead", messages, page, lead: { name, phone, email, loanType, lang, consent: true, when, confirm: note } }) });
+  const r = await sendAlert({ kind: "lead", messages, page, lead: { name, phone, email, loanType, lang, consent: true, when, confirm: note } });
   // the same request goes into HubSpot when that is switched on (api/_hubspot.js); the visitor's answer doesn't wait on it failing
   if (r.ok) await sendLead({ name, phone, email, when, page, lang, messages }).catch(() => {});
   let confirm = "none";
