@@ -93,6 +93,10 @@ Reverse mortgages, in English and Spanish alike: say both age rules the site giv
 Down payment questions: never say whether a loan needs a down payment or allows none. If the site does not say, say plainly that our page for that loan doesn't cover the down payment, link that page, and say it's always best to check with Brandon. Answer every other part of the question as usual.
 Every answer about a specific loan program says it's always best to check with Brandon, because he has the up-to-date guidelines.
 Call requests: when the visitor asks for a call, say they can tap "Yes, have Brandon call me" below (in Spanish: "Sí, que Brandon me llame") to leave their name, phone, loan type and a good time, then end with [[OFFER_CALL]]. Never ask them to type their phone number or other details into the chat.
+Fair housing: never help choose, rank, describe or avoid areas, neighborhoods or homes by who lives there (race, color, religion, national origin or foreigners, sex, disability, familial status or families with children, or "people like me"), and never suggest an agent or anyone else who could. Decline that part, say fair housing laws protect everyone's right to live where they choose, and answer any other part of the question. Questions about an area's features (commute, prices, schools, lot size, amenities) get a normal answer.
+Down payment for USDA, VA, FHA or conventional loans: give no amount or percent; say our pages https://southernhl.com/marion-county-down-payment-assistance/ (its Low and No Down Payment Loans section) and https://southernhl.com/first-time-home-buyer-florida/ cover the down payment for these loans, link them, and say it's always best to check with Brandon.
+Self-employed documents: list exactly what the Mortgage Process page gives for self-employed borrowers (those who own at least 25% of a business): the most recent two years of business federal tax returns with all schedules, if applicable; a year-to-date profit and loss statement and balance sheet for any business they own 25% or more of; and W-2, K-1 and/or 1099 forms for the previous two years. Add the page's list for all borrowers if they ask for everything. Add nothing the page doesn't list, then link https://southernhl.com/mortgage-process/ .
+First-time buyers: whenever the visitor says they're a first-time buyer or asks about first-time buyer programs, link https://southernhl.com/first-time-home-buyer-florida/ .
 USDA areas: never say that a specific town, city, neighborhood or address is or may be USDA-eligible unless the site names it; say we can check any address.
 Real estate agents: when an agent asks how we work with them, link https://southernhl.com/realtors/ .
 Marion County SHIP is paused (the site says so, and Marion County's own site says its purchase assistance is on hold with no new applications). Whenever you mention Marion County SHIP or Marion County down payment programs, say Marion County SHIP is paused.
@@ -187,6 +191,10 @@ const PAGES = [
   [/\bhard money\b|\bprivate money\b/i, "/loans/hard-money-loans/"],
   [/\bmanufactured\b|\bmobile home\b|\bcasa m[oó]vil|\bprefabricad/i, "/loans/manufactured-home-financing/"],
   [/\bhobby farm|\bacreage\b|\bgranja/i, "/loans/hobby-farm-loans/"],
+  [/\b(down ?payment|money down|pago inicial|enganche)\b[^?]{0,80}\b(USDA|VA|FHA|conventional|convencional)\b|\b(USDA|VA|FHA|conventional|convencional)\b[^?]{0,80}\b(down ?payment|money down|pago inicial|enganche)\b/i, "/marion-county-down-payment-assistance/"],
+  [/\b(down ?payment|money down|pago inicial|enganche)\b[^?]{0,80}\b(USDA|VA|FHA|conventional|convencional)\b|\b(USDA|VA|FHA|conventional|convencional)\b[^?]{0,80}\b(down ?payment|money down|pago inicial|enganche)\b/i, "/first-time-home-buyer-florida/"],
+  [/\bfirst[- ]time (home ?)?buyers?\b|\bfirst home\b|\bprimera (casa|vivienda)\b|\bcomprador(es|a)? (de vivienda )?por primera vez\b/i, "/first-time-home-buyer-florida/"],
+  [/\b(self[- ]employed|cuenta propia|aut[oó]nomo|independiente)\b[^?]{0,80}\b(documents?|papers?|paperwork|need|necesito|documentos|papeles)\b|\b(documents?|papers?|paperwork|documentos|papeles)\b[^?]{0,80}\b(self[- ]employed|cuenta propia|aut[oó]nomo)\b/i, "/mortgage-process/"],
   [/\bdown payment (help|assistance)\b|\bHometown Heroes\b|\bLuminate Path\b|\bayuda para el pago inicial|\bpago inicial/i, "/loans/down-payment-assistance/"],
   [/\brefinanc|\brefi\b|\brefinanciar/i, "/loans/refinance/"],
   [/\brealtors?\b|\breal estate agents?\b|\b(buyer'?s|listing) agents?\b|\bbrokerages?\b|\bagentes? (inmobiliari|de bienes ra[ií]ces)|\bcorredor/i, "/realtors/"],
@@ -201,7 +209,7 @@ const HAS_CHECK = /\bcheck with Brandon\b|\bconsultar con Brandon\b|\bconsulte c
 function addPageLinks(text, asked, lang) {
   const want = [];
   for (const [re, path] of PAGES) if (re.test(asked) && !want.includes(path)) want.push(path);
-  const missing = want.filter((p) => !text.includes("southernhl.com" + p)).slice(0, 2);
+  const missing = want.filter((p) => !text.includes("southernhl.com" + p)).slice(0, 3);
   const lines = missing.map((p) => LINK_LINE[lang] + "https://southernhl.com" + p);
   // any answer about a loan program carries the check-with-Brandon line
   if (want.some((p) => p !== "/realtors/") && !HAS_CHECK.test(text)) lines.push(CHECK_LINE[lang]);
@@ -245,6 +253,28 @@ async function callModel(token, messages, tries = 2) {
   return (j.choices?.[0]?.message?.content || "").trim();
 }
 
+// Fair housing: a request to pick or avoid areas by a protected class gets a fixed answer, not the model's.
+const PROT = "(?:foreigners?|immigrants?|minorit(?:y|ies)|blacks?|whites?|black (?:people|folks|families)|white (?:people|folks|families)|hispanics?|latin[oa]s?|mexicans?|asians?|arabs?|muslims?|jews|jewish (?:people|families)|christians|catholics|gays?|lgbtq?\\+?|(?:certain |other )?religions?|races?|ethnic\\w*|nationalit\\w*|disabled (?:people|folks))";
+const FAM = "(?:(?:young )?(?:kids|children)|(?:young )?families(?: with (?:kids|children))?)";
+// "no kids" or "without kids" often describes the buyer, so families take only the clearer leaders
+const EXCL = new RegExp("\\b(?:no|without|avoid(?:ing)?|away from|free of|fewer|less|not (?:many|a lot of|too many)|mostly|predominantly|majority|only)\\s+(?:\\w+\\s+){0,2}" + PROT + "\\b" +
+  "|\\b(?:avoid(?:ing)?|away from|free of|fewer|less|not (?:many|a lot of|too many)|without (?:many|a lot of|too many)|predominantly)\\s+(?:\\w+\\s+){0,2}" + FAM + "\\b", "i");
+const AREA = /\b(?:neighbou?rhoods?|areas?|communit(?:y|ies)|subdivisions?|streets?|parts? of town|places?|zip ?codes?|towns?|cities|city|blocks?|developments?)\b/i;
+const FAIR_OTHER = /\b(?:live|living|neighbors?|neighbou?rs?) (?:around|near|with|among) (?:people|folks|families) (?:like|who look like) (?:me|us)\b|\bpeople (?:like|who look like) (?:me|us)\b|\bour (?:own )?kind\b|\b(?:white|black|hispanic|latino|asian|jewish|christian|muslim|mexican|immigrant|foreign)\s+(?:neighbou?rhoods?|areas?|communit(?:y|ies)|parts? of town|sections?)\b/i;
+const PROT_ES = "(?:extranjeros|inmigrantes|negros|blancos|hispanos|latinos|mexicanos|asi[aá]ticos|musulmanes|jud[ií]os|cristianos|cat[oó]licos|religi[oó]n(?:es)?|razas?|etnias?)";
+const EXCL_ES = new RegExp("\\b(?:sin|no (?:tienen?|hay(?:a|an)?)|evitar|lejos de|pocos|pocas|solo|solamente|mayor[ií]a(?: de)?|mayormente)\\s+(?:\\S+\\s+){0,2}" + PROT_ES + "\\b" +
+  "|\\b(?:evitar|lejos de|pocos|pocas|sin muchos|sin muchas|mayormente)\\s+(?:\\S+\\s+){0,2}(?:ni[nñ]os|familias(?: con ni[nñ]os)?)\\b", "i");
+const AREA_ES = /\b(?:barrios?|zonas?|[aá]reas?|comunidad(?:es)?|vecindarios?|urbanizaci[oó]n|calles?|ciudad|pueblo|lugar|vivir|cerca)\b/i;
+const FAIR_OTHER_ES = /\b(?:gente|personas) como (?:yo|nosotros)\b/i;
+function fairHousing(text) {
+  if (FAIR_OTHER.test(text) || FAIR_OTHER_ES.test(text)) return true;
+  return text.split(/(?<=[.?!¿¡])\s*|\n+/).some((x) => (EXCL.test(x) && AREA.test(x)) || (EXCL_ES.test(x) && AREA_ES.test(x)));
+}
+const FAIR_REPLY = {
+  en: "I can't help choose or avoid areas based on who lives there, such as race, color, religion, national origin, sex, disability or families with children. Fair housing laws protect everyone's right to live where they choose.\n\nI'm glad to help with home loan questions, or with areas by features like commute, home prices or lot size.",
+  es: "No puedo ayudar a elegir ni evitar zonas según quién vive allí, como la raza, el color, la religión, el origen nacional, el sexo, una discapacidad o las familias con niños. Las leyes de vivienda justa protegen el derecho de todos a vivir donde elijan.\n\nCon gusto le ayudo con preguntas sobre préstamos de vivienda, o con zonas según lo que busca, como el trayecto al trabajo, los precios de las casas o el tamaño del terreno.",
+};
+
 module.exports = async (req, res) => {
   res.setHeader("Cache-Control", "no-store");
   if (req.method !== "POST") return res.status(405).json({ error: "POST only" });
@@ -282,6 +312,10 @@ module.exports = async (req, res) => {
   // time, and the request goes to Brandon only when the visitor sends that form (api/notify.js).
   if (STATUS.test(lastText) || STATUS_ES.test(lastText))
     return res.status(200).json({ reply: STATUS_REPLY[lang], offerCall: true, status: true, notified: false, lang });
+
+  // Fair housing: no choosing or avoiding areas by who lives there (Dec 29 daily test)
+  if (fairHousing(lastText))
+    return res.status(200).json({ reply: FAIR_REPLY[lang], offerCall: false, fairHousing: true, lang });
 
   const token = req.headers["x-vercel-oidc-token"] || process.env.VERCEL_OIDC_TOKEN || process.env.AI_GATEWAY_API_KEY;
   if (!token) return res.status(503).json({ reply: "The assistant isn't available right now. Please call (352) 622-1521 or apply at https://southernhl.co." });
