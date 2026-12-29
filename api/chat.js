@@ -126,7 +126,7 @@ const OWN_NUMBERS_ES = /\b(su|tu|sus|tus)\b[^.!?\n]{0,40}\b(puntaje|puntuaci[oó
 const SCORE_NUM = /\b(scores?|puntajes?|puntuaci[oó]n|puntuaciones)\b[^.!?\n]{0,30}\b[3-8]\d{2}\b|\b[3-8]\d{2}\b[^.!?\n]{0,25}\b(scores?|puntajes?|puntuaci[oó]n)\b/i;
 const MONEY_NEAR = /\$\s?\d[\d,.]*\s*(k|m|million|thousand)?[^.!?\n]{0,40}(per month|a month|\/mo|monthly|payment|down|closing cost|fee|al mes|mensual|pago|enganche|cuota|costos? de cierre|tarifa)/i;
 // any dollar amount, or "N million / thousand", is a figure (Brandon: "No figures")
-const MONEY_ANY = /\$\s?\d|\b\d[\d,.]*\s?(k\b|million|mill[oó]n(es)?|thousand|mil d[oó]lares)/i;
+const MONEY_ANY = /\$\s?\d|\b\d[\d,.]*\s?(k\b(?!-)|million|mill[oó]n(es)?|thousand|mil d[oó]lares)/i;
 // a business-ownership share ("own 25% or more", from the Mortgage Process page) is not a loan figure
 const OWN_PCT = /\b(?:own(?:s|ing)?|owner(?:ship)?|due[nñ][oa]s?|propietari[oa]s?)\b[^.!?\n]{0,30}?\b25\s?%|\b25\s?%[^.!?\n]{0,40}?\b(?:ownership|of (?:a|any|the) (?:business|company|corporation|partnership)|o m[aá]s(?: de| del)? (?:un|una|cualquier|la|el)? ?(?:negocio|empresa|corporaci[oó]n|sociedad))/gi;
 const BAD = (raw) => { const s = raw.replace(OWN_PCT, ""); return NUM_PCT.test(s) || MONEY_ANY.test(s) || MONEY_NEAR.test(s) || NO_DOWN.test(s) || NO_DOWN_ES.test(s) || OWN_NUMBERS.test(s) || OWN_NUMBERS_ES.test(s) || SCORE_NUM.test(s); };
