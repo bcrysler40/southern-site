@@ -10,9 +10,9 @@ const { sendLead, leadPayload, hubspotEnabled } = require("./_hubspot.js");
 const TZ = "America/New_York";
 const HOURS = [9, 10, 11, 12, 13, 14, 15, 16, 17]; // call times offered, Eastern (assumed business hours)
 // Days offered: the next 14 days, Monday to Saturday, starting tomorrow (Eastern).
-function days() {
+function days(start = 1) {
   const out = [], now = Date.now();
-  for (let i = 1; i <= 14; i++) {
+  for (let i = start; i <= 14; i++) {
     const d = new Date(now + i * 86400_000);
     const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit", weekday: "short" }).formatToParts(d).map((x) => [x.type, x.value]));
     if (p.weekday === "Sun") continue;
@@ -42,7 +42,8 @@ module.exports = async (req, res) => {
   const digits = String(b?.phone || "").replace(/\D/g, "").replace(/^1(?=\d{10}$)/, "");
   const phone = /^[2-9]\d{2}[2-9]\d{6}$/.test(digits) ? `(${digits.slice(0, 3)}) ${digits.slice(3, 6)}-${digits.slice(6)}` : "";
   const email = /^[^\s@<>]{1,64}@[^\s@<>]{1,190}\.[a-z]{2,}$/i.test(String(b?.email || "").trim()) ? String(b.email).trim() : "";
-  const day = days().includes(String(b?.day)) ? String(b.day) : "";
+  const day = days(0).includes(String(b?.day)) // today too, so a form opened before midnight still goes through
+     ? String(b.day) : "";
   const hour = HOURS.includes(Number(b?.hour)) ? Number(b.hour) : null;
   const loanType = LOAN_TYPES[String(b?.loanType || "")] || "";
   if (b?.consent !== true) return res.status(400).json({ ok: false, reason: "consent" });
