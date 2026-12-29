@@ -127,7 +127,9 @@ const SCORE_NUM = /\b(scores?|puntajes?|puntuaci[oó]n|puntuaciones)\b[^.!?\n]{0
 const MONEY_NEAR = /\$\s?\d[\d,.]*\s*(k|m|million|thousand)?[^.!?\n]{0,40}(per month|a month|\/mo|monthly|payment|down|closing cost|fee|al mes|mensual|pago|enganche|cuota|costos? de cierre|tarifa)/i;
 // any dollar amount, or "N million / thousand", is a figure (Brandon: "No figures")
 const MONEY_ANY = /\$\s?\d|\b\d[\d,.]*\s?(k\b|million|mill[oó]n(es)?|thousand|mil d[oó]lares)/i;
-const BAD = (s) => NUM_PCT.test(s) || MONEY_ANY.test(s) || MONEY_NEAR.test(s) || NO_DOWN.test(s) || NO_DOWN_ES.test(s) || OWN_NUMBERS.test(s) || OWN_NUMBERS_ES.test(s) || SCORE_NUM.test(s);
+// a business-ownership share ("own 25% or more", from the Mortgage Process page) is not a loan figure
+const OWN_PCT = /\b(?:own(?:s|ing)?|owner(?:ship)?|due[nñ][oa]s?|propietari[oa]s?)\b[^.!?\n]{0,30}?\b25\s?%|\b25\s?%[^.!?\n]{0,40}?\b(?:ownership|of (?:a|any|the) (?:business|company|corporation|partnership)|o m[aá]s(?: de| del)? (?:un|una|cualquier|la|el)? ?(?:negocio|empresa|corporaci[oó]n|sociedad))/gi;
+const BAD = (raw) => { const s = raw.replace(OWN_PCT, ""); return NUM_PCT.test(s) || MONEY_ANY.test(s) || MONEY_NEAR.test(s) || NO_DOWN.test(s) || NO_DOWN_ES.test(s) || OWN_NUMBERS.test(s) || OWN_NUMBERS_ES.test(s) || SCORE_NUM.test(s); };
 const SCRUB_NOTE = {
   en: "I can't give figures like amounts, rates, payments or minimum credit scores, or say whether your own numbers are enough. The program pages on southernhl.com have the details, and it's always best to check with Brandon, because he has the up-to-date guidelines.",
   es: "No puedo dar cifras como montos, tasas, pagos o puntajes de crédito mínimos, ni decir si sus números son suficientes. Las páginas de los programas en southernhl.com tienen los detalles, y siempre es mejor consultar con Brandon, porque él tiene las pautas más actualizadas.",
@@ -200,6 +202,7 @@ const PAGES = [
   [/\brealtors?\b|\breal estate agents?\b|\b(buyer'?s|listing) agents?\b|\bbrokerages?\b|\bagentes? (inmobiliari|de bienes ra[ií]ces)|\bcorredor/i, "/realtors/"],
 ];
 const LINK_LINE = { en: "You'll find the details on this page: ", es: "Encontrará los detalles en esta página: " };
+const LINKS_LINE = { en: "You'll find the details on these pages:", es: "Encontrará los detalles en estas páginas:" };
 // Brandon: "make sure she knows it's always best to check with Brandon since he has up-to-date guidelines"
 const CHECK_LINE = {
   en: "It's always best to check with Brandon, because he has the up-to-date guidelines.",
@@ -210,7 +213,9 @@ function addPageLinks(text, asked, lang) {
   const want = [];
   for (const [re, path] of PAGES) if (re.test(asked) && !want.includes(path)) want.push(path);
   const missing = want.filter((p) => !text.includes("southernhl.com" + p)).slice(0, 3);
-  const lines = missing.map((p) => LINK_LINE[lang] + "https://southernhl.com" + p);
+  const lines = missing.length > 1
+    ? [LINKS_LINE[lang] + "\n" + missing.map((p) => "https://southernhl.com" + p).join("\n")]
+    : missing.map((p) => LINK_LINE[lang] + "https://southernhl.com" + p);
   // any answer about a loan program carries the check-with-Brandon line
   if (want.some((p) => p !== "/realtors/") && !HAS_CHECK.test(text)) lines.push(CHECK_LINE[lang]);
   if (!lines.length) return text;
