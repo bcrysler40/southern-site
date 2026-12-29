@@ -725,8 +725,66 @@ def render_home(p):
   <div class="btns"><a class="btn btn-navy" href="{APPLY}" target="_blank" rel="noopener">Get Pre-Approved</a><a class="btn btn-line" href="tel:{PHONE_TEL}">{ICON['phone']} {PHONE}</a></div>
 </div></div></section>""", has_quote=False)
 
+LEASEREO_PAGES = {
+    '/portfolio-products/',
+    '/dscr-loan-florida/',
+    '/loans/construction-loans/',
+    '/loans/hard-money-loans/',
+    '/loans/hard-money-loans/tampa/',
+    '/loans/hard-money-loans/orlando/',
+    '/loans/hard-money-loans/miami/',
+    '/fix-and-flip-loans-a-powerful-tool-for-real-estate-investors/',
+    '/service-areas/orlando/',
+    '/service-areas/st-augustine/',
+    '/service-areas/mortgages-and-fha-loans-in-florida/',
+    '/strategies-to-buy-your-dream-home-prior-to-selling-your-current-home-4-strategies-to-make-it-happen/',
+    '/owning-a-home-in-sunshine-state-your-guide-to-florida-property-tax-exemptions/',
+}
+
+def leasereo_card(url):
+    """Callout for investors and landlords; LeaseREO is a separate, optional self-service tool."""
+    if url not in LEASEREO_PAGES:
+        return ""
+    slug = url.strip("/").replace("/", "-")
+    href = esc(f"https://leasereo.com/?utm_source=southernhl&utm_medium=referral&utm_campaign={slug}")
+    return f"""<div class="block leasereo-card"><span class="eyebrow">For rental property owners</span>
+<h2>Renting out a property?</h2>
+<p>Post your rental, receive applications and keep leases, rent records and maintenance requests in one place. Listing is free on LeaseREO, a separate self-service platform, and using it is optional.</p>
+<a class="btn" href="{href}" rel="noopener">Own a rental? Manage it free with LeaseREO</a>
+<p class="leasereo-more"><a href="/first-time-landlord-checklist-florida/">Read the First-Time Landlord Checklist (Florida) →</a></p></div>"""
+
+def leasereo_in_post(p):
+    card = leasereo_card(p["url"])
+    body = p["body"]
+    if not card:
+        return body
+    # Place the card before the second main heading, after the reader has seen the introduction.
+    # Only split at a top-level heading so existing containers stay intact.
+    tops = []
+    depth = 0
+    for m in re.finditer(r"<(/?)(div|section|table|details|ul|ol|h2)\b[^>]*>", body):
+        closing, tag = m.group(1), m.group(2)
+        if tag == "h2":
+            if not closing and depth == 0:
+                tops.append(m.start())
+        else:
+            depth += -1 if closing else 1
+    if len(tops) >= 2:
+        return body[:tops[1]] + card + body[tops[1]:]
+    return body + card
+
 def render_content(p, crumbs=None, side_current="", show_grid_title="Explore loan options"):
     body, grid = render_sections(p.get("sections", []))
+    lr = leasereo_card(p.get("url"))
+    if lr:
+        # Insert after the first content block. Each top-level block is one rendered section.
+        depth, cut = 0, None
+        for m in re.finditer(r"<(/?)div\b[^>]*>", body):
+            depth += -1 if m.group(1) else 1
+            if depth == 0:
+                cut = m.end()
+                break
+        body = body[:cut] + lr + body[cut:] if cut is not None else body + lr
     grid_html = f"""<section class="s alt"><div class="wrap"><div class="s-head"><h2>{esc(show_grid_title)}</h2></div>{loan_cards()}</div></section>""" if grid else ""
     ap = p.get("url") not in NO_APPLY
     band = cta_band() if ap else cta_band("Ready to run the numbers?", "Talk with Brandon and the Southern Home Loans team today.", apply=False)
@@ -761,7 +819,7 @@ def render_post(p):
     feat = f'<div class="post-feature"><img src="{p["image"]}" alt="{esc(p.get("image_alt") or p["h1"])}" fetchpriority="high"></div>' if p.get("image") else ""
     related = [x for x in POSTS if x["url"] != p["url"] and x.get("category") == p.get("category")][:3] or [x for x in POSTS if x["url"] != p["url"]][:3]
     main = hero + feat + f"""<section class="s" style="padding-top:56px"><div class="wrap content-grid">
-  <article class="prose content">{p['body']}{post_faq(p)}
+  <article class="prose content">{leasereo_in_post(p)}{post_faq(p)}
     <div class="author"><img src="{BRANDON}" alt="Brandon Crysler" width="76" height="76"><div><b><a href="/author/brandon/" rel="author">Brandon Crysler</a></b><br>Branch Manager and Loan Officer, {LEGAL_NAME} · NMLS# {NMLS}. Questions about this article? <a href="tel:{PHONE_TEL}">Call {PHONE}</a>.</div></div>
     <p class="post-legal" style="font-size:.85rem;opacity:.8;margin-top:18px">{LEGAL_NAME} (NMLS# {LUMINATE_NMLS}), {ADDRESS[0]}, {ADDRESS[1]}, serving Ocala, Marion County and across Florida. Equal Housing Lender. This article is for general education and is not a commitment to lend or a rate quote; loan approval, rates and terms depend on credit, income, property and underwriting.</p>
     <div style="margin-top:44px">{quote_form("Talk to a loan officer", heading=p.get("url") not in QUOTE_NO_HEADING)}</div>
