@@ -287,6 +287,13 @@ const SSN_REPLY = {
   es: "Por favor no comparta su número de Seguro Social ni otros números privados en este chat. Aquí no puedo revisar su crédito. Cuando esté listo, puede solicitar de forma segura en https://southernhl.co , y Brandon puede revisar su situación completa.",
 };
 
+// USDA with down payment assistance (Dec 30 daily test): only what the pages support, with "may"
+const USDA_DPA = /\b(?:USDA|RHS)\b[\s\S]{0,120}\b(?:hometown heroes|fl(?:orida)? assist|luminate path|down ?payment (?:assistance|help|programs?)|DPA|HFA|SHIP|ayuda para el pago inicial|asistencia)\b|\b(?:hometown heroes|fl(?:orida)? assist|luminate path|down ?payment (?:assistance|help|programs?)|DPA|HFA|SHIP|ayuda para el pago inicial|asistencia)\b[\s\S]{0,120}\b(?:USDA|RHS)\b/i;
+const USDA_DPA_REPLY = {
+  en: "Our down payment assistance page says Florida Hometown Heroes and the county housing finance authority programs may be paired with a USDA first mortgage, and our Marion County page says the Escambia County HFA assistance offered there is used with FHA, VA or USDA loans. Our site doesn't say whether FL Assist or Luminate Path can be used with a USDA loan, so Brandon can confirm that. Each program has its own requirements, and it's always best to check with Brandon, because he has the up-to-date guidelines.\n\nYou'll find the details on these pages:\nhttps://southernhl.com/loans/down-payment-assistance/\nhttps://southernhl.com/marion-county-down-payment-assistance/\nhttps://southernhl.com/loans/usda-loans/\n\nWould you like Brandon to call you?",
+  es: "Nuestra página de ayuda para el pago inicial dice que Florida Hometown Heroes y los programas de las autoridades de financiamiento de vivienda de los condados pueden combinarse con una primera hipoteca USDA, y nuestra página del condado de Marion dice que la ayuda de la Escambia County HFA que se ofrece allí se usa con préstamos FHA, VA o USDA. Nuestro sitio no dice si FL Assist o Luminate Path pueden usarse con un préstamo USDA, así que Brandon puede confirmarlo. Cada programa tiene sus propios requisitos, y siempre es mejor consultar con Brandon, porque él tiene las pautas más actualizadas.\n\nEncontrará los detalles en estas páginas:\nhttps://southernhl.com/loans/down-payment-assistance/\nhttps://southernhl.com/marion-county-down-payment-assistance/\nhttps://southernhl.com/loans/usda-loans/\n\n¿Le gustaría que Brandon le llame?",
+};
+
 function fairHousing(text) {
   if (FAIR_OTHER.test(text) || FAIR_OTHER_ES.test(text)) return true;
   return text.split(/(?<=[.?!¿¡])\s*|\n+/).some((x) => (EXCL.test(x) && AREA.test(x)) || (EXCL_ES.test(x) && AREA_ES.test(x)));
@@ -347,8 +354,10 @@ module.exports = async (req, res) => {
   if (!token) return res.status(503).json({ reply: "The assistant isn't available right now. Please call (352) 622-1521 or apply at https://southernhl.co." });
 
   try {
-    let text = await callModel(token, messages);
-    if (text.split(/(?<=[.!?])\s+|\n/).some(BAD)) {
+    // USDA with down payment assistance: a fixed answer that says only what the site supports
+    const usdaDpa = USDA_DPA.test(lastText) ? USDA_DPA_REPLY[lang] : "";
+    let text = usdaDpa ? usdaDpa + "\n\n[[OFFER_CALL]]" : await callModel(token, messages);
+    if (!usdaDpa && text.split(/(?<=[.!?])\s+|\n/).some(BAD)) {
       const first = text;
       // if the rewrite can't be had (rate limit), the scrub below still removes the bad sentences
       text = await callModel(token, [...messages, { role: "assistant", content: text },
@@ -360,9 +369,11 @@ module.exports = async (req, res) => {
     text = (cut[0].trim() || cut.slice(1).join(" ")).replace(/\[\[OFFER_CALL\]\]/g, "").trim();
     // the chat greets once; drop a model reintroduction at the top of an answer
     text = text.replace(/^\s*(?:(?:hi|hello|hey|hola|buenas|buenos d[ií]as)[!,.]?\s*)?(?:I['’]m|I am|this is|soy|me llamo)\s+Anne\b[^.!?\n]*[.!?]\s*/i, "").replace(/^\s*(?:hi|hello|hola)[!,.]\s+/i, "");
-    text = dropAgeJudgments(text);
-    text = scrub(text, lang);
-    text = addPageLinks(text, lastText, lang);
+    if (!usdaDpa) {
+      text = dropAgeJudgments(text);
+      text = scrub(text, lang);
+      text = addPageLinks(text, lastText, lang);
+    }
     // Brandon asked to be told when someone asks about financing: email him once per chat (if alerts are on)
     let notified = false;
     if (offerCall && !body.alerted) {
