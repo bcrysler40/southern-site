@@ -642,9 +642,19 @@ def write(url, doc):
     with open(path, "w", encoding="utf-8") as f:
         f.write(doc)
 
+# Cloudflare swaps every email address in the HTML for a link to /cdn-cgi/l/email-protection, which answers 404 to
+# crawlers (Ahrefs counted a broken link on every page). These comments tell it to leave the address alone:
+# https://developers.cloudflare.com/waf/tools/scrape-shield/email-address-obfuscation/
+EMAIL_TOKENS = re.compile(r'(?P<skip><script\b.*?</script>|<style\b.*?</style>|<!--.*?-->)'
+                          r'|(?P<mail><a\b[^>]*\bhref="mailto:[^>]*>.*?</a>)|(?P<tag><[^>]+>)'
+                          r'|(?P<bare>[\w.+-]+@[\w-]+(?:\.[\w-]+)+)', re.S | re.I)
+
+def plain_emails(html):
+    return EMAIL_TOKENS.sub(lambda m: f"<!--email_off-->{m.group(0)}<!--/email_off-->" if m.group("mail") or m.group("bare") else m.group(0), html)
+
 def doc(p, main, has_quote=True, **kw):
     quote = "#quote" if has_quote else "/contact/#quote"
-    return head(p, **kw) + header(p.get("url") not in NO_APPLY, quote) + f'<main id="main">{main}</main>' + footer(p.get("url") not in NO_APPLY) + SCRIPTS
+    return plain_emails(head(p, **kw) + header(p.get("url") not in NO_APPLY, quote) + f'<main id="main">{main}</main>' + footer(p.get("url") not in NO_APPLY) + SCRIPTS)
 
 # ---------------------------------------------------------------- page types
 HOME_PHOTO = "/wp-content/uploads/2026/12/florida-home-ocala-pexels-20708166.jpg"
