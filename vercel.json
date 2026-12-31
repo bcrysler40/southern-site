@@ -134,6 +134,31 @@
       "permanent": false
     },
     {
+      "source": "/tag/:slug/",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/contact-us/",
+      "destination": "/contact/",
+      "permanent": true
+    },
+    {
+      "source": "/adjustable-rate-mortgage/",
+      "destination": "/loans/adjustable-rate-mortgage/",
+      "permanent": true
+    },
+    {
+      "source": "/mortgage-calculator/",
+      "destination": "/contact/",
+      "permanent": true
+    },
+    {
+      "source": "/loans/construction-/",
+      "destination": "/loans/construction-loans/",
+      "permanent": true
+    },
+    {
       "source": "/loans/hobby-farm-loans-marion-county/",
       "destination": "/loans/hobby-farm-loans/",
       "permanent": true
