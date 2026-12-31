@@ -23,7 +23,7 @@
   },
   "/loans/construction-loans/": {
    "title": "Construction Loans in Florida | One-Time Close",
-   "description": "Build your home with an FHA, VA, USDA or conventional construction-to-permanent loan. Options for primary, second and investment homes across Florida."
+   "description": "Build your primary home in Florida with an FHA, VA, USDA or conventional construction-to-permanent loan, or a second or investment home with conventional."
   },
   "/loans/30-year-fixed-mortgage/": {
    "title": "30-Year Fixed Mortgage in Florida | Southern Home Loans",
@@ -530,7 +530,7 @@
    ],
    [
     "Which loan types can I use to build?",
-    "We offer FHA, VA, USDA and conventional construction-to-permanent loans, for primary residences, second homes and investment properties."
+    "For a primary residence, we offer FHA, VA, USDA and conventional construction-to-permanent loans. For a second home or investment property, we offer conventional construction loans. FHA, VA and USDA construction loans are for primary residences only."
    ],
    [
     "I'm self-employed. Can I get a construction loan?",
