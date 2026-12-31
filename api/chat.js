@@ -294,6 +294,12 @@ const FAIR_FOLLOW = {
 };
 const FAIR_START = /^(?:I can't help choose or avoid areas|No puedo ayudar a elegir ni evitar zonas|I can't suggest areas based on who|No puedo sugerir zonas)/;
 const FOLLOW_ASK = /^\s*(?:yes|yeah|yep|sure|ok(?:ay)?|please|go ahead|s[ií]|claro|por favor|dale|bueno)(?![a-z])|\b(?:which|what|where|show|list|suggest|recommend|tell me|more|info\w*|details?)\b[^?]{0,30}\b(?:areas?|neighbou?rhoods?|communit(?:y|ies)|places?|schools?|options?|ocala|towns?)\b|\b(?:tell me more|more info\w*|go on|sounds good|that would help)\b|\b(?:m[aá]s informaci[oó]n|escuelas?|cu[eé]nteme)\b|\b(?:qu[eé]|cu[aá]les|d[oó]nde)\b[^?]{0,30}\b(?:zonas?|barrios?|vecindarios?|comunidades?)\b/i;
+// a fresh question about an area's features (commute, prices, schools...) gets a normal answer even right after a decline,
+// unless it says yes or points back at the areas she was asked to pick ("there", "those")
+const FEATURE = /\b(?:commute|commuting|downtown|prices?|priced|afford\w*|budget|cost|lot sizes?|acre\w*|land|amenit\w*|quiet|schools?|horses?|equestrian|golf|shopping|traffic|taxes|HOA|new construction|traslado|precios?|escuelas?|tranquil\w*|terreno)\b/i;
+const BACK = /\b(?:there|those|them|that area|these areas|all[ií]|ah[ií]|es[ao]s|est[ao]s)\b/i;
+const YES_START = /^\s*(?:yes|yeah|yep|sure|ok(?:ay)?|please|go ahead|s[ií]|claro|por favor|dale|bueno)(?![a-z])/i;
+const ORDINARY_AREA = (t) => FEATURE.test(t) && !BACK.test(t) && !YES_START.test(t) && !fairHousing(t);
 const FAIR_SAID = /\bfair housing\b|\bvivienda justa\b|\b(?:can(?:no|')t|cannot|won't|unable to) (?:help (?:you )?(?:choose|pick|find|select)|suggest|recommend|steer|point you to)\b[^.!?]{0,40}\b(?:based on|by) (?:who lives|religion|faith|race|background|national origin|ethnicit\w*)|\bno puedo (?:ayudar a elegir|sugerir|recomendar)\b[^.!?]{0,40}\b(?:seg[uú]n qui[eé]n vive|por (?:religi[oó]n|fe|raza|origen))/i;
 const LOAN_WORDS = /\b(?:loans?|mortgages?|pr[eé]stamos?|hipotecas?|FHA|VA|USDA|rates?|tasas?|down payment|pago inicial|refinanc\w*|credit|cr[eé]dito|apply|solicitar)\b/i;
 // Social Security or other private numbers typed into the chat get a fixed answer that points to the secure application
@@ -374,7 +380,7 @@ module.exports = async (req, res) => {
   if (SSN_ASK.test(lastText))
     return res.status(200).json({ reply: SSN_REPLY[lang], offerCall: false, privacy: true, lang });
   const prevA = [...history].reverse().find((m, i) => i > 0 && m.role === "assistant");
-  if (prevA && (FAIR_START.test(prevA.content.trim()) || FAIR_SAID.test(prevA.content)) && FOLLOW_ASK.test(lastText) && !LOAN_WORDS.test(lastText))
+  if (prevA && (FAIR_START.test(prevA.content.trim()) || FAIR_SAID.test(prevA.content)) && FOLLOW_ASK.test(lastText) && !LOAN_WORDS.test(lastText) && !ORDINARY_AREA(lastText))
     return res.status(200).json({ reply: FAIR_FOLLOW[lang], offerCall: false, fairHousing: true, lang });
   if (fairHousing(lastText))
     return res.status(200).json({ reply: FAIR_REPLY[lang], offerCall: false, fairHousing: true, lang });
