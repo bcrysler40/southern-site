@@ -131,7 +131,7 @@ const MONEY_NEAR = /\$\s?\d[\d,.]*\s*(k|m|million|thousand)?[^.!?\n]{0,40}(per m
 // any dollar amount, or "N million / thousand", is a figure (Brandon: "No figures")
 const MONEY_ANY = /\$\s?\d|\b\d[\d,.]*\s?(k\b(?!-)|million|mill[oó]n(es)?|thousand|mil d[oó]lares)/i;
 // a business-ownership share ("own 25% or more", from the Mortgage Process page) is not a loan figure
-const OWN_PCT = /\b(?:own(?:s|ing)?|owner(?:ship)?|due[nñ][oa]s?|propietari[oa]s?)\b[^.!?\n]{0,30}?\b25\s?%|\b25\s?%[^.!?\n]{0,40}?\b(?:ownership|of (?:a|any|the) (?:business|company|corporation|partnership)|o m[aá]s(?: de| del)? (?:un|una|cualquier|la|el)? ?(?:negocio|empresa|corporaci[oó]n|sociedad))/gi;
+const OWN_PCT = /\b(?:own(?:s|ing)?|owner(?:ship)?|due[nñ][oa]s?|propietari[oa]s?)\b[^.!?\n]{0,30}?\b25\s?%|\b25\s?%[^.!?\n]{0,40}?\b(?:ownership|of (?:a|any|the) (?:business|company|corporation|partnership)|o m[aá]s(?: de| del)? (?:un|una|cualquier|la|el)? ?(?:negocio|empresa|corporaci[oó]n|sociedad))|\b25\s?%(?=[^.!?\n]{0,80}\b(?:negocio|empresa|business|company|corporation|corporaci[oó]n|sociedad|partnership))|\b(?:negocio|empresa|business|company)\b[^.!?\n]{0,80}\b25\s?%/gi;
 const BAD = (raw) => { const s = raw.replace(OWN_PCT, ""); return NUM_PCT.test(s) || MONEY_ANY.test(s) || MONEY_NEAR.test(s) || NO_DOWN.test(s) || NO_DOWN_ES.test(s) || OWN_NUMBERS.test(s) || OWN_NUMBERS_ES.test(s) || SCORE_NUM.test(s); };
 const SCRUB_NOTE = {
   en: "I can't give figures like amounts, rates, payments or minimum credit scores, or say whether your own numbers are enough. The program pages on southernhl.com have the details, and it's always best to check with Brandon, because he has the up-to-date guidelines.",
@@ -158,7 +158,9 @@ function scrub(text, lang) {
   }).filter((x) => x !== null);
   let out = lines.join("\n").replace(/\n{3,}/g, "\n\n").trim();
   if (dropped) {
-    const note = SCRUB_NOTE[lang === "es" ? "es" : "en"];
+    let note = SCRUB_NOTE[lang === "es" ? "es" : "en"];
+    // say "check with Brandon" once: drop the note's own line when the answer already has it
+    if (HAS_CHECK.test(out)) note = note.replace(/,? (?:and it's always best to check with Brandon|y siempre es mejor consultar con Brandon), (?:because he has the up-to-date guidelines|porque él tiene las pautas más actualizadas)\./, ".");
     const paras = out ? out.split(/\n\s*\n/) : [];
     // keep a closing question (the call offer) last
     if (paras.length > 1 && /\?\s*$/.test(paras[paras.length - 1])) paras.splice(paras.length - 1, 0, note);
