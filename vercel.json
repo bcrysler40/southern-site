@@ -129,6 +129,11 @@
       "permanent": false
     },
     {
+      "source": "/secure-application/",
+      "destination": "https://southernhl.co",
+      "permanent": false
+    },
+    {
       "source": "/loans/hobby-farm-loans-marion-county/",
       "destination": "/loans/hobby-farm-loans/",
       "permanent": true
