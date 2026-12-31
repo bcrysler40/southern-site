@@ -216,7 +216,7 @@ const CHECK_LINE = {
   en: "It's always best to check with Brandon, because he has the up-to-date guidelines.",
   es: "Siempre es mejor consultar con Brandon, porque él tiene las pautas más actualizadas.",
 };
-const HAS_CHECK = /\b(?:check|confirm|talk|speak|verify) with Brandon\b|\b(?:consultar|consulte|confirmar|confirme|hablar|hable|verificar|verifique|revisar|revise)(?:lo)? con Brandon\b|\bBrandon (?:tiene|has) (?:las pautas|the up-to-date)/i;
+const HAS_CHECK = /\b(?:check|confirm|talk|speak|verify) with Brandon\b|\b(?:consultar|consulte|confirmar|confirme|hablar|hable|verificar|verifique|revisar|revise)(?:lo)? con Brandon\b|\bBrandon (?:tiene|has) (?:las pautas|the up-to-date)|\b(?:always best|siempre es mejor)\b[^.!?]{0,30}\bBrandon\b/i;
 // Dec 31: a free quote is the contact page's quote form; southernhl.co is the loan application
 const QUOTE_URL = "https://southernhl.com/contact/#quote";
 function fixQuoteLink(text) {
