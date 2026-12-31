@@ -79,4 +79,5 @@ The full text of the key pages below, in plain Markdown, is at https://southernh
 - [Contact](https://southernhl.com/contact/)
 - [Licensing](https://southernhl.com/licensing/)
 - [Privacy policy](https://southernhl.com/privacy-policy)
+- [SMS Terms & Conditions](https://southernhl.com/sms-terms/)
 - [Disclaimer](https://southernhl.com/disclaimer/)

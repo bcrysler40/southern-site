@@ -467,7 +467,7 @@ def footer(apply=True):
     <img class="fdic" src="/wp-content/uploads/2026/11/member-fdic.svg" alt="Member FDIC" width="80" height="29">
     <span>© {year} Southern Home Loans, a division of Luminate Bank · Luminate Bank NMLS# 1281698 · Member FDIC</span>
     <a href="https://www.nmlsconsumeraccess.org/" target="_blank" rel="noopener">NMLS Consumer Access</a>
-    <a href="/licensing/">Licensing</a><a href="/cip-disclosure/">CIP Disclosure</a><a href="/privacy-policy/">Privacy Policy</a><a href="/disclaimer/">Disclaimer</a>
+    <a href="/licensing/">Licensing</a><a href="/cip-disclosure/">CIP Disclosure</a><a href="/privacy-policy/">Privacy Policy</a><a href="/sms-terms/">SMS Terms</a><a href="/disclaimer/">Disclaimer</a>
   </div>
   <p class="disclaim">Equal Housing Opportunity. This is not a commitment to lend. All loans are subject to credit approval, underwriting guidelines and program availability. Rates, terms and programs are subject to change without notice. Not all applicants will qualify.</p>
 </div></footer>"""
