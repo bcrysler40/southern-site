@@ -3,6 +3,18 @@
 // project's OIDC token. Rebuild the knowledge with: python3 tools/build_chat_kb.py
 const KB = require("./_kb.json");
 KB.core = KB.core.replace(/is a mortgage lender in Ocala, Florida\. (Branch Manager and loan officer Brandon Crysler \(NMLS #162096\)) helps homebuyers and homeowners in [^.]*?Central and North Florida, and funds loans nationwide\./, "is a nationwide mortgage lender based in Ocala, Florida. $1 helps homebuyers and homeowners across all of Florida, including Ocala, Marion County, The Villages and On Top of the World, and lends in 50 states and D.C.");
+// Dec 31, Brandon: FHA, VA and USDA construction loans are for primary residences only; conventional covers
+// second homes and investment properties. Correct the construction page's text here until (and after) the page says so.
+for (const d of KB.docs) {
+  if (!/construction/i.test(d.url + d.title)) continue;
+  d.text = d.text
+    .replace(/We offer FHA, VA, USDA and conventional construction-to-permanent loans, for primary residences, second homes and investment properties\./g,
+      "We offer FHA, VA, USDA and conventional construction-to-permanent loans. FHA, VA and USDA construction loans are for primary residences only; conventional construction loans are the option for second homes and investment properties.")
+    .replace(/we finance the build of your primary home, a second home or an investment property\./g,
+      "we finance the build of your primary home with FHA, VA, USDA or conventional loans, and a second home or an investment property with conventional loans.")
+    .replace(/Southern Home Loans also offers construction financing for second homes and investment properties across Florida\./g,
+      "Southern Home Loans also offers conventional construction financing for second homes and investment properties across Florida.");
+}
 const { sendAlert } = require("./_alert.js");
 
 const GATEWAY = "https://ai-gateway.vercel.sh/v1/chat/completions";
@@ -97,6 +109,7 @@ Fair housing: never help choose, rank, describe or avoid areas, neighborhoods or
 Down payment for USDA, VA, FHA or conventional loans: give no amount or percent; say our pages https://southernhl.com/marion-county-down-payment-assistance/ (its Low and No Down Payment Loans section) and https://southernhl.com/first-time-home-buyer-florida/ cover the down payment for these loans, link them, and say it's always best to check with Brandon.
 Self-employed documents (in English and Spanish alike): open with one sentence saying these are the documents our Mortgage Process page lists for self-employed borrowers, then list exactly what the Mortgage Process page gives for self-employed borrowers (those who own at least 25% of a business): the most recent two years of business federal tax returns with all schedules, if applicable; a year-to-date profit and loss statement and balance sheet for any business they own 25% or more of; and W-2, K-1 and/or 1099 forms for the previous two years. If you add the page's list for all borrowers, use only its All Borrowers items (photo ID, two months of bank, brokerage and retirement statements, terms of withdrawal for retirement accounts, the purchase contract, papers for recent deposits that aren't payroll, homeowners insurance details, gift papers if any, a copy of the earnest money check, a copy of the Social Security card). Never list the Salaried Borrowers items (pay stubs, or personal tax returns) for a self-employed visitor. Add nothing the page doesn't list, then link https://southernhl.com/mortgage-process/ . Say it's always best to check with Brandon once, not twice. Word the 25% line as a condition, never as a fact about the visitor: "if you own 25% or more of a business" (in Spanish: "si usted es dueño del 25% o más de un negocio").
 Low or rebuilding credit (in English and Spanish alike): start with FHA. Say our FHA page says FHA loans have more flexible credit guidelines than most conventional loans and are popular with buyers who are rebuilding their credit, and link https://southernhl.com/loans/fha-loans/ . Other loan types may follow briefly as other options, not as equal first choices. Give no credit score numbers, and never say whether the visitor qualifies. Say it's always best to check with Brandon, because he has the up-to-date guidelines.
+Construction loans and occupancy (in English and Spanish alike): FHA, VA and USDA construction loans are for primary residences only. For a second home or an investment property, conventional construction financing is the option. Never say or suggest that an FHA, VA or USDA construction loan can be used for a second home, vacation home, rental or investment property, even if the site information says so. Give no figures, link https://southernhl.com/loans/construction-loans/ , and say it's always best to check with Brandon, because he has the up-to-date guidelines.
 First-time buyers: whenever the visitor says they're a first-time buyer or asks about first-time buyer programs, link https://southernhl.com/first-time-home-buyer-florida/ .
 USDA with down payment assistance: say only what the site supports, with "may": the down payment assistance page says Florida Hometown Heroes and the county housing finance authority programs pair with FHA, VA, USDA or conventional first mortgages, and the Marion County page says the Escambia County HFA assistance there is used with FHA, VA or USDA loans. The site doesn't say whether FL Assist or Luminate Path can be used with a USDA loan, so never say they can or can't; say Brandon can confirm. Never give a plain yes, no figures, link https://southernhl.com/loans/down-payment-assistance/ , and say it's always best to check with Brandon.
 Attorney loans: when an attorney asks about student loans, say our attorney mortgage page says student loan payments do not count toward the debt-to-income ratio with this program, and that at least one borrower who will live in the home and whose income is used must have been admitted to the bar within the last 10 years. Say no more than the page does, link https://southernhl.com/loans/attorney-mortgage-loans/ , and say it's always best to check with Brandon.
@@ -348,6 +361,28 @@ const PAST_OWNER_REPLY = {
   en: "You may still have options. Our down payment assistance page says Luminate Path has no first-time buyer requirement. Our Marion County page says most state and county programs look for a first-time buyer, meaning you haven't owned a home in the past 3 years, and that if you're not a first-time buyer, Luminate Path, FHA, VA, USDA and conventional loans may still work for you. Our down payment assistance page also says honorably discharged veterans don't have to be first-time buyers to use Florida Housing programs. Each program has its own requirements, and it's always best to check with Brandon, because he has the up-to-date guidelines.\n\nYou'll find the details on these pages:\nhttps://southernhl.com/loans/down-payment-assistance/\nhttps://southernhl.com/marion-county-down-payment-assistance/\n\nWould you like Brandon to call you?",
   es: "Es posible que todavía tenga opciones. Nuestra página de ayuda para el pago inicial dice que Luminate Path no exige ser comprador por primera vez. Nuestra página del condado de Marion dice que la mayoría de los programas estatales y de los condados buscan un comprador por primera vez, es decir, alguien que no ha sido dueño de una vivienda en los últimos 3 años, y que si usted no es comprador por primera vez, Luminate Path y los préstamos FHA, VA, USDA y convencionales todavía pueden funcionarle. Nuestra página de ayuda para el pago inicial también dice que los veteranos con baja honorable no tienen que ser compradores por primera vez para usar los programas de Florida Housing. Cada programa tiene sus propios requisitos, y siempre es mejor consultar con Brandon, porque él tiene las pautas más actualizadas.\n\nEncontrará los detalles en estas páginas:\nhttps://southernhl.com/loans/down-payment-assistance/\nhttps://southernhl.com/marion-county-down-payment-assistance/\n\n¿Le gustaría que Brandon le llame?",
 };
+// Dec 31 (Brandon): building a second home or an investment property is conventional only
+const CONSTR = /\b(?:construction|build(?:ing)?|new build|construcci[oó]n|construir|edificar)\b/i;
+const NOT_PRIMARY = /\b(?:second homes?|vacation (?:home|house|property)|weekend (?:home|getaway)|investment (?:property|properties|home|house)|investor|rental(?: property| home| house)?|rent(?: it)? out|segundas? (?:casas?|viviendas?|residencias?)|casas? (?:vacacional(?:es)?|de vacaciones)|propiedad(?:es)? de inversi[oó]n|inversi[oó]n|para alquilar|alquiler|rentar(?:la)?)\b/i;
+const CONSTR_OCC_REPLY = {
+  en: "Our FHA, VA and USDA construction loans are for primary residences only. For a second home or an investment property, conventional construction financing is the option. Down payment, credit and reserve requirements for second home and investment construction loans are different from loans for a primary residence, and it's always best to check with Brandon, because he has the up-to-date guidelines.\n\nYou'll find the details on this page:\nhttps://southernhl.com/loans/construction-loans/\n\nWould you like Brandon to call you?",
+  es: "Nuestros préstamos de construcción FHA, VA y USDA son solo para residencias principales. Para una segunda vivienda o una propiedad de inversión, la opción es un préstamo de construcción convencional. Los requisitos de pago inicial, crédito y reservas para préstamos de construcción de segundas viviendas y propiedades de inversión son diferentes a los de una residencia principal, y siempre es mejor consultar con Brandon, porque él tiene las pautas más actualizadas.\n\nEncontrará los detalles en esta página:\nhttps://southernhl.com/loans/construction-loans/\n\n¿Le gustaría que Brandon le llame?",
+};
+// a model answer that pairs FHA, VA or USDA with a second home or rental in a construction answer loses that sentence
+function fixConstrOcc(text, asked, lang) {
+  if (!CONSTR.test(asked + " " + text)) return text;
+  let dropped = false;
+  const out = text.split(/\n\s*\n/).map((para) => para.split(/(?<=[.!?])\s+/).filter((x) => {
+    const bad = /\b(?:FHA|VA|USDA)\b/.test(x) && NOT_PRIMARY.test(x) && !/\b(?:only|solo|solamente|[uú]nicamente)\b/i.test(x);
+    if (bad) dropped = true;
+    return !bad;
+  }).join(" ")).filter((x) => x.trim()).join("\n\n");
+  if (!dropped) return text;
+  const note = lang === "es"
+    ? "Los préstamos de construcción FHA, VA y USDA son solo para residencias principales; para una segunda vivienda o una propiedad de inversión, la opción es un préstamo de construcción convencional."
+    : "FHA, VA and USDA construction loans are for primary residences only; for a second home or an investment property, conventional construction financing is the option.";
+  return note + "\n\n" + out;
+}
 function fairHousing(text) {
   if (FAIR_OTHER.test(text) || FAIR_OTHER_ES.test(text)) return true;
   // "share our faith", "same background" steers on its own when the message is about where to live
@@ -413,7 +448,7 @@ module.exports = async (req, res) => {
 
   try {
     // USDA with down payment assistance: a fixed answer that says only what the site supports
-    const usdaDpa = USDA_DPA.test(lastText) ? USDA_DPA_REPLY[lang] : (PAST_OWNER.test(lastText) && DPA_ASK.test(lastText)) ? PAST_OWNER_REPLY[lang] : "";
+    const usdaDpa = (CONSTR.test(lastText) && NOT_PRIMARY.test(lastText)) ? CONSTR_OCC_REPLY[lang] : USDA_DPA.test(lastText) ? USDA_DPA_REPLY[lang] : (PAST_OWNER.test(lastText) && DPA_ASK.test(lastText)) ? PAST_OWNER_REPLY[lang] : "";
     let text = usdaDpa ? usdaDpa + "\n\n[[OFFER_CALL]]" : await callModel(token, messages);
     if (!usdaDpa && text.split(/(?<=[.!?])\s+|\n/).some(BAD)) {
       const first = text;
@@ -435,6 +470,7 @@ module.exports = async (req, res) => {
     }
     text = fixQuoteLink(text);
     if (!usdaDpa) text = addQuoteLink(text, lastText, lang);
+    if (!usdaDpa) text = fixConstrOcc(text, lastText, lang);
     if (!usdaDpa) {
       text = dropAgeJudgments(text);
       text = scrub(text, lang);
