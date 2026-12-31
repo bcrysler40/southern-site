@@ -3325,6 +3325,47 @@
   ]
  },
  {
+  "url": "/sms-terms/",
+  "title": "SMS Terms & Conditions - Southern Home Loans",
+  "description": "SMS Terms & Conditions for Southern Home Loans text messaging, including consent, frequency, costs, and how to opt out by replying STOP.",
+  "canonical": "https://southernhl.com/sms-terms/",
+  "robots": "follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+  "meta": [
+   "<meta content=\"en_US\" property=\"og:locale\"/>",
+   "<meta content=\"article\" property=\"og:type\"/>",
+   "<meta content=\"SMS Terms &amp; Conditions - Southern Home Loans\" property=\"og:title\"/>",
+   "<meta content=\"SMS Terms &amp; Conditions for Southern Home Loans text messaging, including consent, frequency, costs, and how to opt out by replying STOP.\" property=\"og:description\"/>",
+   "<meta content=\"https://southernhl.com/sms-terms/\" property=\"og:url\"/>",
+   "<meta content=\"Southern Home Loans | Luminate Bank\" property=\"og:site_name\"/>",
+   "<meta content=\"https://www.facebook.com/TeamSHL/\" property=\"article:publisher\"/>",
+   "<meta content=\"2026-12-31T00:00:00-05:00\" property=\"og:updated_time\"/>",
+   "<meta content=\"https://southernhl.com/wp-content/uploads/2023/11/AdobeStock_53043627-1024x810.jpeg\" property=\"og:image\"/>",
+   "<meta content=\"summary_large_image\" name=\"twitter:card\"/>",
+   "<meta content=\"SMS Terms &amp; Conditions - Southern Home Loans\" name=\"twitter:title\"/>",
+   "<meta content=\"SMS Terms &amp; Conditions for Southern Home Loans text messaging, including consent, frequency, costs, and how to opt out by replying STOP.\" name=\"twitter:description\"/>",
+   "<meta content=\"@SouthernHL\" name=\"twitter:site\"/>",
+   "<meta content=\"@SouthernHL\" name=\"twitter:creator\"/>",
+   "<meta content=\"Brandon Crysler\" name=\"author\"/>"
+  ],
+  "jsonld": [
+   "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"WebPage\",\"@id\":\"https://southernhl.com/sms-terms/#webpage\",\"url\":\"https://southernhl.com/sms-terms/\",\"name\":\"SMS Terms & Conditions - Southern Home Loans\",\"description\":\"SMS Terms & Conditions for Southern Home Loans text messaging, including consent, frequency, costs, and how to opt out by replying STOP.\",\"datePublished\":\"2026-12-31\",\"dateModified\":\"2026-12-31\",\"inLanguage\":\"en-US\",\"isPartOf\":{\"@id\":\"https://southernhl.com/#website\"}}]}"
+  ],
+  "image": "/wp-content/uploads/2023/11/AdobeStock_53043627-1024x810.jpeg",
+  "kind": "page",
+  "hero": {
+   "h1": "SMS Terms & Conditions",
+   "eyebrow": "",
+   "lead": "Southern Home Loans text messaging, operated by Brandon Crysler, Branch Manager, Southern Home Loans, a division of Luminate Bank (NMLS 162096; company NMLS 1281698).",
+   "image": "",
+   "buttons": []
+  },
+  "h1": "SMS Terms & Conditions",
+  "sections": [
+   "<p>These SMS Terms &amp; Conditions apply to the Southern Home Loans text messaging program.</p>\n<h2>Program</h2>\n<p>Southern Home Loans text messaging is operated by Brandon Crysler, Branch Manager, Southern Home Loans, a division of Luminate Bank (NMLS 162096; company NMLS 1281698). Messages are sent from (352) 282-8258.</p>\n<h2>What you'll receive</h2>\n<p>If you opt in, you may receive follow-up texts about your mortgage rate or pre-approval inquiry, answers to your questions, and loan updates.</p>\n<p>Consent is given when you submit our Facebook lead form or another form that includes our text-message consent. Consent is not a condition of any purchase or loan.</p>\n<h2>Message frequency</h2>\n<p>Message frequency varies.</p>\n<h2>Costs</h2>\n<p>Message and data rates may apply.</p>\n<h2>How to opt out</h2>\n<p>Reply STOP at any time to stop receiving texts. You'll get one confirmation message. Reply HELP for help, or call <a href=\"tel:+13526221521\">352-622-1521</a>.</p>\n<h2>Carrier liability</h2>\n<p>Carriers are not liable for delayed or undelivered messages.</p>\n<h2>Privacy</h2>\n<p>See our privacy policy at <a href=\"https://southernhl.com/privacy-policy/\">https://southernhl.com/privacy-policy/</a>. Mobile opt-in data and consent are not shared with third parties or affiliates for marketing purposes.</p>\n<h2>Contact</h2>\n<p>Southern Home Loans<br>2050 E Silver Springs Blvd<br>Ocala, FL 34470<br><a href=\"tel:+13526221521\">352-622-1521</a></p>"
+  ],
+  "modified": "2026-12-31"
+ },
+ {
   "url": "/purchase-process/",
   "title": "Purchase Process - Southern Home Loans",
   "description": "Check out the Purchase Process. Get acquainted with the basics of the home loan process for a smoother overall buying experience.",
