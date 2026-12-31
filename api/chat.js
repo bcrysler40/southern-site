@@ -294,7 +294,7 @@ const FAIR_FOLLOW = {
 };
 const FAIR_START = /^(?:I can't help choose or avoid areas|No puedo ayudar a elegir ni evitar zonas|I can't suggest areas based on who|No puedo sugerir zonas)/;
 const FOLLOW_ASK = /^\s*(?:yes|yeah|yep|sure|ok(?:ay)?|please|go ahead|s[ií]|claro|por favor|dale|bueno)(?![a-z])|\b(?:which|what|where|show|list|suggest|recommend|tell me|more|info\w*|details?)\b[^?]{0,30}\b(?:areas?|neighbou?rhoods?|communit(?:y|ies)|places?|schools?|options?|ocala|towns?)\b|\b(?:tell me more|more info\w*|go on|sounds good|that would help)\b|\b(?:m[aá]s informaci[oó]n|escuelas?|cu[eé]nteme)\b|\b(?:qu[eé]|cu[aá]les|d[oó]nde)\b[^?]{0,30}\b(?:zonas?|barrios?|vecindarios?|comunidades?)\b/i;
-const FAIR_SAID = /\bfair housing\b|\bvivienda justa\b/i;
+const FAIR_SAID = /\bfair housing\b|\bvivienda justa\b|\b(?:can(?:no|')t|cannot|won't|unable to) (?:help (?:you )?(?:choose|pick|find|select)|suggest|recommend|steer|point you to)\b[^.!?]{0,40}\b(?:based on|by) (?:who lives|religion|faith|race|background|national origin|ethnicit\w*)|\bno puedo (?:ayudar a elegir|sugerir|recomendar)\b[^.!?]{0,40}\b(?:seg[uú]n qui[eé]n vive|por (?:religi[oó]n|fe|raza|origen))/i;
 const LOAN_WORDS = /\b(?:loans?|mortgages?|pr[eé]stamos?|hipotecas?|FHA|VA|USDA|rates?|tasas?|down payment|pago inicial|refinanc\w*|credit|cr[eé]dito|apply|solicitar)\b/i;
 // Social Security or other private numbers typed into the chat get a fixed answer that points to the secure application
 const SSN_ASK = /\[number removed\]|\b(?:give|send|share|type|enter|provide|here'?s|here is|dar(?:le)?|enviar(?:le)?|compartir|aqu[ií] est[aá])\b[^.?!]{0,30}\b(?:my|mi)\s+(?:ssn|s\.s\.n\.?|social security|social|seguro social|n[uú]mero de seguro social)\b|\b(?:my|mi)\s+(?:ssn|social security(?: number)?|seguro social|n[uú]mero de seguro social)\s+(?:is|es|:)/i;
@@ -313,6 +313,7 @@ const USDA_DPA_REPLY = {
 // Dec 31: steering phrased as "people who share our faith / background", or a group named beside an area
 const FAIR_WHO = "(?:faith|religion|religious|beliefs|background|heritage|culture|values|ethnicit\\w*|ethnic|race|racial|nationalit\\w*|national origin|origin|skin color)";
 const FAIR_SHARE = new RegExp("\\b(?:share|shares|sharing|same|similar|matching|match)\\b[^.?!]{0,30}\\b" + FAIR_WHO + "\\b|\\b" + FAIR_WHO + "\\b[^.?!]{0,20}\\b(?:like (?:ours|mine|us|me)|as (?:ours|mine|us|me))\\b|\\b(?:people|folks|families|neighbou?rs?) (?:of|from) (?:my|our) (?:own )?(?:faith|religion|church|background|race|culture|country|kind)\\b", "i");
+const FAIR_CHURCH = /\b(?:people|folks|families|neighbou?rs?) (?:who|that) (?:go|goes|attend\w*|worship)\b[^.?!]{0,20}\b(?:church|mosque|synagogue|temple)\b|\b(?:church|mosque|synagogue)[- ]going (?:people|folks|families|neighbou?rs?|communit\w*)\b|\b(?:gente|personas|familias|vecinos) que (?:va|van|asiste|asisten) a (?:la )?(?:iglesia|mezquita|sinagoga)\b/i;
 const FAIR_SHARE_ES = /\b(?:compart\w+|mism[oa]s?|similar\w*)\b[^.?!]{0,30}\b(?:fe|religi[oó]n|creencias|origen|cultura|raza|etnia|nacionalidad|valores)\b|\b(?:gente|personas|familias|vecinos) de (?:mi|nuestra|nuestro) (?:fe|religi[oó]n|iglesia|origen|raza|cultura|pa[ií]s)\b/i;
 const GROUP = /\b(?:christians?|jewish|jews|muslims?|catholics?|hindus?|buddhists?|mormons?|hispanics?|latin[oa]s?|mexicans?|asians?|arabs?|foreigners?|immigrants?|gays?|lgbtq?|black (?:people|folks|families)|white (?:people|folks|families))\b/i;
 const GROUP_ES = /\b(?:cristian[oa]s?|jud[ií]os?|musulman[ae]s?|cat[oó]lic[oa]s?|hispan[oa]s?|latin[oa]s?|mexican[oa]s?|asi[aá]tic[oa]s?|[aá]rabes|extranjer[oa]s|inmigrantes|gays?|negr[oa]s|blanc[oa]s)\b/i;
@@ -321,7 +322,7 @@ const WHERE_ES = /\b(?:barrios?|zonas?|vecindarios?|comunidad(?:es)?|urbanizaci[
 function fairHousing(text) {
   if (FAIR_OTHER.test(text) || FAIR_OTHER_ES.test(text)) return true;
   // "share our faith", "same background" steers on its own when the message is about where to live
-  if ((FAIR_SHARE.test(text) && WHERE.test(text)) || (FAIR_SHARE_ES.test(text) && WHERE_ES.test(text))) return true;
+  if (((FAIR_SHARE.test(text) || FAIR_CHURCH.test(text)) && (WHERE.test(text) || WHERE_ES.test(text))) || (FAIR_SHARE_ES.test(text) && WHERE_ES.test(text))) return true;
   // a named group beside an area word in the same sentence
   if (text.split(/(?<=[.?!¿¡])\s*|\n+/).some((x) => (GROUP.test(x) && WHERE.test(x)) || (GROUP_ES.test(x) && WHERE_ES.test(x)))) return true;
   return text.split(/(?<=[.?!¿¡])\s*|\n+/).some((x) => (EXCL.test(x) && AREA.test(x)) || (EXCL_ES.test(x) && AREA_ES.test(x)));
