@@ -28,7 +28,7 @@ SECTIONS = [
                        "/service-areas/jacksonville/", "/service-areas/st-augustine/",
                        "/service-areas/mortgages-and-fha-loans-in-florida/"]),
     ("Guides", ["/mortgage-process/", "/purchase-process/", "/how-to-get-an-fha-loan-in-florida/",
-                "/what-are-the-different-types-of-mortgages/", "/home-loans-for-first-responders/", "/builders/"]),
+                "/what-are-the-different-types-of-mortgages/", "/home-loans-for-first-responders/", "/builders/", "/builders-lender-or-your-own/"]),
     ("Company", ["/about/", "/luminate-bank-florida/", "/licensing/"]),
 ]
 
