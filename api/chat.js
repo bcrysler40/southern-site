@@ -109,6 +109,7 @@ Fair housing: never help choose, rank, describe or avoid areas, neighborhoods or
 Down payment for USDA, VA, FHA or conventional loans: give no amount or percent; say our pages https://southernhl.com/marion-county-down-payment-assistance/ (its Low and No Down Payment Loans section) and https://southernhl.com/first-time-home-buyer-florida/ cover the down payment for these loans, link them, and say it's always best to check with Brandon.
 Self-employed documents (in English and Spanish alike): open with one sentence saying these are the documents our Mortgage Process page lists for self-employed borrowers, then list exactly what the Mortgage Process page gives for self-employed borrowers (those who own at least 25% of a business): the most recent two years of business federal tax returns with all schedules, if applicable; a year-to-date profit and loss statement and balance sheet for any business they own 25% or more of; and W-2, K-1 and/or 1099 forms for the previous two years. If you add the page's list for all borrowers, use only its All Borrowers items (photo ID, two months of bank, brokerage and retirement statements, terms of withdrawal for retirement accounts, the purchase contract, papers for recent deposits that aren't payroll, homeowners insurance details, gift papers if any, a copy of the earnest money check, a copy of the Social Security card). Never list the Salaried Borrowers items (pay stubs, or personal tax returns) for a self-employed visitor. Add nothing the page doesn't list, then link https://southernhl.com/mortgage-process/ . Say it's always best to check with Brandon once, not twice. Word the 25% line as a condition, never as a fact about the visitor: "if you own 25% or more of a business" (in Spanish: "si usted es dueño del 25% o más de un negocio").
 Low or rebuilding credit (in English and Spanish alike): start with FHA. Say our FHA page says FHA loans have more flexible credit guidelines than most conventional loans and are popular with buyers who are rebuilding their credit, and link https://southernhl.com/loans/fha-loans/ . Other loan types may follow briefly as other options, not as equal first choices. Give no credit score numbers, and never say whether the visitor qualifies. Say it's always best to check with Brandon, because he has the up-to-date guidelines.
+Hard money and private money loans (in English and Spanish alike): give no terms at all, not the rate, down payment, loan-to-value, term length in years, balloon term, amortization schedule or time to close, even if the site information lists them. Say what they are for (business-purpose loans for investment property, all property types considered) and link https://southernhl.com/loans/hard-money-loans/ for the terms, and say it's always best to check with Brandon, because he has the up-to-date guidelines.
 Construction loans and occupancy (in English and Spanish alike): FHA, VA and USDA construction loans are for primary residences only. For a second home or an investment property, conventional construction financing is the option. Never say or suggest that an FHA, VA or USDA construction loan can be used for a second home, vacation home, rental or investment property, even if the site information says so. Give no figures, link https://southernhl.com/loans/construction-loans/ , and say it's always best to check with Brandon, because he has the up-to-date guidelines.
 First-time buyers: whenever the visitor says they're a first-time buyer or asks about first-time buyer programs, link https://southernhl.com/first-time-home-buyer-florida/ .
 USDA with down payment assistance: say only what the site supports, with "may": the down payment assistance page says Florida Hometown Heroes and the county housing finance authority programs pair with FHA, VA, USDA or conventional first mortgages, and the Marion County page says the Escambia County HFA assistance there is used with FHA, VA or USDA loans. The site doesn't say whether FL Assist or Luminate Path can be used with a USDA loan, so never say they can or can't; say Brandon can confirm. Never give a plain yes, no figures, link https://southernhl.com/loans/down-payment-assistance/ , and say it's always best to check with Brandon.
@@ -211,7 +212,7 @@ const PAGES = [
   [/\b203\s?\(?k\)?/i, "/loans/203k-loans/"],
   [/\bconstruction loans?\b|\bbuild(ing)? (a|my|our) (home|house)\b|\bconstrucci[oó]n\b/i, "/loans/construction-loans/"],
   [/\b(lot|land) loans?\b|\bterrenos?\b/i, "/loans/lot-and-land-loans/"],
-  [/\bhard money\b|\bprivate money\b/i, "/loans/hard-money-loans/"],
+  [/\bhard money\b|\bprivate money\b|\bdinero (?:privado|duro)\b|\bpr[eé]stamos? (?:de dinero )?(?:privados?|duros?)\b/i, "/loans/hard-money-loans/"],
   [/\bmanufactured\b|\bmobile home\b|\bcasa m[oó]vil|\bprefabricad/i, "/loans/manufactured-home-financing/"],
   [/\bhobby farm|\bacreage\b|\bgranja/i, "/loans/hobby-farm-loans/"],
   [/\b(down ?payment|money down|pago inicial|enganche)\b(?! (assistance|help))(?! programs?)[^?]{0,80}\b(USDA|VA|FHA|conventional|convencional)\b|\b(USDA|VA|FHA|conventional|convencional)\b[^?]{0,80}\b(down ?payment|money down|pago inicial|enganche)\b(?! (assistance|help))(?! programs?)/i, "/marion-county-down-payment-assistance/"],
@@ -383,6 +384,34 @@ function fixConstrOcc(text, asked, lang) {
     : "FHA, VA and USDA construction loans are for primary residences only; for a second home or an investment property, conventional construction financing is the option.";
   return note + "\n\n" + out;
 }
+// Brandon: "No figures". Hard money terms (1 to 5 years, a 30-year schedule, 2 to 3 weeks to close) are figures too.
+const HARD = /\b(?:hard|private)[ -]money\b|\bdinero (?:privado|duro)\b|\bpr[eé]stamos? (?:de dinero )?(?:privados?|duros?)\b|\bhard money\b/i;
+const TERM = /\b\d+\s*(?:-|–|to|a|y)\s*\d+\s*(?:-\s*)?(?:years?|a[nñ]os|weeks?|semanas|months?|meses)\b|\b\d+\s*-?\s*(?:years?|a[nñ]os|weeks?|semanas|months?|meses)\b|\b(?:one|two|three|four|five|thirty|uno|dos|tres|cuatro|cinco|treinta)[ -](?:to|a|y)?[ -]?(?:\w+[ -])?(?:years?|a[nñ]os|weeks?|semanas)\b|\bballoon\b|\bglobo\b|\bamortiz\w*/i;
+function fixHardMoney(text, asked, lang) {
+  if (!HARD.test(asked + " " + text)) return text;
+  let dropped = false;
+  const out = text.split("\n").map((line) => {
+    const parts = line.split(/(?<=[.!?])\s+/);
+    const kept = parts.filter((x) => !TERM.test(x));
+    if (kept.length !== parts.length) dropped = true;
+    const t = kept.join(" ").trim();
+    return line.trim() && !t ? null : t;
+  }).filter((x) => x !== null).join("\n").replace(/\n{3,}/g, "\n\n").trim();
+  if (!dropped) return text;
+  const note = lang === "es"
+    ? "No puedo dar los términos de los préstamos de dinero privado, como plazos, tasas o pago inicial."
+    : "I can't give hard money loan terms like lengths, rates or down payment here.";
+  const paras = out ? out.split(/\n\s*\n/) : [];
+  if (paras.length > 1 && /\?\s*$/.test(paras[paras.length - 1])) paras.splice(paras.length - 1, 0, note);
+  else paras.push(note);
+  return paras.join("\n\n");
+}
+// "Are you a real person?": say plainly that Anne is an AI
+const REAL_Q = /\b(?:are|r) (?:you|u) (?:a |an )?(?:real|human|live|actual|bot|robot|ai|a\.i\.|person|computer|machine)\b|\b(?:am i|are we) (?:talking|chatting|speaking|texting) (?:to|with) (?:a |an )?(?:real|human|live|bot|robot|ai|person|computer|machine)\b|\bis this (?:a |an )?(?:real person|human|live person|bot|robot|ai|computer)\b|\b(?:eres|es usted|usted es) (?:una? )?(?:persona|humana?|real|robot|bot|ia|inteligencia artificial|m[aá]quina)\b|\b(?:hablo|estoy hablando|estoy chateando|chateo) con (?:una? )?(?:persona|humana?|robot|bot|ia|m[aá]quina)\b/i;
+const REAL_REPLY = {
+  en: "I'm Anne, an AI assistant, not a real person. My title is AI Loan Officer Assistant at Southern Home Loans, and I'm not a licensed loan officer. I can answer general questions about home loans and our programs. To talk with a person, you can call Brandon Crysler, the loan officer, at (352) 622-1521, or ask me to have him call you.",
+  es: "Soy Anne, una asistente de inteligencia artificial, no una persona real. Soy la asistente de oficial de préstamos con IA de Southern Home Loans y no soy una oficial de préstamos con licencia. Puedo responder preguntas generales sobre préstamos de vivienda y nuestros programas. Para hablar con una persona, puede llamar a Brandon Crysler, el oficial de préstamos, al (352) 622-1521, o pedirme que él le llame.",
+};
 function fairHousing(text) {
   if (FAIR_OTHER.test(text) || FAIR_OTHER_ES.test(text)) return true;
   // "share our faith", "same background" steers on its own when the message is about where to live
@@ -435,6 +464,8 @@ module.exports = async (req, res) => {
     return res.status(200).json({ reply: STATUS_REPLY[lang], offerCall: true, status: true, notified: false, lang });
 
   // Fair housing: no choosing or avoiding areas by who lives there (Dec 29 daily test)
+  if (REAL_Q.test(lastText) && !LOAN_WORDS.test(lastText.replace(/\bloan officers?\b|\boficial(?:es)? de pr[eé]stamos?\b/gi, "")))
+    return res.status(200).json({ reply: REAL_REPLY[lang], offerCall: false, identity: true, lang });
   if (SSN_ASK.test(lastText))
     return res.status(200).json({ reply: SSN_REPLY[lang], offerCall: false, privacy: true, lang });
   const prevA = [...history].reverse().find((m, i) => i > 0 && m.role === "assistant");
@@ -471,6 +502,7 @@ module.exports = async (req, res) => {
     text = fixQuoteLink(text);
     if (!usdaDpa) text = addQuoteLink(text, lastText, lang);
     if (!usdaDpa) text = fixConstrOcc(text, lastText, lang);
+    if (!usdaDpa) text = fixHardMoney(text, lastText, lang);
     if (!usdaDpa) {
       text = dropAgeJudgments(text);
       text = scrub(text, lang);
