@@ -253,6 +253,8 @@ function addQuoteLink(text, asked, lang) {
 function addPageLinks(text, asked, lang) {
   const want = [];
   for (const [re, path] of PAGES) if (re.test(asked) && !want.includes(path)) want.push(path);
+  // a hard money question about the down payment is not a down payment assistance question
+  if (HARD.test(asked)) { const i = want.indexOf("/loans/down-payment-assistance/"); if (i >= 0) want.splice(i, 1); }
   const missing = want.filter((p) => !text.includes("southernhl.com" + p)).slice(0, 3);
   const lines = missing.length > 1
     ? [LINKS_LINE[lang] + "\n" + missing.map((p) => "https://southernhl.com" + p).join("\n")]
