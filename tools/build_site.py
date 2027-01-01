@@ -76,6 +76,21 @@ PAGES.append({"url": "/author/brandon/", "kind": "author", "title": AUTHOR_TITLE
             {"@type": "ListItem", "position": 3, "name": "Brandon Crysler", "item": DOMAIN + "/author/brandon/"}]}]},
         separators=(",", ":"))]})
 PAGES.append(__import__("dpa_finder").page(DOMAIN))   # Florida down payment assistance by county finder (tools/dpa_finder.py)
+PAGES.append({
+    "url": "/get-a-quote/",
+    "kind": "quote",
+    "title": "Get Your Free Rate Quote | Southern Home Loans",
+    "description": "Request a free mortgage rate quote from Brandon Crysler at Southern Home Loans in Ocala, FL. Optional text-message consent is not required to submit.",
+    "canonical": DOMAIN + "/get-a-quote/",
+    "robots": "follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+    "h1": "Get Your Free Rate Quote",
+    "hero": {"h1": "Get Your Free Rate Quote", "eyebrow": "Free quote", "lead": "Tell us a little about your plans and a loan officer will reach out with options. No obligation.", "image": "", "buttons": []},
+    "modified": "2027-01-01",
+    "jsonld": [json.dumps({"@context": "https://schema.org", "@graph": [
+        {"@type": "WebPage", "@id": DOMAIN + "/get-a-quote/#webpage", "url": DOMAIN + "/get-a-quote/",
+         "name": "Get Your Free Rate Quote", "description": "Request a free mortgage rate quote from Southern Home Loans.",
+         "isPartOf": {"@id": DOMAIN + "/#website"}, "inLanguage": "en-US"}]}, separators=(",", ":"))],
+})
 LOANS = json.load(open(os.path.join(ROOT, "content", "loans.json")))
 BY_URL = {p["url"]: p for p in PAGES}
 SEO = json.load(open(os.path.join(ROOT, "content", "seo.json")))
@@ -454,7 +469,7 @@ def footer(apply=True):
     <div><h4>Loans</h4><ul>{loans}<li><a href="/loans/">All loan options →</a></li></ul></div>
     <div><h4>Company</h4><ul>
       <li><a href="/about/">About</a></li><li><a href="/mortgage-process/">Mortgage Process</a></li><li><a href="/purchase-process/">Purchase Process</a></li>
-      <li><a href="/mortgage-terms/">Mortgage Terms</a></li><li><a href="/blog/">Blog</a></li><li><a href="/contact/">Contact</a></li><li><a href="/builders/">New Construction Homes</a></li><li><a href="/realtors/">For Realtors</a></li></ul></div>
+      <li><a href="/mortgage-terms/">Mortgage Terms</a></li><li><a href="/blog/">Blog</a></li><li><a href="/get-a-quote/">Get a Quote</a></li><li><a href="/contact/">Contact</a></li><li><a href="/builders/">New Construction Homes</a></li><li><a href="/realtors/">For Realtors</a></li></ul></div>
     <div><h4>Areas we serve</h4><ul>{"".join(f'<li><a href="{u}">{esc(n)}</a></li>' for n, u in AREAS)}</ul></div>
     <div><h4>Contact</h4><ul>
       <li><a href="tel:{PHONE_TEL}">{PHONE}</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li>
@@ -467,7 +482,7 @@ def footer(apply=True):
     <img class="fdic" src="/wp-content/uploads/2026/11/member-fdic.svg" alt="Member FDIC" width="80" height="29">
     <span>© {year} Southern Home Loans, a division of Luminate Bank · Luminate Bank NMLS# 1281698 · Member FDIC</span>
     <a href="https://www.nmlsconsumeraccess.org/" target="_blank" rel="noopener">NMLS Consumer Access</a>
-    <a href="/licensing/">Licensing</a><a href="/cip-disclosure/">CIP Disclosure</a><a href="/privacy-policy/">Privacy Policy</a><a href="/sms-terms/">SMS Terms</a><a href="/disclaimer/">Disclaimer</a>
+    <a href="/licensing/">Licensing</a><a href="/cip-disclosure/">CIP Disclosure</a><a href="/privacy-policy/">Privacy Policy</a><a href="/sms-terms/">SMS Terms</a><a href="/get-a-quote/">Get a Quote</a><a href="/disclaimer/">Disclaimer</a>
   </div>
   <p class="disclaim">Equal Housing Opportunity. This is not a commitment to lend. All loans are subject to credit approval, underwriting guidelines and program availability. Rates, terms and programs are subject to change without notice. Not all applicants will qualify.</p>
 </div></footer>"""
@@ -489,7 +504,7 @@ document.addEventListener('click',function(e){{
 (function(){{
   var sent=0;
   function lead(id){{var now=Date.now();if(now-sent<1500)return;sent=now;gtag('event','generate_lead',{{form_id:id||'hubspot'}})}}
-  document.addEventListener('submit',function(e){{lead((e.target&&e.target.id)||'site_form')}},true);
+  document.addEventListener('submit',function(e){{if(e.target&&e.target.id==='quote-form')return;lead((e.target&&e.target.id)||'site_form')}},true);
   window.addEventListener('hs-form-event:on-submission:success',function(e){{lead(e.detail&&e.detail.formId)}});
   window.addEventListener('message',function(e){{
     var d=e.data;if(!d||typeof d!=='object')return;
@@ -529,6 +544,46 @@ def quote_form(title="Get your free quote", sub="Tell us a little about your pla
   {head}
   <div class="hs-form-frame" data-region="{HS_REGION}" data-form-id="{HS_FORM}" data-portal-id="{HS_PORTAL}"></div>
   <p class="form-fallback">Prefer to talk? Call <a href="tel:{PHONE_TEL}">{PHONE}</a>{f' or <a href="{APPLY}" target="_blank" rel="noopener">apply online</a>' if apply else ''}.</p>
+</div>"""
+
+# Live HubSpot form f7c9da26 options and property names (portal 242109586).
+QUOTE_REASONS = ["Builder Rate Special", "Down Payment Assistance", "Homes for Heroes", "Purchase", "Refinance", "Reverse Mortgage"]
+SMS_CONSENT_LABEL = ("I agree to receive text messages from Brandon Crysler at Southern Home Loans (NMLS 162096) at the mobile number I provided about my mortgage inquiry. Consent is not a condition of any purchase or service. Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help. See our SMS Terms and Privacy Policy.")
+
+def native_quote_form(title="Get Your Free Rate Quote", sub="Tell us a little about your plans and a loan officer will reach out with options and rates. No obligation.", anchor=True, heading=True):
+    """Server-rendered quote form with an optional, unchecked SMS consent box."""
+    aid = ' id="quote"' if anchor else ""
+    head = f'<h2>{esc(title)}</h2><p class="sub">{esc(sub)}</p>' if heading else ""
+    reasons = "".join(f'<option value="{esc(r)}">{esc(r)}</option>' for r in QUOTE_REASONS)
+    sms = esc(SMS_CONSENT_LABEL).replace("SMS Terms", '<a href="/sms-terms/">SMS Terms</a>').replace("Privacy Policy.", '<a href="/privacy-policy/">Privacy Policy</a>.')
+    return f"""<div class="quote-card"{aid}>
+  {head}
+  <form class="quote-form" id="quote-form" novalidate>
+    <div class="qf-hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+    <div class="qf-row">
+      <div><label for="qf-firstname">First Name*</label><input id="qf-firstname" name="firstname" autocomplete="given-name" required></div>
+      <div><label for="qf-lastname">Last Name*</label><input id="qf-lastname" name="lastname" autocomplete="family-name" required></div>
+    </div>
+    <div><label for="qf-email">Email*</label><input id="qf-email" name="email" type="email" autocomplete="email" required></div>
+    <div><label for="qf-mobilephone">Mobile Phone Number</label><input id="qf-mobilephone" name="mobilephone" type="tel" autocomplete="tel" inputmode="tel"></div>
+    <div><label for="qf-reason">Reason for Inquiry*</label><select id="qf-reason" name="reason_for_inquiry" required><option value="">Please select</option>{reasons}</select></div>
+    <div><label for="qf-value">Estimated Home Value*</label><input id="qf-value" name="estimated_home_value" required></div>
+    <div data-reverse hidden><label for="qf-balance">Current Mortgage Balance*</label><input id="qf-balance" name="current_loan_balance"></div>
+    <div data-reverse hidden><label for="qf-address">Address*</label><input id="qf-address" name="address" autocomplete="street-address"></div>
+    <div data-reverse hidden><label for="qf-city">City and State*</label><input id="qf-city" name="city_and_state"></div>
+    <div data-reverse hidden><label for="qf-zip">Postal Code*</label><input id="qf-zip" name="zip" autocomplete="postal-code"></div>
+    <p class="qf-help">To process your request, we need your permission to store and process your personal data. Please check the box below to confirm your consent:</p>
+    <label class="qf-check"><input type="checkbox" name="process_consent" required> <span>I agree to allow Luminate Bank to store and process my personal data.</span></label>
+    <p class="qf-help">By checking the boxes below, you agree to receive communications from Luminate Bank. You can unsubscribe anytime.</p>
+    <label class="qf-check"><input type="checkbox" name="communications_consent"> <span>I agree to receive other communications from Luminate Bank.</span></label>
+    <p class="qf-privacy">We care about your privacy. Learn how we handle your data in our <a href="/privacy-policy/">Privacy Policy</a>.</p>
+    <label class="qf-check qf-sms"><input type="checkbox" name="sms_consent"> <span>{sms}</span></label>
+    <p class="qf-error" hidden></p>
+    <button class="btn btn-teal" type="submit">Submit</button>
+  </form>
+  <div class="qf-thanks" hidden><h3>Form submitted</h3><p>Thank you, I'll be in touch soon.</p></div>
+  <p class="form-fallback">Prefer to talk? Call <a href="tel:{PHONE_TEL}">{PHONE}</a> or <a href="{APPLY}" target="_blank" rel="noopener">apply online</a>.</p>
+  <script defer src="/quote-form.js"></script>
 </div>"""
 
 def loan_cards(items=None, limit=None):
@@ -900,6 +955,12 @@ def render_author(p):
     posts = f'<section class="s alt"><div class="wrap"><div class="s-head"><h2>Articles by Brandon Crysler</h2></div>{post_cards(POSTS)}</div></section>'
     return doc(p, hero + bio + posts + cta_band(), has_quote=False)
 
+def render_quote(p):
+    main = page_hero(p, buttons=False, crumbs=[("Home", "/"), ("Get a Quote", "")]) + f"""<section class="s"><div class="wrap" style="max-width:720px">
+  {native_quote_form(heading=False)}
+</div></section>""" + reviews()
+    return doc(p, main)
+
 def render_contact(p):
     main = f"""<section class="hero page-hero noimg on-dark" style="--hero-img:url('{HERO}')"><div class="wrap"><div>
   <span class="eyebrow">Contact</span><h1>Let's talk about your home loan</h1><p class="lead">We always respond quickly. Our friendly team is here to help.</p></div></div></section>
@@ -945,6 +1006,8 @@ def build():
             d = render_loans(p)
         elif k == "contact":
             d = render_contact(p)
+        elif k == "quote":
+            d = render_quote(p)
         elif k == "author":
             d = render_author(p)
         elif k == "loan":
