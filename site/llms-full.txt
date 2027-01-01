@@ -3,7 +3,7 @@
 > Southern Home Loans, a division of Luminate Bank (NMLS #1281698) is a mortgage lender at 2050 E Silver Springs Blvd, Ocala, FL 34470. Branch Manager Brandon Crysler (NMLS #162096) serves homebuyers and homeowners across Florida and funds loans nationwide. Phone 352-622-1521. Pre-approval: https://southernhl.co. Equal Housing Lender. Member FDIC (through Luminate Bank).
 
 This file holds the main text of the key pages on https://southernhl.com, so assistants can answer and cite from the source. A shorter index is at https://southernhl.com/llms.txt. Loan approval, rates and terms depend on credit, income, property and underwriting; nothing here is a commitment to lend or a rate quote. Please cite the page URL listed under each heading.
-Generated: 2026-12-29
+Generated: 2027-01-01
 
 
 === Loan programs ===
@@ -2072,6 +2072,12 @@ Funding goes fast. The Legislature funds Hometown Heroes one year at a time. The
 
 Buying in a specific county? Use our [Florida down payment assistance finder](https://southernhl.com/florida-down-payment-assistance-by-county/) to see the state, county and SHIP programs for all 67 counties.
 
+## Video: how down payment assistance works in Florida
+
+Brandon Crysler walks through where Florida down payment help comes from (state, county SHIP and lender programs), the three types of help, who qualifies, and the timing mistake that can cost you the money.
+
+[Watch on YouTube](https://www.youtube.com/watch?v=yurxKGE_7i0)
+
 ## Florida down payment assistance at a glance
 
 Down payment assistance (DPA) is money that helps cover your down payment and closing costs. In Florida it usually comes as a second mortgage that is forgiven over time, deferred until you sell or refinance, or repaid monthly. Southern Home Loans, a division of Luminate Bank, is a participating Florida Housing lender with its own assistance program, and we help buyers use state and county programs anywhere in Florida.
@@ -2085,6 +2091,12 @@ Down payment assistance (DPA) is money that helps cover your down payment and cl
 - County housing finance authority (HFA) programs: $5,000 to $17,500 in local assistance from the Escambia, Hillsborough, Lee, Manatee, Miami-Dade, Pinellas and Orange County HFAs, plus Mortgage Credit Certificates in several counties.
 
 - County SHIP programs: local help such as the [Marion County SHIP program](https://southernhl.com/loans/ship/) and St. Johns County SHIP (up to $100,000) when funding is open.
+
+## Video: owned a home before? You can still get down payment help
+
+Many down payment assistance programs are not only for first-time buyers. In this short video, Brandon Crysler explains the options Florida buyers can still use if they have owned a home before.
+
+[Watch on YouTube](https://www.youtube.com/watch?v=kfumJDWmwPY)
 
 ## Luminate Path: our own down payment assistance
 
@@ -5032,6 +5044,22 @@ You may. Eligible buyers may qualify for Florida Hometown Heroes and other Flori
 ### Who is the loan officer at Southern Home Loans in Ocala?
 
 Brandon Crysler is the Branch Manager and a loan officer, NMLS #162096. Southern Home Loans is a division of Luminate Bank, NMLS #1281698. Equal Housing Lender.
+
+### Do you have a local office in Ocala?
+
+Yes. Southern Home Loans is at 2050 E Silver Springs Blvd in Ocala, open Monday to Friday, 8:30 AM to 5:30 PM. You can meet your loan officer in person, or handle everything by phone and online.
+
+### Can I use a USDA loan in Ocala or Marion County?
+
+It depends on the property's address. USDA loans are only for homes in USDA-eligible areas, and many rural parts of Marion County qualify. Send us the address and we will check it against the USDA eligibility map before you make an offer.
+
+### Can you finance acreage, horse property or a home with a well and septic?
+
+Yes. We finance homes on acreage, hobby farms and properties with a private well and septic system, which are common around Ocala. The property still has to meet the appraisal and program guidelines for the loan you choose.
+
+### Do you work with new construction builders in Ocala?
+
+Yes. We work with local builders on construction-to-permanent loans and new homes, and partner builders can offer qualified buyers a below-market forward-commitment rate on select homes through our Builder Advantage Program.
 
 ---
 
