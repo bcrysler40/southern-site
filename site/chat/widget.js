@@ -81,7 +81,7 @@
       launcher: "¿Preguntas? Hable con Anne", panel: "Anne, asistente de oficial de préstamos con IA", title: "Anne · Asistente de oficial de préstamos con IA", sub: "Southern Home Loans · respuestas de southernhl.com",
       note: "Anne es una asistente de oficial de préstamos con inteligencia artificial, no una persona ni una oficial de préstamos con licencia. No puede dar tasas ni aprobar préstamos. Por favor no escriba su número de Seguro Social, de cuenta ni otros números privados. Las preguntas sobre financiamiento pueden compartirse con Brandon Crysler para que le dé seguimiento.",
       hi: "Hola, soy Anne, su asistente de oficial de préstamos con IA. ", generic: "Puedo responder preguntas generales sobre préstamos hipotecarios y nuestros programas. ¿En qué le puedo ayudar?",
-      ph: "Pregunte sobre FHA, VA, pago inicial...", ask: "Su pregunta", send: "Enviar", call: "Llamar al ", apply: "Solicitar en línea", other: "English", otherLabel: "Switch to English", close: "Cerrar",
+      ph: "Pregunte sobre FHA, VA y más...", ask: "Su pregunta", send: "Enviar", call: "Llamar al ", apply: "Solicitar en línea", other: "English", otherLabel: "Switch to English", close: "Cerrar",
       notified: "Le avisé a Brandon que tiene una pregunta sobre financiamiento.", wrong: "Lo siento, algo salió mal. Por favor llame al ", noconn: "Lo siento, no pude conectarme. Por favor llame al ",
       yesCall: "Sí, que Brandon me llame", noThanks: "No, gracias", noProblem: "Con gusto. Pregúnteme lo que quiera, o llame al ",
       cfTitle: "Brandon recibirá una llamada ahora mismo y lo conectaremos con usted.", first: "Nombre", mobile: "Teléfono celular",
