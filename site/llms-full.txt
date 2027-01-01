@@ -6368,7 +6368,7 @@ It depends on which kind of deal it is and what it did to the price. These are t
 
 | Permanent lower rate | Lowers your rate for the whole loan. | Whether the price is higher to pay for it. The savings stop if you sell or refinance. |
 
-| Temporary buydown, such as a 2-1 | Lowers the payment for the first one to three years, then it goes up to the full amount. | Whether you can afford the full payment. Fannie Mae and VA both have lenders qualify you on the full payment, not the lower one. |
+| Temporary buydown, such as a 2‑1 | Lowers the payment for the first one to three years, then it goes up to the full amount. | Whether you can afford the full payment. Fannie Mae and VA both have lenders qualify you on the full payment, not the lower one. |
 
 | Closing cost credit | Cuts the cash you need at closing. It doesn't change the rate. | Whether the lender's own fees or rate are higher, which can use up the credit. |
 
@@ -6398,7 +6398,7 @@ This is an illustration, not a real home, a real client or a rate we are offerin
 
 | Price of the home | $360,000 | $360,000 | $342,000 |
 
-| Total paid in 5 years, loan costs included | $111,800 | $115,200 | $109,800 |
+| Total paid in 5 years, with loan costs | $111,800 | $115,200 | $109,800 |
 
 | Minus principal paid off | $20,800 | $18,400 | $17,500 |
 
